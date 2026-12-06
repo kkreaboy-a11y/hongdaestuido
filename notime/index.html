@@ -63,7 +63,7 @@ img.tall{max-width:min(380px,100%)}img.sm{max-width:min(360px,100%)}img.sm2{max-
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:60;display:none;overflow:auto;padding:16px;cursor:zoom-out}
 #lb img{max-width:min(100%,900px);margin:0 auto;border:0;cursor:zoom-out}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
-details.dcard{background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin:10px 0;padding:0}details.dcard>summary{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:0;border:0;list-style:none;font-weight:400}details.dcard>summary::-webkit-details-marker{display:none}details.dcard[open]>summary{border-bottom:1px solid var(--ln);margin:0}.dcard summary .ic{font-size:24px;line-height:1.4}.dcard summary b{display:block}.dcard summary p{margin:2px 0 0;font-size:15px;color:var(--gt)}.dcard .chev{margin-left:auto;font-size:18px;color:var(--gt);transition:transform .2s}.dcard[open] .chev{transform:rotate(180deg)}.dcard .dbody{padding:2px 14px 14px}.stp.nt .hd{padding:12px 14px}.must ol{margin:0;padding:0;counter-reset:mn}.must ol li{counter-increment:mn;position:relative;padding-left:22px}.must ol li::before{content:counter(mn) ".";position:absolute;left:0;top:0;font-weight:800;color:var(--rd)}.must ol li.m0{padding:12px 14px 12px 40px}.must ol li.m0::before{left:14px;top:12px}</style>
+details.dcard{background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin:10px 0;padding:0}details.dcard>summary{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:0;border:0;list-style:none;font-weight:400}details.dcard>summary::-webkit-details-marker{display:none}details.dcard[open]>summary{border-bottom:1px solid var(--ln);margin:0}.dcard summary .ic{font-size:24px;line-height:1.4}.dcard summary b{display:block}.dcard summary p{margin:2px 0 0;font-size:15px;color:var(--gt)}.dcard .chev{margin-left:auto;font-size:18px;color:var(--gt);transition:transform .2s}.dcard[open] .chev{transform:rotate(180deg)}.dcard .dbody{padding:2px 14px 14px}.stp.nt .hd{padding:12px 14px}.must ol{margin:0;padding:0;counter-reset:mn}.must ol li{counter-increment:mn;position:relative;padding-left:22px}.must ol li::before{content:counter(mn) ".";position:absolute;left:0;top:0;font-weight:800;color:var(--rd)}.must ol li.m0{padding:12px 14px 12px 40px}.must ol li.m0::before{left:14px;top:12px}.must li.hl{background:#ffe27a;color:#13201a;font-weight:800;border-radius:10px;padding:10px 12px;margin-top:8px;box-shadow:inset 0 0 0 2px var(--rd)}.must ol li.hl{padding-left:38px}.must ol li.hl::before{left:12px;top:10px}</style>
 </head>
 <body>
 <header class="hero"><div class="in">
@@ -73,7 +73,7 @@ details.dcard{background:var(--sf);border:1px solid var(--ln);border-radius:14px
 <div class="facts"><div><small>🔑</small><b data-t="self"></b></div></div>
 </div></header>
 <main class="wrap"><div class="in">
-<section class="must"><h2 data-t="must"></h2><ol><li class="m0" data-t="m0"></li><li data-t="m4"></li><li data-t="m3"></li><li data-t="m2"></li><li data-t="m1"></li><li data-t="m6"></li></ol></section>
+<section class="must"><h2 data-t="must"></h2><ol><li data-t="m4"></li><li data-t="m3"></li><li data-t="m2"></li><li data-t="m1"></li><li class="hl" data-t="m6"></li></ol></section>
 <div class="grid" id="grid"></div>
 <p class="note" data-t="other"></p>
 </div></main>
@@ -84,7 +84,7 @@ var IMG={garbage1:"garbage1.jpg",garbage2:"garbage2.jpg",garbage3:"garbage3.jpg"
 var D={
 m6:["체크아웃 시 문 앞의 QR 코드를 체크해 주세요.", "At check-out, please scan the QR code at the door.", "退房时，请扫描门前的二维码。", "チェックアウトの際は、ドアの前のQRコードを読み取ってください。"],
 tap_open:["눌러서 보기","Tap to view","点击查看","タップして見る"],
-self_room:["방번호는 이메일과 어플 메시지를 통해 전달됩니다.", "Your room number will be sent by email and through the booking app message.", "房间号将通过电子邮件和预订App消息发送。", "部屋番号はメールと予約アプリのメッセージでお送りします。"],
+self_room:["방번호는 예약하신 어플 메시지로 전달됩니다.", "Your room number will be sent through the booking app message.", "房间号将通过预订App消息发送。", "部屋番号は予約アプリのメッセージでお送りします。"],
 m0:["당신의 이메일을 당신이 예약한 어플 메시지로 보내주세요. 방번호와 체크인 시간 전달을 위해 필요합니다.", "Please send your email address to us through the message chat of the app where you booked. It is needed to send you your room number and check-in time.", "请通过您预订时使用的App消息，把您的电子邮箱发给我们。我们需要用它来发送房间号和入住时间。", "ご予約いただいたアプリのメッセージで、あなたのメールアドレスをお送りください。部屋番号とチェックイン時間をお伝えするために必要です。"],
 r_map:["지도 링크", "Map links", "地图链接", "地図リンク"],
 mp_t:["자주 쓰는 지도 앱으로 숙소 위치를 확인하세요. 이름을 누르면 지도가 열리고, 복사 버튼으로 링크를 복사할 수 있어요.", "Check the location in your favorite map app. Tap the name to open the map, or use Copy to copy the link.", "请用常用的地图App确认住宿位置。点击名称即可打开地图，也可以用“复制”按钮复制链接。", "普段お使いの地図アプリで宿泊先の場所をご確認ください。名前をタップすると地図が開き、コピーボタンでリンクをコピーできます。"],
@@ -92,11 +92,11 @@ mp_n:["네이버 지도", "Naver Map", "Naver 地图", "NAVERマップ"],
 mp_g:["구글 지도", "Google Maps", "谷歌地图", "Googleマップ"],
 mp_k:["카카오맵", "KakaoMap", "KakaoMap", "カカオマップ"],
 mp_b:["바이두 지도", "Baidu Maps", "百度地图", "百度地図"],
-m4:["방번호는 메일에서 확인하세요!", "Check your room number in the email!", "房间号请在邮件中确认！", "部屋番号はメールでご確認ください！"],
+m4:["방번호는 예약하신 어플 메시지에서 확인하세요!", "Check your room number in the booking app message!", "房间号请在预订App消息中确认！", "部屋番号は予約アプリのメッセージでご確認ください！"],
 em_r0:["연락 시 예약 정보를 반드시 먼저 보내주세요.", "When you contact us, please send your booking details first.", "联系时请务必先发送预订信息。", "ご連絡の際は、必ず先に予約情報をお送りください。"],
 em_r1:["예약 어플의 이름(정확하게):", "Name of the booking app (exact):", "预订App的名称（请准确填写）：", "予約アプリの名前（正確に）："],
 em_r2:["체크인/체크아웃 날짜:", "Check-in / check-out dates:", "入住/退房日期：", "チェックイン/チェックアウト日："],
-em_r3:["방번호(메일에서 확인):", "Room number (check your email):", "房间号（请在邮件中确认）：", "部屋番号（メールでご確認ください）："],
+em_r3:["방번호(어플 메시지에서 확인):", "Room number (check the app message):", "房间号（请在App消息中确认）：", "部屋番号（アプリのメッセージでご確認ください）："],
 wm_r1:["사용 후 문이 잘 열리지 않을 경우 한 번 더 밀어서 다시 닫아주세요.", "If the door is hard to open after use, push it once more to close it again.", "使用后如果门不容易打开，请再推一次，重新关好。", "使用後にドアが開きにくい場合は、もう一度押して閉め直してください。"],
 wm_r2:["건조만 돌리길 원하실 경우 건조버튼을 3번 누르시면 됩니다.", "If you only want to run the dryer, press the dry button 3 times.", "如果只想烘干，请按3次烘干键。", "乾燥だけを行いたい場合は、乾燥ボタンを3回押してください。"],
 am_t:["어메니티", "Amenities", "客房用品", "アメニティ"],
@@ -176,7 +176,7 @@ k4:["문이 잘 잠겼는지 확인","Make sure the door is locked","确认房�
 k5:["대형 폐기물(캐리어 등)을 두고 가면 처리 비용이 청구돼요. 시설·집기가 파손·분실·고장 나면 수리·교체 비용이 청구될 수 있으니(퇴실 후 확인돼도 마찬가지예요) 퇴실 전에 알려 주세요.","Leaving large items (e.g. suitcases) incurs a disposal fee. Damaged, lost or broken items may be charged for repair or replacement, even if found after you leave, so please tell us before you go.","遗留大件物品（如行李箱）将收取处理费用。设施或物品损坏、遗失、故障可能需要赔偿维修或更换费用（退房后发现也一样），请在退房前告知我们。","大型ごみ（スーツケースなど）を残すと処理費用が請求されます。設備・備品の破損・紛失・故障は修理・交換費用を請求することがあります（退室後に判明した場合も同様です）。退室前にお知らせください。"],
 keta:["K-ETA 주소 정보","K-ETA address info","K-ETA 地址信息","K-ETA 住所情報"],addr:["주소","Address","地址","住所"],postal:["우편번호","Postal code","邮政编码","郵便番号"],
 l1t:["체크인 전","Before check-in","入住前","チェックイン前"],
-l1:["체크인 당일 객실 현관문 안쪽에 짐을 먼저 두실 수 있어요.", "On your check-in day, you can leave your luggage just inside the room’s front door.", "入住当天，可以先把行李放在客房玄关门内侧。", "チェックイン当日は、お部屋の玄関ドアの内側に荷物を先に置けます。"],
+l1:["체크인 당일 오후 1시부터 객실 현관문 안쪽에 짐을 둘 수 있어요. 오후 1시 이전에는 아래에 안내된 짐보관소(B2)에 짐을 맡겨 주세요.", "From 1 PM on your check-in day, you can leave your luggage just inside the room’s front door. Before 1 PM, please use the luggage storage (B2) described below.", "入住当天下午1点起，可以把行李放在客房玄关门内侧。下午1点前，请寄存在下方介绍的行李寄存处（B2）。", "チェックイン当日13時から、お部屋の玄関ドアの内側に荷物を置けます。13時より前は、下記の荷物保管所（B2）にお預けください。"],
 l2t:["체크아웃 후","After check-out","退房后","チェックアウト後"],
 l2:["체크아웃 후에는 객실에 짐을 둘 수 없어요. 건물 지하(B2)와 연결된 24시간 유료 짐보관소(라커룸)를 이용하세요. 로비 중앙 엘리베이터 4대는 지상층만 운행하고, 양쪽 사이드에 1대씩 있는 엘리베이터는 지하부터 전층을 운행해요. 사이드 엘리베이터를 타면 B2 보관함은 물론 홍대입구역 지하철역과도 바로 연결돼서 아주 편리해요.","After check-out, luggage cannot be left in the room. Use the paid 24-hour luggage storage (locker room) connected to the building’s basement (B2). The four central lobby elevators serve above-ground floors only, while the elevator on each side (one per side) runs to every floor including the basement. Take a side elevator to reach the B2 lockers and connect directly to Hongik Univ. Station — very convenient.","退房后不可将行李留在客房内，请使用与大楼地下（B2）相连的24小时收费行李寄存处（储物柜）。大厅中间的4部电梯只运行地上楼层，两侧各有1部的电梯则从地下到所有楼层都可到达。乘坐两侧电梯即可直达B2储物柜，并与弘大入口地铁站直接相连，非常方便。","チェックアウト後は客室に荷物を置けません。建物地下（B2）につながる24時間有料の荷物預かり所（ロッカー）をご利用ください。ロビー中央の4基のエレベーターは地上階のみ、両サイドに1基ずつあるエレベーターは地下から全階に停まります。サイドのエレベーターならB2のロッカーはもちろん、弘大入口駅にも直結していてとても便利です。"],
 l3:["밤 11시~오전 7시에 짐을 찾을 땐 1층 후문으로 들어와 사이드 엘리베이터로 B2에 가세요.","To pick up luggage between 11 PM and 7 AM, enter through the 1F back door and take a side elevator down to B2.","晚11点至早7点取行李时，请从1楼后门进入，乘侧面电梯到B2。","23時〜7時に荷物を取りに行く場合は、1階の裏口から入り、サイドのエレベーターでB2へ。"],
