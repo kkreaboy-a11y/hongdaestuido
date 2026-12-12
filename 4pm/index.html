@@ -45,6 +45,12 @@ h1{margin:18px 0 2px;font-size:28px;line-height:1.25;font-weight:900}
 .gh:focus-visible{outline:2px solid var(--gr);outline-offset:4px;border-radius:8px}
 .tile{font:inherit;text-align:left;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;min-height:120px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
 .tile:hover{border-color:var(--gr)}.tile:active{transform:scale(.97)}
+.tile.emg{width:100%;min-height:0;flex-direction:row;align-items:center;gap:12px;margin:0 0 16px;background:#fdeceb;border:2px solid #c62828;color:#13201a}
+.tile.emg .ic{background:#fff;flex:none}
+.tile.emg .et{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tile.emg b{color:#c62828;font-size:18px}
+.tile.emg span{color:#5a2b2b}
+.tile.emg .ar{flex:none;font-size:28px;line-height:1;color:#c62828}
 .tile .ic{width:44px;height:44px;border-radius:12px;background:var(--gb);display:grid;place-items:center;font-size:24px}
 .tile b{font-size:17px;line-height:1.3}.tile span{font-size:13px;color:var(--mu);line-height:1.4}
 .tile span.big{font-size:16px;font-weight:800;color:var(--ink);line-height:1.35}
@@ -238,7 +244,10 @@ k2:["쓰레기·분리수거 배출 (미배출·심한 오염 시 청소비 50,0
 k3:["TV·전기장판 등 전원 끄기, TV 리모컨은 제자리에","Turn off the TV, heating mat and other devices; put the TV remote back","关闭电视、电热毯等电器，电视遥控器放回原位","TV・電気マットなどの電源を切り、TVリモコンは元の場所へ"],
 k4:["문이 잘 잠겼는지 확인","Make sure the door is locked","确认房门已锁好","ドアが施錠されているか確認"],
 k5:["대형 폐기물(캐리어 등)을 두고 가면 처리 비용이 청구돼요. 시설·집기가 파손·분실·고장 나면 수리·교체 비용이 청구될 수 있으니(퇴실 후 확인돼도 마찬가지예요) 퇴실 전에 알려 주세요.","Leaving large items (e.g. suitcases) incurs a disposal fee. Damaged, lost or broken items may be charged for repair or replacement, even if found after you leave, so please tell us before you go.","遗留大件物品（如行李箱）将收取处理费用。设施或物品损坏、遗失、故障可能需要赔偿维修或更换费用（退房后发现也一样），请在退房前告知我们。","大型ごみ（スーツケースなど）を残すと処理費用が請求されます。設備・備品の破損・紛失・故障は修理・交換費用を請求することがあります（退室後に判明した場合も同様です）。退室前にお知らせください。"],
-keta:["K-ETA 주소 정보","K-ETA address info","K-ETA 地址信息","K-ETA 住所情報"],addr:["주소","Address","地址","住所"],postal:["우편번호","Postal code","邮政编码","郵便番号"],
+keta_s:["주소 · 우편번호 · 전화번호","Address · postal code · phone","地址 · 邮编 · 电话","住所・郵便番号・電話番号"],
+keta_p:["K-ETA나 입국신고서를 작성할 때 한국 내 주소와 연락처로 아래 정보를 입력하세요.","When you fill in K-ETA or an arrival card, enter the details below as your address and contact number in Korea.","填写K-ETA或入境卡时，请将以下信息作为在韩国的地址和联系电话填写。","K-ETAや入国カードを記入する際は、韓国での住所・連絡先として以下の情報を入力してください。"],
+ph_l:["전화번호","Phone","电话","電話番号"],
+keta:["K-ETA 입력 정보","K-ETA info","K-ETA 填写信息","K-ETA 入力情報"],addr:["주소","Address","地址","住所"],postal:["우편번호","Postal code","邮政编码","郵便番号"],
 l1t:["체크인 전","Before check-in","入住前","チェックイン前"],
 l1:["체크인 당일 오후 1시부터 객실 현관문 안쪽에 짐을 둘 수 있어요. 오후 1시 이전에는 아래에 안내된 짐보관소(B2)에 짐을 맡겨 주세요.", "From 1 PM on your check-in day, you can leave your luggage just inside the room’s front door. Before 1 PM, please use the luggage storage (B2) described below.", "入住当天下午1点起，可以把行李放在客房玄关门内侧。下午1点前，请寄存在下方介绍的行李寄存处（B2）。", "チェックイン当日13時から、お部屋の玄関ドアの内側に荷物を置けます。13時より前は、下記の荷物保管所（B2）にお預けください。"],
 l2t:["체크아웃 후","After check-out","退房后","チェックアウト後"],
@@ -287,8 +296,9 @@ a3t:["주변","Nearby","周边","周辺"],
 a3:["도보 거리에 트릭아이 뮤지엄과 홍대 클럽거리가 있어요.","Within walking distance: Trick Eye Museum and the Hongdae club street.","步行可到错视美术馆和弘大夜店街。","徒歩圏内にトリックアイミュージアムと弘大クラブ通りがあります。"]
 };
 var S=[
+{id:"keta",ic:"🛂",t:"keta",s:"keta_s",b:[["p","keta_p"],["copy","addr","LG Palace Building 115, 156, Yanghwa-ro, Mapo-gu, Seoul, Republic of Korea"],["copy","postal","04050"],["copy","ph_l","+82 10-2374-3296"]]},
 {id:"route",ic:"🚌",t:"t1",s:"s1",b:[["p","r_in"],["img","ai_entrance","tall"],["tabs",[["r_bus",[["p","r_bus_t"],["img","ai_bus","tall"],["det","photos",[["img","bus_detail","tall"]]]]],["r_arex",[["p","r_arex_t"],["img","ai_subway1","tall"],["img","ai_subway2","tall"],["det","photos",[["img","arex_detail","tall"]]],["det","photo_kr",[["img","collage","tall"]]]]],["r_taxi",[["p","r_taxi_t"],["copy","r_taxi_l","마포구 양화로 156, 엘지팰리스"]]],["r_map",[["p","mp_t"],["lnk","mp_n","https://naver.me/G0DXYPRh"],["lnk","mp_g","https://maps.app.goo.gl/d84NaKMThM8t7TYSA"],["lnk","mp_k","https://kko.to/mSr5SocSzv"],["lnk","mp_b","https://j.map.baidu.com/dd/shNM"]]],["r_night",[["p","r_night_t"],["img","night_en"],["img","night_zh"],["det","photos",[["img","backdoor_route","tall"]]]]]]]]},
-{id:"checkin",ic:"🔑",t:"t2",s:"s2",b:[["row","🔑","self","c1","self_room","self_pw"],["row","🔐","dlt","dl"],["p","c2"],["row","👥","c3t","c3"],["row","⏰","c4t","c4"],["dcard","✅","ckl","tap_open",[["li","k1"],["li","k2"],["li","k3"],["li","k4"],["li","k5"]]],["h","keta"],["copy","addr","LG Palace Building, 156, Yanghwa-ro, Mapo-gu, Seoul, Republic of Korea"],["copy","postal","04050"]]},
+{id:"checkin",ic:"🔑",t:"t2",s:"s2",b:[["row","🔑","self","c1","self_room","self_pw"],["row","🔐","dlt","dl"],["p","c2"],["row","👥","c3t","c3"],["row","⏰","c4t","c4"],["dcard","✅","ckl","tap_open",[["li","k1"],["li","k2"],["li","k3"],["li","k4"],["li","k5"]]]]},
 {id:"contact",ic:"🆘",t:"em_t",s:"em_s",b:[["p","em_n1"],["p","em_n2"],["red","em_r0"],["red","em_r1"],["red","em_r2"],["red","em_r3"],["p","em_scan"],["det","em_line",[["img","qr_line","tall"],["copy","em_link","https://line.me/ti/p/2qCjUiZSem"]]],["det","em_wa",[["img","qr_wa","tall"],["copy","em_link","https://wa.me/qr/RTSU7VJ3QSCTC1"]]],["det","em_wc",[["img","qr_wc","tall"],["copy","em_link","https://u.wechat.com/kJtffAX4fPbSZ2zIlQHmSwQ"]]]]},
 {id:"amenity",ic:"🧴",t:"am_t",s:"am_s",b:[["p","am_intro"],["tabs",[["am_t1",[["p", "am_q"],["row", "🧴", "am_g1", "am_g1x"],["row", "🗑️", "am_g2", "am_g2x"],["row", "🛁", "am_g3", "am_g3x"],["row", "🍴", "am_g4", "am_g4x"],["row", "🔌", "am_g5", "am_g5x"],["p", "am_rest"]]],["am_t2",[["row", "🍷", "am_n1", "am_n1x"],["row", "🪥", "am_n2", "am_n2x"],["row", "🏪", "am_n3", "am_n3x"]]]]]]},
 {id:"luggage",ic:"🧳",t:"t3",s:"s3",b:[["row","📦","l1t","l1"],["row","🔐","l2t","l2"],["p","l3"],["det","photos",[["img","luggage","tall"]]],["h","lg_t"],["p","lg_n"],["det","em_line",[["img","lg_qr_line","tall"],["copy","em_link","https://line.me/ti/p/NEiTYvMTsr"]]],["det","em_wa",[["img","lg_qr_wa","tall"],["copy","em_link","https://wa.me/qr/MAVKU5GG4HWRK1"]]],["det","em_wc",[["img","lg_qr_wc","tall"],["copy","em_link","https://u.wechat.com/kGx0AW9ZDVvvRVVLG782-Ac"]]]]},
@@ -333,8 +343,8 @@ var GO={};
 function apply(){
 document.documentElement.lang=LC[L];
 document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.getAttribute("data-t"))});
-var g=$("grid");g.innerHTML="";
-var GRP=[["g1",["route","checkin","parking","contact","amenity","luggage","rules","about"]],["g2",["trash","toilet","home"]],["g3",null]];GRP.forEach(function(gp){var w=E("section","grp "+gp[0]);var h=E("h2","",gp[1]?null:t(gp[0]));w.append(h);if(gp[1]){var gi=E("div","grid");(function(k,w,h){var x=E("span","gx");x.append(E("b","",t(k)),E("small","",t(k+"_hint")));h.append(x,E("span","gc","▾"));h.className="gh";h.setAttribute("role","button");h.tabIndex=0;function u(){w.classList.toggle("shut",!GO[k]);h.setAttribute("aria-expanded",GO[k]?"true":"false")}h.onclick=function(){GO[k]=!GO[k];u()};h.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();h.onclick()}};u()})(gp[0],w,h);gp[1].forEach(function(id){S.forEach(function(s){if(s.id!=id)return;var b=E("button","tile");b.append(E("span","ic",s.ic),E("b","",t(s.t)),E("span",s.id=="home"?"big":"",t(s.s)));b.onclick=function(){openS(s.id)};gi.append(b)})});w.append(gi)}else{w.append(E("p","",t("g3_m")))}g.append(w)});
+var g=$("grid");g.innerHTML="";S.forEach(function(s){if(s.id!="contact")return;var b=E("button","tile emg");var x=E("div","et");x.append(E("b","",t(s.t)),E("span","",t(s.s)));b.append(E("span","ic",s.ic),x,E("span","ar","›"));b.onclick=function(){openS(s.id)};g.append(b)});
+var GRP=[["g1",["keta","route","checkin","parking","amenity","luggage","rules","about"]],["g2",["trash","toilet","home"]],["g3",null]];GRP.forEach(function(gp){var w=E("section","grp "+gp[0]);var h=E("h2","",gp[1]?null:t(gp[0]));w.append(h);if(gp[1]){var gi=E("div","grid");(function(k,w,h){var x=E("span","gx");x.append(E("b","",t(k)),E("small","",t(k+"_hint")));h.append(x,E("span","gc","▾"));h.className="gh";h.setAttribute("role","button");h.tabIndex=0;function u(){w.classList.toggle("shut",!GO[k]);h.setAttribute("aria-expanded",GO[k]?"true":"false")}h.onclick=function(){GO[k]=!GO[k];u()};h.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();h.onclick()}};u()})(gp[0],w,h);gp[1].forEach(function(id){if(id=="keta"&&L==0)return;S.forEach(function(s){if(s.id!=id)return;var b=E("button","tile");b.append(E("span","ic",s.ic),E("b","",t(s.t)),E("span",s.id=="home"?"big":"",t(s.s)));b.onclick=function(){openS(s.id)};gi.append(b)})});w.append(gi)}else{w.append(E("p","",t("g3_m")))}g.append(w)});
 var lg=$("langs");lg.innerHTML="";
 LN.forEach(function(n,i){var b=E("button","",n);b.setAttribute("aria-pressed",i==L);b.onclick=function(){L=i;try{localStorage.setItem("lang",i)}catch(z){}apply()};lg.append(b)});
 renderSheet()}
