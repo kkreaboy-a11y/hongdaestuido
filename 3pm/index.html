@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stay Guide (3pm)</title>
+<meta name="claude:search" content="숙소 손님용 다국어(한국어·영어·중국어·일본어) 이용 안내 페이지. 체크인 이전 안내와 숙소 이용법 묶음을 눌러 펼치고, 카드를 누르면 오시는 길·체크인·쓰레기·가전 사용법 같은 상세 안내가 열립니다. 초록·노랑·빨강 묶음으로 나뉜 모바일 카드형 스테이 가이드입니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
 :root{--bg:#f3f6f4;--sf:#fff;--ink:#13201a;--mu:#586a62;--ln:#dae3de;--gr:#00a84d;--gt:#006b31;--ye:#ffd21f;--rd:#c62828;--rb:#fdeceb;--gb:#e6f6ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -31,6 +32,17 @@ h1{margin:18px 0 2px;font-size:28px;line-height:1.25;font-weight:900}
 .must h2{margin:0 0 4px;font-size:15px;color:var(--rd)}
 .must li{list-style:none;margin:4px 0;font-weight:500;font-size:15px}.must ul{margin:0;padding:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grp h2.gh{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.grp.shut h2.gh{margin-bottom:2px}
+.gh .gx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gh .gx small{font-size:14px;font-weight:700;line-height:1.35;color:#006b31}
+.grp.g2 .gh .gx small{color:#8a5a00}
+.gh .gc{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.12);color:#13201a;display:grid;place-items:center;font-size:18px;line-height:1;transition:transform .2s}
+.grp:not(.shut) .gh .gc{transform:rotate(180deg)}
+.grp.shut .grid{display:none}
+.grp h2{color:#13201a}
+#grid .grp.g3 p{color:#c62828}
+.gh:focus-visible{outline:2px solid var(--gr);outline-offset:4px;border-radius:8px}
 .tile{font:inherit;text-align:left;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;min-height:120px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
 .tile:hover{border-color:var(--gr)}.tile:active{transform:scale(.97)}
 .tile .ic{width:44px;height:44px;border-radius:12px;background:var(--gb);display:grid;place-items:center;font-size:24px}
@@ -73,7 +85,7 @@ details.dcard{background:var(--sf);border:1px solid var(--ln);border-radius:14px
 <div class="facts"><div><small data-t="ci"></small><b>15:00</b></div><div><small data-t="co"></small><b>11:00</b></div><div><small>🔑</small><b data-t="self"></b></div></div>
 </div></header>
 <main class="wrap"><div class="in">
-<section class="must"><h2 data-t="must"></h2><ol><li data-t="m4"></li><li data-t="m3"></li><li class="hl" data-t="m2"></li><li data-t="m1"></li><li class="hl" data-t="m6"></li></ol></section>
+<section class="must"><h2 data-t="must"></h2><ol><li data-t="m4"></li><li data-t="m3"></li><li class="hl" data-t="m2"></li><li data-t="m1"></li><li class="hl" data-t="m6"></li><li class="hl" data-t="m_ag"></li></ol></section>
 <div id="grid"></div>
 <p class="note" data-t="other"></p>
 </div></main>
@@ -91,6 +103,8 @@ f6_h:["히터 (온풍기)","Heater","暖风机","ヒーター"],
 g3_m:["체크아웃할 때 꼭 문 앞의 체크아웃 QR 코드를 찍어 주세요. 그리고 꼭 체크아웃 시간을 지켜 주세요!! 다음 손님을 위해 청소해야 해요 ㅠㅠ","When you check out, please be sure to scan the check-out QR code at the door. And please, please keep to the check-out time!! We need time to clean for the next guests.","退房时，请务必扫描门前的退房二维码。也请一定遵守退房时间！！我们需要为下一位客人打扫房间。","チェックアウトの際は、必ずドアの前のチェックアウトQRコードを読み取ってください。そして、チェックアウト時間を必ずお守りください！！次のお客様のために清掃が必要です。"],
 g3:["체크아웃","Check-out","退房","チェックアウト"],
 g2:["숙소 이용법","During your stay","住宿期间","ご滞在中"],
+g1_hint:["Click 하면 열려요","Click to open","点击即可展开","タップすると開きます"],
+g2_hint:["숙소에 들어와서 확인하세요","Check this once you are in the room","入住后请查看","お部屋に入ってからご確認ください"],
 g1:["체크인 이전","Before check-in","入住前","チェックイン前"],
 hw_s2n:["이미 뜨거운 상태라면 스위치를 돌려도 불이 들어오지 않는 게 정상이에요! 고장이 아니라 이미 데워져서 쉬고 있는 거예요.","If the water is already hot, it is normal that the light does not come on when you turn the switch. It is not broken — it is already heated and resting.","如果水已经是热的，转动开关指示灯不亮是正常的！不是故障，而是已经加热好在待机。","すでにお湯が熱い場合は、スイッチを回してもランプが点かないのが正常です！故障ではなく、温まっているので休んでいる状態です。"],
 hw_s4:["온수로 샤워하세요. 샤워가 끝나면 반드시 탱크 밸브를 닫아 주세요. 아침에는 건물 온수가 충분히 나와요.","Take your shower. When you finish, be sure to close the tank valve. In the morning the building's hot water runs freely.","开始淋浴。洗完后请务必关闭水箱阀门。早上楼内热水供应充足。","シャワーをどうぞ。終わったら必ずタンクのバルブを閉めてください。朝は建物のお湯が十分に出ます。"],
@@ -132,6 +146,7 @@ pkg_h1:["24시간권 (30,000원)","24-hour pass (₩30,000)","24小时券（30,0
 pkg_1:["엘지팰리스 건물 주차장은 유료예요. 예약 전 숙소 페이지에도 안내되어 있어요.","The LG Palace building car park is paid. This is also noted on the listing page before booking.","LG Palace大楼停车场为收费停车场，预订前的房源页面上也有说明。","LGパレスの建物の駐車場は有料です。予約前の宿泊ページにも記載しています。"],
 pkg_s:["24시간권 30,000원 · 15분당 1,000원","24-hour pass ₩30,000 · ₩1,000 per 15 min","24小时券30,000韩元 · 每15分钟1,000韩元","24時間券30,000ウォン・15分ごと1,000ウォン"],
 pkg_t:["주차 안내 (유료)","Parking (paid)","停车指南（收费）","駐車案内（有料）"],
+m_ag:["Agoda로 예약하셨다면 꼭 이메일 주소를 채팅 메시지로 보내 주세요. @와 .(dot)은 빼고 보내 주세요. Agoda는 채팅 오류가 많아요.","If you booked through Agoda, please be sure to send us your email address in a chat message. Leave out the @ and the dot (.) when you send it. Agoda chat often has errors.","如果您是通过Agoda预订的，请务必在聊天消息中发送您的邮箱地址。发送时请去掉 @ 和 .（点）。Agoda的聊天经常出错。","Agodaでご予約の場合は、必ずメールアドレスをチャットメッセージでお送りください。@ と .（ドット）は除いてお送りください。Agodaはチャットの不具合が多いです。"],
 m6:["체크아웃 시 문 앞의 QR 코드를 체크해 주세요.", "At check-out, please scan the QR code at the door.", "退房时，请扫描门前的二维码。", "チェックアウトの際は、ドアの前のQRコードを読み取ってください。"],
 tap_open:["눌러서 보기","Tap to view","点击查看","タップして見る"],
 self_room:["방번호는 예약하신 어플 메시지로 전달됩니다.", "Your room number will be sent through the booking app message.", "房间号将通过预订App消息发送。", "部屋番号は予約アプリのメッセージでお送りします。"],
@@ -314,11 +329,12 @@ return e}
 function renderSheet(){if(!cur)return;$("st").textContent=t(cur.t);$("xb").textContent=t("close");var sb=$("sb");sb.innerHTML="";cur.b.forEach(function(b){sb.append(R(b))})}
 function openS(id){S.forEach(function(s){if(s.id==id)cur=s});renderSheet();$("sc").scrollTop=0;$("sheet").classList.add("open");document.documentElement.style.overflow="hidden";$("xb").focus()}
 function closeS(){$("sheet").classList.remove("open");document.documentElement.style.overflow="";cur=null}
+var GO={};
 function apply(){
 document.documentElement.lang=LC[L];
 document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.getAttribute("data-t"))});
 var g=$("grid");g.innerHTML="";
-var GRP=[["g1",["route","checkin","parking","contact","amenity","luggage","rules","about"]],["g2",["trash","toilet","home"]],["g3",null]];GRP.forEach(function(gp){var w=E("section","grp "+gp[0]);w.append(E("h2","",t(gp[0])));if(gp[1]){var gi=E("div","grid");gp[1].forEach(function(id){S.forEach(function(s){if(s.id!=id)return;var b=E("button","tile");b.append(E("span","ic",s.ic),E("b","",t(s.t)),E("span",s.id=="home"?"big":"",t(s.s)));b.onclick=function(){openS(s.id)};gi.append(b)})});w.append(gi)}else{w.append(E("p","",t("g3_m")))}g.append(w)});
+var GRP=[["g1",["route","checkin","parking","contact","amenity","luggage","rules","about"]],["g2",["trash","toilet","home"]],["g3",null]];GRP.forEach(function(gp){var w=E("section","grp "+gp[0]);var h=E("h2","",gp[1]?null:t(gp[0]));w.append(h);if(gp[1]){var gi=E("div","grid");(function(k,w,h){var x=E("span","gx");x.append(E("b","",t(k)),E("small","",t(k+"_hint")));h.append(x,E("span","gc","▾"));h.className="gh";h.setAttribute("role","button");h.tabIndex=0;function u(){w.classList.toggle("shut",!GO[k]);h.setAttribute("aria-expanded",GO[k]?"true":"false")}h.onclick=function(){GO[k]=!GO[k];u()};h.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();h.onclick()}};u()})(gp[0],w,h);gp[1].forEach(function(id){S.forEach(function(s){if(s.id!=id)return;var b=E("button","tile");b.append(E("span","ic",s.ic),E("b","",t(s.t)),E("span",s.id=="home"?"big":"",t(s.s)));b.onclick=function(){openS(s.id)};gi.append(b)})});w.append(gi)}else{w.append(E("p","",t("g3_m")))}g.append(w)});
 var lg=$("langs");lg.innerHTML="";
 LN.forEach(function(n,i){var b=E("button","",n);b.setAttribute("aria-pressed",i==L);b.onclick=function(){L=i;try{localStorage.setItem("lang",i)}catch(z){}apply()};lg.append(b)});
 renderSheet()}
