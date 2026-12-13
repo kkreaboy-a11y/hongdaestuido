@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>Stay Guide (4pmH)</title>
 <meta name="claude:search" content="숙소 손님용 다국어(한국어·영어·중국어·일본어) 이용 안내 페이지. 체크인 이전 안내와 숙소 이용법 묶음을 눌러 펼치고, 카드를 누르면 오시는 길·체크인·쓰레기·가전 사용법 같은 상세 안내가 열립니다. 초록·노랑·빨강 묶음으로 나뉜 모바일 카드형 스테이 가이드입니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -346,7 +347,7 @@ function apply(){
 document.documentElement.lang=LC[L];
 document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.getAttribute("data-t"))});
 var g=$("grid");g.innerHTML="";S.forEach(function(s){if(s.id!="contact")return;var b=E("button","tile emg");var x=E("div","et");x.append(E("b","",t(s.t)),E("span","",t(s.s)));b.append(E("span","ic",s.ic),x,E("span","ar","›"));b.onclick=function(){openS(s.id)};g.append(b)});
-var GRP=[["g1",["keta","route","checkin","parking","amenity","luggage","rules","about"]],["g2",["trash","toilet","hotwater","home"]],["g3",null]];GRP.forEach(function(gp){var w=E("section","grp "+gp[0]);var h=E("h2","",gp[1]?null:t(gp[0]));w.append(h);if(gp[1]){var gi=E("div","grid");(function(k,w,h){var x=E("span","gx");x.append(E("b","",t(k)),E("small","",t(k+"_hint")));h.append(x,E("span","gc","▾"));h.className="gh";h.setAttribute("role","button");h.tabIndex=0;function u(){w.classList.toggle("shut",!GO[k]);h.setAttribute("aria-expanded",GO[k]?"true":"false")}h.onclick=function(){GO[k]=!GO[k];u()};h.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();h.onclick()}};u()})(gp[0],w,h);gp[1].forEach(function(id){if(id=="keta"&&L==0)return;S.forEach(function(s){if(s.id!=id)return;var b=E("button","tile");b.append(E("span","ic",s.ic),E("b","",t(s.t)),E("span",s.id=="home"?"big":"",t(s.s)));b.onclick=function(){openS(s.id)};gi.append(b)})});w.append(gi)}else{w.append(E("p","",t("g3_m")))}g.append(w)});
+var GRP=[["g1",["keta","route","checkin","parking","amenity","luggage","about"]],["g2",["rules","trash","toilet","hotwater","home"]],["g3",null]];GRP.forEach(function(gp){var w=E("section","grp "+gp[0]);var h=E("h2","",gp[1]?null:t(gp[0]));w.append(h);if(gp[1]){var gi=E("div","grid");(function(k,w,h){var x=E("span","gx");x.append(E("b","",t(k)),E("small","",t(k+"_hint")));h.append(x,E("span","gc","▾"));h.className="gh";h.setAttribute("role","button");h.tabIndex=0;function u(){w.classList.toggle("shut",!GO[k]);h.setAttribute("aria-expanded",GO[k]?"true":"false")}h.onclick=function(){GO[k]=!GO[k];u()};h.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();h.onclick()}};u()})(gp[0],w,h);gp[1].forEach(function(id){if(id=="keta"&&L==0)return;S.forEach(function(s){if(s.id!=id)return;var b=E("button","tile");b.append(E("span","ic",s.ic),E("b","",t(s.t)),E("span",s.id=="home"?"big":"",t(s.s)));b.onclick=function(){openS(s.id)};gi.append(b)})});w.append(gi)}else{w.append(E("p","",t("g3_m")))}g.append(w)});
 var lg=$("langs");lg.innerHTML="";
 LN.forEach(function(n,i){var b=E("button","",n);b.setAttribute("aria-pressed",i==L);b.onclick=function(){L=i;try{localStorage.setItem("lang",i)}catch(z){}apply()};lg.append(b)});
 renderSheet()}
