@@ -7,6 +7,8 @@
 <title>弘大9号出口民宿 · 首尔弘大入口站9号出口直连整套公寓</title>
 <meta name="claude:search" content="A bright, photo-led booking website in Simplified Chinese for nine whole apartments in a building connected to Hongik Univ. Station Exit 9 in Seoul, plus a separate house. Visitors browse the nine units as a 3×3 photo grid, read real 10/10 guest reviews, see airport-train directions, copy a WeChat ID and jump to booking sites. Warm white background, dark text and a single red accent, like a Xiaohongshu-style homestay page.">
 <meta name="description" content="首尔弘大入口站9号出口直连大楼的整套公寓，共9间，每间最多6人。仁川机场坐机场快线直达，不用出站。Booking.com 住客评分9.1（128条评价）。自助入住。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="弘大9号出口民宿"><meta property="og:title" content="弘大9号出口民宿 · 弘大入口站9号出口直连整套公寓"><meta property="og:description" content="首尔弘大入口站9号出口直连，9间整套公寓，每间3张Queen大床、最多6人。机场快线直达，自助入住。"><meta property="og:url" content="https://hongdae9stay.com/"><meta property="og:image" content="https://hongdae9stay.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fbf8f4">
+<link rel="icon" type="image/png" href="https://hongdae9stay.com/img/icon.png"><link rel="apple-touch-icon" href="https://hongdae9stay.com/img/icon.png">
 <meta name="keywords" content="首尔民宿,弘大民宿,弘大入口站,首尔整套公寓,韩国民宿,弘大住宿,首尔自由行住宿">
 <style>
 :root{color-scheme:light;--bg:#fbf8f4;--sf:#fff;--sf2:#f3eee7;--ln:#e7dfd4;--ink:#1b1a1d;--mu:#6d6862;--rd:#e5303c;--rd2:#c41f2b;--rt:#fdeeee;--sh:0 8px 28px rgba(60,40,20,.08)}
@@ -155,6 +157,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,248,244,.92);backdro
 @media(max-width:420px){.hcard{grid-template-columns:110px minmax(0,1fr)}}
 </style>
 <section class="blk" id="rooms"><div class="wrap">
+  <div id="res"></div>
   <div class="rg">
     <div class="side">
       <h2 class="st" data-u="gridT"></h2>
@@ -172,6 +175,11 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,248,244,.92);backdro
 
 <style>
 .why{background:var(--sf)}
+.tile span u{display:block;text-decoration:none;font-size:13px;font-weight:800;margin-bottom:1px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.wx{display:block}.iq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.iq label{display:flex;flex-direction:column;background:var(--sf2);border-radius:12px;padding:8px 12px}.iq label:first-child,.iq label:nth-child(4),.iq .btn{grid-column:1/-1}.iq span{font-size:12px;color:var(--mu)}.iq input,.iq select{background:none;border:0;color:var(--ink);font:600 16px/1.4 inherit;font-family:inherit;padding:2px 0;width:100%}
+#iqe:not(:empty){color:var(--rd);margin-top:8px}#iqo{margin-top:16px}.iqm pre{white-space:pre-wrap;font:inherit;background:var(--sf2);border-radius:12px;padding:12px;margin:8px 0}.iqc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--ln)}
+#res:not(:empty){margin-bottom:40px}#res .st{font-size:clamp(20px,3vw,28px)}.rsl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.rsc{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.rsp{display:block;aspect-ratio:4/3;position:relative;background:#e9e1d6;color:var(--mu)}.rsp .ph{position:absolute;inset:0}.rsb{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}.rsb h3{font-size:18px;font-weight:800;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.rsb h3 small{font-size:13px;font-weight:700;color:var(--rd)}.rsb p{font-size:13px;color:var(--mu);margin:2px 0}.rsb .ft i{font-style:normal;display:inline-block;background:var(--sf2);border-radius:99px;padding:2px 8px;margin:4px 4px 0 0;font-size:12px;color:#3d3934}.rsa{display:flex;gap:8px;margin-top:auto;padding-top:10px}.rsa .btn{flex:1;min-height:40px;padding:8px 10px;font-size:14px;text-align:center;justify-content:center}.rsf{font-size:13px;color:var(--mu);margin-top:12px}
+@media(max-width:900px){.rsl{grid-template-columns:1fr 1fr}}@media(max-width:520px){.rsl{grid-template-columns:1fr}.rsc{flex-direction:row}.rsp{width:38%;aspect-ratio:auto;min-height:150px}}
 .wi.tr{grid-column:1/-1;border:1.5px solid var(--rd)}.wi.tr .rg2{font-size:13px;color:var(--mu);margin-top:6px}
 footer details{margin-bottom:14px}footer details ul{margin:0;padding:0 18px 14px 36px;color:#4a4640}footer details li{margin:4px 0}
 .wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -393,33 +401,37 @@ const OTA={ // 예약 사이트 주소 (비우면 버튼이 안 보임) · 携�
  trip:"", agoda:"", booking:"https://www.booking.com/hotel/kr/netflix-amp-1sec-from-hongdae-sub-amp-wifi-1.html", airbnb:""
 };
 const SCORE={v:"9.1",n:128,comfort:"9.4",clean:"9.4",value:"9.3",pct:73}; // Booking.com 관리화면 기준 (2026-12-18)
-// 사진: 부킹닷컴 숙소 사진 "ID:키" (직접 올린 파일은 "img/파일.jpg"처럼 경로)
-const PH={"hero":["744756164:3df324e77aece7fdc98510c4909bf54160d77967b60a5575a0e22bd9904d13f6","744767568:cdf5f952db1cd0738d6b231c947df28fda79ec0ccda38dc0e2efb79e6fbd75e8","744775319:732d668deb3921b40d0f24bc925878b65106b6e45921c7c5fcfe9194100cf9fe","744778061:d665ae1d4a70e4c8aa9845d8bf46d9e71f3de8c4628b13c2b89da762067ac4de"],"01":["743474252:4dbfdb5a5f4b1d85c15a5284491aeaaec7891011ae97b66e49670fa58a901a92","732984364:70d9ff23eadcdb70e5b80f7a29032208bb6ba9bc4f789ae6f416cc3c154d60db","732984381:6c348636f1b158d5ad9d31e600211a6662bb6255b19330827b7c1d9590d6f486","732984349:68da5b9e7e24c9b78cca2e0de7b13dc088fecacecc83faa7436b0386fd31f9cb","732984375:7bf2bcb278cbb2f21ec20641fcd5eab250d0e996dabc847d8655499165c01a1c","743474634:6d665d6bdb5a092e31c2bcc71342b8dd86a69057ee663c40cac1cddc0f345b48","732984367:639a51491e5238c5b63052ce23f415ce42262eec47a86d54ab90002cd04ea9ac","732984377:e30a6c418a8184796d7c0c287c22cdae544cecf8ffedcbab046f5290fd1d4781","732984371:e463fad84e2b201c45497ecc9cb391203c00fd4ffae556217a793c8627f469a7","732984335:290fe91695045ba335660b9191b28435ea074dfe1f7d04046f4acc0a9c77435e","732984365:d44b02c91ec40a6844eda90269c5026b41580dcf752749e6c29e0be36b9b8b43","732984339:8a77579d4833806ef38aebef8650ca02bac569ac446f5f6f77b9390418d61d4d","732984347:5ee9d5ce5816a5d25b9414b38b5984f3361cf0608e1cbc1e252da6d284cf630e","732984343:17bb02794a124b06485d5e9034ff258eecffffaac50681acc61f5714657422fc","732984351:dbaa0bf2d0f1bb1f7ef3689ec62fc121112cf9b1a5cbfb82fe02ccfef18e2265","732984355:abf83e5c9eb591283924470356a11513b481b07b0bfe27abb4a9feb8f95804c9","732984360:701009e40913e1e6e32fab46e850711b199d5ebe71801acb6e83e19956d7ea73","732984361:1ff59330db68dbd1a84ad374675c52f46ea19d4a3129681efe6641b34c9b29ad","732984362:dea98cb0145ecf485064a1b54b67ec1de740d48bd845f7f05c898ce0b3ac3c82","732984369:28452569eb45376d6b052ad53ab4790cd04d6751c9aacaaa2f7313f01c1563ae","732984372:78c07442a7e05acf9e8735213eeeb4b66814f218e95b693f9d25d16f626b12c9"],"02":["743474729:b8f995b332ac2f796b9e390a7b21284295dd493cce00929ed3f7a1ac90f09361","744821949:19df337c8b3e7c694ba0034ef9c9669f1da33ba37d7443aff89b0b4a2a82ad18","744819531:42ac600fda08bb7cd75d324bb139da75665e814c5deccd4746bb92ac1ad68201","744820790:63dec4d18ec687394d6e8ccb178304501da74ce87372ba05cd350e53b0b1e636","744757613:6a25eeb051cfb9b8e03484c54b62f592b744932b9c8c12b4d788964bf05369d5","743474512:7c68d09a5a6d815f5d9a810a4e38afcebceb52db0a7482cbb7f000c870157de7","744828905:7a9e770d54b053b29f11de393d16d29fb3fe8c55f82695cee4c7699094ce3899","743474634:6d665d6bdb5a092e31c2bcc71342b8dd86a69057ee663c40cac1cddc0f345b48","744777374:8303b9988a2c008d41a3a3e5651245bf6ed779f6af60401b53265cc734e58e95","744822595:773728ad41c31c62bccafda83fbeb27c49cf2ed1eed987679f7107a65d7c688c","732984365:d44b02c91ec40a6844eda90269c5026b41580dcf752749e6c29e0be36b9b8b43","732984339:8a77579d4833806ef38aebef8650ca02bac569ac446f5f6f77b9390418d61d4d","732984347:5ee9d5ce5816a5d25b9414b38b5984f3361cf0608e1cbc1e252da6d284cf630e","732984355:abf83e5c9eb591283924470356a11513b481b07b0bfe27abb4a9feb8f95804c9","744831761:013ab3aa1f67a097b7c939cb03e13d639f8aa33dabe0846c739073eb4ae2119e","744832378:378df8c5f08e751a831ede9368be02fa4e3dff627e72a90b7824902ec2adfcbc"],"03":["744785609:7c8775831fe652bb77a81419c58279358073e194c0ac231c348b2d878bc46a53","744787177:e79a8513972ff73d968b82f320f62cb35241ce4186628085ace556f024c50e8b","743474316:a5a49e833d42007351ef3086e2c474311913cb15468e7db3ea00cd8e0cd22114","744787069:4d322a187aa9aeec598c36685b8514efb485d2c7d5cef0b84ca896bbb0d50c4c","744787060:ad39cd47c03677061591b6a9b1799dc11a7b6a13042c04098cc726ddf1ee931d","743474634:6d665d6bdb5a092e31c2bcc71342b8dd86a69057ee663c40cac1cddc0f345b48","744787245:6636703d0b86c7c7b51dd5f19f6abed63c486640325e8f6515427f6278cfe8b3","744784595:f4a095f111fd4625e199588f2f6feeaad6106d051d8b5c9ca4799c669b193cb5","744815595:60c7c2e238f9b126bb65e581dcb3a8e305f2a50d5c83533bf364f54050e716b4","732984365:d44b02c91ec40a6844eda90269c5026b41580dcf752749e6c29e0be36b9b8b43","732984339:8a77579d4833806ef38aebef8650ca02bac569ac446f5f6f77b9390418d61d4d","732984355:abf83e5c9eb591283924470356a11513b481b07b0bfe27abb4a9feb8f95804c9","732984347:5ee9d5ce5816a5d25b9414b38b5984f3361cf0608e1cbc1e252da6d284cf630e","744818393:b2120ff7665670dbd34e901ecf01d0e9dd3da3787dedeedfb1a4590c4c991c10"],"04":["744784521:223af7e0801d4b58cb69535afb4c9019f76ec1bb6e6c095c413034f4239daeda","744757613:6a25eeb051cfb9b8e03484c54b62f592b744932b9c8c12b4d788964bf05369d5","744784531:f9b4bf5f08020f7fa1e7c4904b129314aa05bc399e1fd13e6ae6b6ea28ca4277","744784587:995c6b3182a279a72c95c7ea2b001650c66911b8486277c267e78e93724fa978","744784648:b5ec908aa8903d37d01336f4500a0f75a75002b9ca72ff914d24002fba5a3999","744784590:52ab9eaea1d1b654ceb5f1540f37f49878b6260474c0f8d3fc7323ec78d49c53","744784602:beb05081dea1815104c7f9b865d26335dc2430be4e02e05aba33c57e4d04f452","744784626:f82a3272f8ad9dd28dde7a1f8ea378b0ee535a3b77093a8bd0de469d3a668fd0","744784595:f4a095f111fd4625e199588f2f6feeaad6106d051d8b5c9ca4799c669b193cb5","732984365:d44b02c91ec40a6844eda90269c5026b41580dcf752749e6c29e0be36b9b8b43","732984339:8a77579d4833806ef38aebef8650ca02bac569ac446f5f6f77b9390418d61d4d","732984347:5ee9d5ce5816a5d25b9414b38b5984f3361cf0608e1cbc1e252da6d284cf630e","732984355:abf83e5c9eb591283924470356a11513b481b07b0bfe27abb4a9feb8f95804c9","744784528:0978436b5745d1034df9cd2adcfc2fc4a99fa43e2a06d6a3bb7d4f05dbf436a2","743474634:6d665d6bdb5a092e31c2bcc71342b8dd86a69057ee663c40cac1cddc0f345b48"],"05":["744782370:59602b94b4cbcc56753c82a0fcbfa57ee5b6004bb96f952ff4e14e1fad9a931e","743474316:a5a49e833d42007351ef3086e2c474311913cb15468e7db3ea00cd8e0cd22114","744782507:9d8072de49fdae433222a86eb883fc33d0badf5291b0ea9d4888555382e8d734","744782381:be3c516c25b750a169e0841423bc53531abc26ec738b0da7d4da8f200036e630","744782386:6d08a9015d50840d5301c1b2160fbdf3d0853f79486ccebe2336ebcfbdfddeec","744782820:69af33956260021f437b1dc44d05432ad58f24eda84c6606abf0a3d637ed4dec","744783004:11799fcd179acb49b892a49eed31154cb71a49908f95b2b3f430df784ffdad30","743474634:6d665d6bdb5a092e31c2bcc71342b8dd86a69057ee663c40cac1cddc0f345b48","744756999:689bf3e6ed4cbc3766b80dd4a0e4ce30df23e18f3faf7073a8d94d8ef3461b38","744782399:caa400e3614bae2b511b80807f039a12db6e9d5ab2c2fa0fc2b8ef6aa15bab6a","732984365:d44b02c91ec40a6844eda90269c5026b41580dcf752749e6c29e0be36b9b8b43","732984339:8a77579d4833806ef38aebef8650ca02bac569ac446f5f6f77b9390418d61d4d","732984355:abf83e5c9eb591283924470356a11513b481b07b0bfe27abb4a9feb8f95804c9","732984347:5ee9d5ce5816a5d25b9414b38b5984f3361cf0608e1cbc1e252da6d284cf630e"],"06":["744778061:d665ae1d4a70e4c8aa9845d8bf46d9e71f3de8c4628b13c2b89da762067ac4de","744757613:6a25eeb051cfb9b8e03484c54b62f592b744932b9c8c12b4d788964bf05369d5","744781513:61386d6b2a8ade5d217ba8fa2612f3b3699b3f363e3939eec67eec16e677f190","744781509:c6ea27c28bafd3c88f49fdd76069c17e806adbe367a025d1c008dacd327642a3","744780594:082ed1177c4fe6031e242947573e7b754edfa763ec5dcd5f3ca7baa4aa6a3a5a","743474634:6d665d6bdb5a092e31c2bcc71342b8dd86a69057ee663c40cac1cddc0f345b48","744756999:689bf3e6ed4cbc3766b80dd4a0e4ce30df23e18f3faf7073a8d94d8ef3461b38","744777374:8303b9988a2c008d41a3a3e5651245bf6ed779f6af60401b53265cc734e58e95","732984365:d44b02c91ec40a6844eda90269c5026b41580dcf752749e6c29e0be36b9b8b43","732984339:8a77579d4833806ef38aebef8650ca02bac569ac446f5f6f77b9390418d61d4d","732984347:5ee9d5ce5816a5d25b9414b38b5984f3361cf0608e1cbc1e252da6d284cf630e","732984355:abf83e5c9eb591283924470356a11513b481b07b0bfe27abb4a9feb8f95804c9","744781516:a9643402fea6f9b74c164bd2343e15e41cd58a6c8600e09d5cb269323aa44c92"],"07":["744775319:732d668deb3921b40d0f24bc925878b65106b6e45921c7c5fcfe9194100cf9fe","744775876:c6dcc0362686ac6f754ac4bd8e0803d8a7dd88f4e91a4255a1e3c43691ae7252","743474316:a5a49e833d42007351ef3086e2c474311913cb15468e7db3ea00cd8e0cd22114","744775883:33156eb9a884622c4e2b48d4d9b45d09f2b4b98c243f91efb4b8ce2465d04129","743474634:6d665d6bdb5a092e31c2bcc71342b8dd86a69057ee663c40cac1cddc0f345b48","744756999:689bf3e6ed4cbc3766b80dd4a0e4ce30df23e18f3faf7073a8d94d8ef3461b38","744777374:8303b9988a2c008d41a3a3e5651245bf6ed779f6af60401b53265cc734e58e95","744775855:1feda9ec7ad24e94603bd886348e51dd84fce36590f1f015232897b2ef723e10","744775881:c0e0051e074091a7ff1bc56204b0e98272d3d1c86e89ac704472e8922ae53322","732984365:d44b02c91ec40a6844eda90269c5026b41580dcf752749e6c29e0be36b9b8b43","732984339:8a77579d4833806ef38aebef8650ca02bac569ac446f5f6f77b9390418d61d4d","732984355:abf83e5c9eb591283924470356a11513b481b07b0bfe27abb4a9feb8f95804c9","732984347:5ee9d5ce5816a5d25b9414b38b5984f3361cf0608e1cbc1e252da6d284cf630e"],"08":["744756164:3df324e77aece7fdc98510c4909bf54160d77967b60a5575a0e22bd9904d13f6","744756677:150e7d2a69f9e644503b40c33a98032a4ace4ff9b401068dd8b60fc397fc14c6","744757613:6a25eeb051cfb9b8e03484c54b62f592b744932b9c8c12b4d788964bf05369d5","744757063:3fb9f69fa364d393f80ad952b2112fb8e38de3d5d6c19042079f80e2fec96f48","744756995:1bfdd233a3ddc745389be4300c69338bc96afccc907734d7c684e336bf3cc8ab","744756997:37438bb292b46536d731218a45700790fb3248cfd6904499aa7d7dcb447f4133","743474634:6d665d6bdb5a092e31c2bcc71342b8dd86a69057ee663c40cac1cddc0f345b48","744756999:689bf3e6ed4cbc3766b80dd4a0e4ce30df23e18f3faf7073a8d94d8ef3461b38","744757001:6c1648fcef9c48c478fbabf5e635d8e8a18a7a51b29063519cd5055919dddada","732984365:d44b02c91ec40a6844eda90269c5026b41580dcf752749e6c29e0be36b9b8b43","732984339:8a77579d4833806ef38aebef8650ca02bac569ac446f5f6f77b9390418d61d4d","732984347:5ee9d5ce5816a5d25b9414b38b5984f3361cf0608e1cbc1e252da6d284cf630e","732984355:abf83e5c9eb591283924470356a11513b481b07b0bfe27abb4a9feb8f95804c9","744757015:d28d19c49fc38f71769bd45395d2e75273cce26a67e8f2acc8bd37f479c83cee","744757332:219773404918635d3c4a90e268fee6c538604fe6bdc8c77650ef70c53affd6d7"],"09":["744767568:cdf5f952db1cd0738d6b231c947df28fda79ec0ccda38dc0e2efb79e6fbd75e8","744768216:53361f08bf93980615de75313bc5f008e98742ffb95dad57c0b7a41d970a074d","743474316:a5a49e833d42007351ef3086e2c474311913cb15468e7db3ea00cd8e0cd22114","744768625:07fdf547547023c5ebab82d224255da01085d7f37f0847cc1e7d6109d05518a3","744768289:a33ed7ba7188ad8b6eb39e7774a0c75c4471178d3982a28715000be932e52985","744768340:43b79a5fc99f3ad54f77b2b790b695cac7e7ef2711e03f807ad65ad2a147053d","744768377:ae3d40bf56f85e77db73d377b88350d1ff633c370bd7297161dad9461b5169f9","743474634:6d665d6bdb5a092e31c2bcc71342b8dd86a69057ee663c40cac1cddc0f345b48","744768476:45ecc9b38cea7dfbbe8f75b6b18e6142eec093074d68363a8edc444473c48ce1","744768743:085319da53ff3ca04bab8937ea663e374382a6318ba367dc85d08e385f31be0c","732984365:d44b02c91ec40a6844eda90269c5026b41580dcf752749e6c29e0be36b9b8b43","732984339:8a77579d4833806ef38aebef8650ca02bac569ac446f5f6f77b9390418d61d4d","732984347:5ee9d5ce5816a5d25b9414b38b5984f3361cf0608e1cbc1e252da6d284cf630e","732984355:abf83e5c9eb591283924470356a11513b481b07b0bfe27abb4a9feb8f95804c9","744768269:37c99097455be646d715b3a1984c66d12ca4f0eda74a5ca5d8848c5e54dc33dd"]};
+// 사진: 직접 올린 파일 "img/파일.jpg" (PC용 1440px). 같은 이름의 "파일.m.jpg"가 휴대폰용(880px)
+const PH={"hero":["img/08-1.jpg","img/09-1.jpg","img/07-1.jpg","img/06-1.jpg"],"01":["img/01-1.jpg","img/01-2.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-h.jpg","img/c-plug.jpg"],"02":["img/02-1.jpg","img/02-2.jpg","img/02-3.jpg","img/02-4.jpg","img/02-5.jpg","img/02-6.jpg","img/02-7.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-r.jpg","img/c-plug.jpg"],"03":["img/03-1.jpg","img/03-2.jpg","img/03-3.jpg","img/03-4.jpg","img/03-5.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-h.jpg","img/c-plug.jpg"],"04":["img/04-1.jpg","img/04-2.jpg","img/04-3.jpg","img/04-4.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-r.jpg","img/c-plug.jpg"],"05":["img/05-1.jpg","img/05-2.jpg","img/05-3.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-h.jpg","img/c-plug.jpg"],"06":["img/06-1.jpg","img/06-2.jpg","img/06-3.jpg","img/06-4.jpg","img/06-5.jpg","img/06-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/06-view.jpg","img/c-plug.jpg"],"07":["img/07-1.jpg","img/07-2.jpg","img/07-3.jpg","img/07-4.jpg","img/07-5.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-h.jpg","img/c-plug.jpg"],"08":["img/08-1.jpg","img/08-2.jpg","img/08-3.jpg","img/08-4.jpg","img/08-5.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-r.jpg","img/c-plug.jpg"],"09":["img/09-1.jpg","img/09-2.jpg","img/09-3.jpg","img/09-4.jpg","img/09-5.jpg","img/09-6.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-h.jpg","img/c-plug.jpg"]};
+const TAGS={"01":["蓝调 · 6人长桌","Blue · table for 6","ブルー・6人テーブル","블루 · 6인 식탁"],"02":["原木风 · 街景","Wood · street view","ウッド調・街ビュー","원목 · 거리 뷰"],"03":["白色系 · 采光好","White · bright","ホワイト・明るい","화이트 · 채광"],"04":["吊椅 · 原木桌","Hanging chair","ハンギングチェア","행잉 체어"],"05":["吧台 · 奶油粉","Bar table · pink","バーテーブル","바 테이블 · 핑크"],"06":["绿墙 · 休闲椅","Green wall","グリーンの壁","그린 월"],"07":["粉色系 · 摇椅","Pink · rocking chair","ピンク・ロッキングチェア","핑크 · 흔들의자"],"08":["复古撞色","Retro colors","レトロカラー","레트로 컬러"],"09":["法式水晶灯","French chandelier","シャンデリア","프렌치 샹들리에"]}; // 방별 특징 한 줄
+const FT=[["洗烘一体","Washer-dryer","洗濯乾燥機","세탁·건조"],["干湿分离","Separate shower","バス・トイレ別","건식 분리"],["智能马桶盖","Bidet","温水洗浄便座","비데"]]; // 9개 방 공통 태그
 const CI={"01":"16:00","02":"16:00","03":"15:00","04":"16:00","05":"16:00","06":"15:00","07":"15:00","08":"16:00","09":"15:00"}; // 숙소별 체크인 시간
 const U=n=>({id:"u"+n,g:"lg",no:n,ci:CI[n]||"15:00",max:6,
  n:[`${n}号房`,`No.${n}`,`${n}号室`,`${n}호`],
  beds:[["3张Queen大床","3 queen beds","クイーンベッド3台","퀸 침대 3개"]],
  hl:[["一室公寓","Open-plan apartment","ワンルームアパート","원룸형 아파트"]],
- ph:PH[n]||[],ota:OTA});
+ ph:PH[n]||[],tg:TAGS[n],ota:OTA});
 const R=["01","02","03","04","05","06","07","08","09"].map(U).concat([
  {id:"serene-0f",g:"sr",no:"0F",ci:"16:00",max:10,n:["Serene House · 0F 花园层","Serene House · Garden floor (0F)","セリーンハウス・0F","세린 하우스 0F(지하)"],beds:[["2间卧室 · 5张Queen大床 · 1个卫生间 · 宽敞客厅","2 bedrooms · 5 queen beds · 1 bathroom · large living room","寝室2室・クイーンベッド5台・バスルーム1・広いリビング","방 2개 · 퀸 침대 5개 · 화장실 1개 · 넓은 거실"]],hl:[["独立出入口","Own entrance","専用入口","독립 출입"]],ph:[],ota:{trip:"",agoda:"",booking:"",airbnb:""}},
  {id:"serene-1f",g:"sr",no:"1F",ci:"16:00",max:14,n:["Serene House · 1F","Serene House · 1F","セリーンハウス・1F","세린 하우스 1층"],beds:[["3间卧室 · 7张Queen大床 · 2个卫生间 · 宽敞客厅","3 bedrooms · 7 queen beds · 2 bathrooms · large living room","寝室3室・クイーンベッド7台・バスルーム2・広いリビング","방 3개 · 퀸 침대 7개 · 화장실 2개 · 넓은 거실"]],hl:[["独栋 · 整层独享","Whole floor to yourselves","フロア貸切","층 전체 단독 사용"]],ph:[],ota:{trip:"",agoda:"",booking:"",airbnb:""}},
  {id:"serene-2f",g:"sr",no:"2F",ci:"16:00",max:10,n:["Serene House · 2F","Serene House · 2F","セリーンハウス・2F","세린 하우스 2층"],beds:[["3间卧室 · 5张Queen大床 · 1个卫生间 + 1个独立淋浴间 · 露台","3 bedrooms · 5 queen beds · 1 bathroom + separate shower room · terrace","寝室3室・クイーンベッド5台・バスルーム1＋シャワー室1・テラス","방 3개 · 퀸 침대 5개 · 화장실 1개 + 별도 샤워실 1개 · 테라스"]],hl:[["独栋 · 整层独享","Whole floor to yourselves","フロア貸切","층 전체 단독 사용"]],ph:[],ota:{trip:"",agoda:"",booking:"",airbnb:""}}
 ]);
 // 실제 Booking.com 10점 만점 후기에서 좋은 내용만 원문 그대로 발췌 (tr = 중국어 번역)
+// 후기 목록 — 여기서 직접 고치거나 추가합니다. n=이름, d=연-월, t=본문, b=덧붙임, tr=중국어 번역(외국어 후기), s=출처(booking/agoda/wechat), sc=점수(없으면 생략)
+const SRC={booking:"Booking.com",agoda:"Agoda",wechat:["微信直订住客","Direct booking guest","直接予約のゲスト","직접 예약 손님"]};
 const REV=[
- {n:"Lai Har",d:"2026-11",t:"從機場坐機鐵線直達民宿，民宿主人提供的路線指引很清楚，非常容易找到上樓的電梯，環境舒適安全，期望下次再來住宿。",b:"位置非常方便，地鐵站就在樓下。"},
- {n:"Shihyi",d:"2026-08",t:"地點方便，乾淨整齊，跟照片完全一樣！"},
- {n:"kao",d:"2026-02",t:"民宿位置真的超方便，24小時進出也沒問題，晚上一樓大廳會有管理員看守，倒垃圾也很方便。",b:"出發前可以取得與房東聯絡方式，不至於找不到人，民宿主人也能快速解決問題 ，下次會再回來住宿。值得推薦"},
- {n:"豐繼",d:"2026-06",t:"非常棒！！期待下次入住❤️❤️",b:"地理位置超好！ 住宿環境非常好👍"},
- {n:"周",d:"2026-02",t:"離弘大鬧區非常近！",b:"位置、還有電熱的床鋪、漂亮的設計"},
- {n:"千郁",d:"2026-01",t:"空間很大，交通方便，周邊資訊房內設備介紹清楚明瞭"},
- {n:"WANTING",d:"2026-04",t:"地點方便 設備齊全 有問題都能很快回覆"},
- {n:"Sumika",d:"2026-12",t:"次韓国に行く時もまた泊まりたいです。",b:"駅から近い。 バストイレ別で必要なものが全部ある。",tr:"下次去韩国还想住这里。离车站很近，卫浴分开，需要的东西一应俱全。"},
- {n:"Tehaamana",d:"2026-12",t:"Un séjour très confortable ! Tout y est ! C’est très spacieux, calme et très propre.",b:"Tout ! Le confort et le calme !",tr:"住得非常舒服！什么都有！空间很大，安静又很干净。——一切都好！舒适又安静！"},
- {n:"黃",d:"2026-03",t:"處於鬧區 很好逛"},
- {n:"Claudia Michelle",d:"2026-12",t:"Excelente ubicación",b:"Increíble ubicación y fácil acceso",tr:"位置绝佳，交通方便。"},
- {n:"Pamela",d:"2025-12",t:"位置優越"}
+ {n:"Lai Har",d:"2026-11",s:"booking",sc:10,t:"从机场坐机场快线直达民宿，房东给的路线指引很清楚，很容易就找到上楼的电梯，环境舒适又安全，希望下次再来住。",b:"位置非常方便，地铁站就在楼下。"},
+ {n:"Shihyi",d:"2026-08",s:"booking",sc:10,t:"位置方便，干净整齐，和照片完全一样！"},
+ {n:"kao",d:"2026-02",s:"booking",sc:10,t:"民宿位置真的超方便，24小时进出也没问题……倒垃圾也很方便。",b:"出发前就能拿到房东的联系方式，不会找不到人，房东也能很快解决问题，下次还会再来住。值得推荐"},
+ {n:"丰继",d:"2026-06",s:"booking",sc:10,t:"非常棒！！期待下次入住❤️❤️",b:"地理位置超好！住宿环境非常好👍"},
+ {n:"周",d:"2026-02",s:"booking",sc:10,t:"离弘大商圈非常近！",b:"位置，还有电热的床铺、漂亮的设计"},
+ {n:"千郁",d:"2026-01",s:"booking",sc:10,t:"空间很大，交通方便，周边信息和房内设备的介绍清楚明了"},
+ {n:"WANTING",d:"2026-04",s:"booking",sc:10,t:"位置方便，设备齐全，有问题都能很快回复"},
+ {n:"Sumika",d:"2026-12",s:"booking",sc:10,t:"次韓国に行く時もまた泊まりたいです。",b:"駅から近い。 バストイレ別で必要なものが全部ある。",tr:"下次去韩国还想住这里。离车站很近，卫浴分开，需要的东西一应俱全。"},
+ {n:"Tehaamana",d:"2026-12",s:"booking",sc:10,t:"Un séjour très confortable ! Tout y est ! C’est très spacieux, calme et très propre.",b:"Tout ! Le confort et le calme !",tr:"住得非常舒服！什么都有！空间很大，安静又很干净。——一切都好！舒适又安静！"},
+ {n:"黄",d:"2026-03",s:"booking",sc:10,t:"在闹市区，很好逛"},
+ {n:"Claudia Michelle",d:"2026-12",s:"booking",sc:10,t:"Excelente ubicación",b:"Increíble ubicación y fácil acceso",tr:"位置绝佳，交通方便。"},
+ {n:"Pamela",d:"2025-12",s:"booking",sc:10,t:"位置优越"}
 ];
 /* ================= 편집 영역 끝 ================= */
 
@@ -456,6 +468,13 @@ const T={
  trustT:["韩国正规注册经营 · 可用于签证、入境卡、K-ETA","Registered business in Korea · valid for visa, arrival card & K-ETA","韓国の正規登録事業者・ビザ／入国カード／K-ETAに利用可","정식 등록 사업자 · 비자·입국카드·K-ETA에 사용 가능"],
  trustP:["我们是在韩国正式注册的经营者。预订确认后，会把签证申请、入境卡和K-ETA需要的住宿地址、联系电话发给您。","We are a registered business in Korea. Once your booking is confirmed, we send the accommodation address and phone number you need for visa applications, the arrival card and K-ETA.","韓国で正式に登録された事業者です。予約確定後、ビザ申請・入国カード・K-ETAに必要な宿泊先の住所と電話番号をお送りします。","한국에 정식 등록된 사업자입니다. 예약이 확정되면 비자 신청·입국카드·K-ETA에 필요한 숙소 주소와 연락처를 보내 드립니다."],
  termsL:[["以下规则适用于通过微信直接预订。","These terms apply to direct bookings made via WeChat.","WeChatでの直接予約に適用されます。","위챗으로 직접 예약할 때 적용됩니다."],["订金：支付总房费的35%作为订金后，预订确认。","Deposit: your booking is confirmed once a deposit of 35% of the total is paid.","予約金：宿泊料金の35%をお支払いいただくと予約確定となります。","예약금: 총 숙박비의 35%를 입금하시면 예약이 확정됩니다."],["取消：入住日30天前取消，退还已付款项；距入住日不足30天取消，只退还总房费的5%，订金中其余的30%不予退还。","Cancellation: cancel at least 30 days before check-in and we refund what you paid; within 30 days of check-in, we refund 5% of the total and keep the remaining 30% of the deposit.","キャンセル：チェックイン日の30日前までのキャンセルはお支払い済みの金額を返金します。それ以降は宿泊料金の5%のみ返金し、予約金の残り30%は返金できません。","취소: 체크인 30일 전까지 취소하시면 환불해 드립니다. 그 이후에는 총 숙박비의 5%만 환불되고, 예약금 중 나머지 30%는 환불되지 않습니다."],["通过 Booking.com、Agoda 等平台预订的，按各平台的规则办理。","Bookings made on Booking.com, Agoda or other platforms follow that platform's policy.","Booking.com・Agodaなどでのご予約は、各サイトの規定に従います。","Booking.com·Agoda 등 플랫폼 예약은 각 플랫폼 규정을 따릅니다."]],
+ iqT:["微信咨询","Ask on WeChat","WeChatで問い合わせ","위챗 문의"],iqP:["先填这三项，生成第一条消息，再用微信发给我们。","Fill these in first and we prepare your first message to send on WeChat.","まず3項目を入力すると、WeChatで送る最初のメッセージを用意します。","먼저 세 가지를 입력하면 위챗으로 보낼 첫 메시지를 만들어 드려요."],
+ iqRoom:["房间","Apartment","部屋","숙소"],iqPick:["请选择","Select","選択","선택"],iqAny:["还没想好，请推荐","Not sure, please recommend","未定・おすすめ希望","미정 · 추천 원해요"],iqGo:["生成咨询内容","Prepare my message","メッセージを作成","문의 내용 만들기"],
+ iqNeed:["请先选好房间、入住和退房日期。","Please choose an apartment and both dates.","部屋と日程を選択してください。","숙소와 입실·퇴실 날짜를 먼저 골라 주세요."],iqMsgL:["第一条消息（已复制）","Your first message (copied)","最初のメッセージ（コピー済み）","첫 메시지 (복사됨)"],iqCopy:["再复制一次","Copy again","もう一度コピー","다시 복사"],
+ iqHow:["打开微信 → 添加朋友 → 搜索微信号 → 粘贴消息发送","Open WeChat → Add Contacts → search the ID → paste and send","WeChat →「友だち追加」でIDを検索 → 貼り付けて送信","위챗 → 친구 추가 → ID 검색 → 메시지 붙여넣고 전송"],iqOpen:["打开微信","Open WeChat","WeChatを開く","위챗 열기"],iqCopied:["已复制，去微信粘贴发送","Copied. Paste it in WeChat","コピーしました。WeChatに貼り付けてください","복사했어요. 위챗에 붙여넣으세요"],
+ iqM0:["你好，想咨询弘大9号出口民宿：","Hi, I'd like to ask about Hongdae Exit 9 Stay:","こんにちは。弘大9番出口ステイについて問い合わせです：","안녕하세요, 홍대 9번 출구 스테이 문의드립니다:"],iqM1:["房间：{r}","Apartment: {r}","部屋：{r}","숙소: {r}"],iqM2:["日期：{ci} 入住，{co} 退房（{k}晚）","Dates: check-in {ci}, check-out {co} ({k} nights)","日程：{ci} チェックイン、{co} チェックアウト（{k}泊）","날짜: {ci} 체크인, {co} 체크아웃 ({k}박)"],iqM3:["人数：{n}人","Guests: {n}","人数：{n}名","인원: {n}명"],
+ resT:["{ci} – {co} · {k}晚 · {g}","{ci} – {co} · {k} nights · {g}","{ci} – {co}・{k}泊・{g}","{ci} – {co} · {k}박 · {g}"],resNone:["所选日期9间都已订满，换个日期试试，或微信问我们。","All nine are booked for these dates. Try other dates or message us.","この日程は9室とも満室です。別の日程でお試しいただくか、お問い合わせください。","고른 날짜에는 9곳 모두 예약이 찼어요. 날짜를 바꾸거나 문의해 주세요."],
+ resView:["看照片","Photos","写真を見る","사진 보기"],resFull:["已订满：","Booked:","満室：","예약 마감:"],resSr:["{n}人也可以整层住独栋 Serene House（空房请咨询）：","A party of {n} can also take a whole floor of Serene House (ask us for availability):","{n}名様ならセリーンハウスのフロア貸切も（空室はお問い合わせください）：","{n}명이면 세린 하우스 한 층을 통째로 쓸 수도 있어요(빈방은 문의):"],
  chipWx:["可用中文微信咨询","Chat with us on WeChat","WeChatで相談OK","위챗 상담 가능"],
  stats:[
   {v:"0",u:["分钟","min","分","분"],d:["9号出口直连大楼，不用出站","Exit 9 leads straight into the building","9番出口からそのまま建物へ","9번 출구에서 바로 건물로"]},
@@ -477,14 +496,14 @@ const T={
  why:[
   ["train",["机场快线直达，不出站","Airport train to the door","空港鉄道で直行","공항철도로 바로"],["坐机场快线普通列车到弘大入口站，从9号出口直接进楼。拖着行李不用上下楼梯找路，下雨也不怕。","Ride the AREX all-stop train to Hongik Univ. and walk from Exit 9 straight into the building — no hunting for directions with luggage, no rain.","空港鉄道の一般列車で弘大入口駅へ。9番出口からそのまま建物へ入れるので、荷物があっても雨でも安心。","공항철도 일반열차로 홍대입구역까지, 9번 출구에서 바로 건물로. 짐이 있어도, 비가 와도 편해요."]],
   ["home",["整套独享，人多也住得下","Whole homes for groups","グループでも広々","여럿이 함께"],["不和别人共用空间。每间最多6人，同一栋楼9间，闺蜜团、家庭出游可以分几间一起住。","No shared spaces. Up to 6 per apartment and nine in one building — friends and families can take several.","共有スペースなし。1室最大6名、同じ建物に9室あるので友達や家族で複数室も。","공유 공간 없음. 한 곳 최대 6명, 같은 건물에 9곳이라 친구·가족이 나눠 묵기 좋아요."]],
-  ["bag",["弘大商圈正中心","Heart of Hongdae","弘大のど真ん中","홍대 한가운데"],["楼下就是吃喝逛街的地方，晚上很晚也有店开着。地铁2号线直达圣水、江南、东大门。","Food and shopping right downstairs, open late. Line 2 runs direct to Seongsu, Gangnam and Dongdaemun.","すぐ下がグルメ・ショッピング街で夜遅くまで営業。2号線で聖水・江南・東大門へ直通。","바로 아래가 먹자·쇼핑 거리, 밤늦게까지 열어요. 2호선으로 성수·강남·동대문 직통."]],
+  ["bag",["弘大商圈正中心","Heart of Hongdae","弘大のど真ん中","홍대 한가운데"],["楼下就是吃喝逛街的地方，晚上很晚也有店开着。地铁2号线直达明洞（乙支路入口站）、东大门、圣水、江南。","Food and shopping right downstairs, open late. Line 2 runs direct to Myeongdong (Euljiro 1-ga), Dongdaemun, Seongsu and Gangnam.","すぐ下がグルメ・ショッピング街で夜遅くまで営業。2号線で明洞（乙支路入口）・東大門・聖水・江南へ直通。","바로 아래가 먹자·쇼핑 거리, 밤늦게까지 열어요. 2호선으로 명동(을지로입구)·동대문·성수·강남 직통."]],
   ["key",["自助入住，安心省心","Self check-in, peace of mind","セルフで安心","셀프 체크인 · 안심"],["按自己的航班时间入住，不用等人。有问题房东会很快回复。","Arrive on your own schedule. The host replies quickly.","フライトに合わせて入室、待ち合わせ不要。ホストの返信も早いです。","비행 시간에 맞춰 바로 입실. 호스트 답장도 빨라요."]]
  ],
  revT:["住客怎么说","What guests say","ゲストの声","손님 후기"],
  based:["基于 {n} 条 Booking.com 真实评价","Based on {n} Booking.com reviews","Booking.com 口コミ{n}件","Booking.com 후기 {n}개 기준"],
  sub:[["舒适","Comfort","快適さ","편안함"],["干净","Cleanliness","清潔さ","청결도"],["性价比","Value","コスパ","가성비"]],
  pct:["<b>{p}%</b> 的住客打了 9 分以上","<b>{p}%</b> of guests scored 9 or higher","<b>{p}%</b>が9点以上","<b>{p}%</b>가 9점 이상"],
- revNote:["以上为 Booking.com 满分（10分）评价的原文摘录。","Excerpts from 10/10 reviews on Booking.com, in the guests' own words.","Booking.com 満点（10点）口コミの原文抜粋です。","Booking.com 10점 만점 후기 원문 발췌입니다."],
+ revNote:["以上为 Booking.com 满分（10分）评价摘录，部分评价经简体转换或翻译。","Excerpts from 10/10 reviews on Booking.com; some are converted to Simplified Chinese or translated.","Booking.com 満点（10点）口コミの抜粋です（一部は簡体字への変換・翻訳）。","Booking.com 10점 만점 후기 발췌입니다(일부는 간체 변환·번역)."],
  trl:["译","Translation","訳","번역"],
  ym:["{y}年{m}月","{m}/{y}","{y}年{m}月","{y}년 {m}월"],
  routeT:["怎么过来","Getting here","アクセス","오시는 길"],
@@ -498,7 +517,7 @@ const T={
  faqT:["常见问题","FAQ","よくある質問","자주 묻는 질문"],
  faq:[
   [["几点入住？几点退房？","Check-in and check-out times?","チェックイン・アウトは何時？","체크인·체크아웃은 몇 시인가요?"],["入住 15:00 或 16:00 起（每间不同，请看房间页面），深夜到也可以自助入住。退房 11:00 前，请一定准时。入住当天没有客人退房时可以提前入住，退房当天没有下一位客人时可以延迟退房。请先咨询，我们会在前一天给您确认。","Check-in from 15:00 or 16:00 depending on the apartment (see its page); late-night self check-in is fine. Check-out by 11:00, please be on time. Early check-in is possible when no one checks out that day, and late check-out when no one arrives after you. Ask us and we will confirm the day before.","チェックインは部屋により15:00または16:00から（各部屋のページをご確認ください）。深夜のセルフチェックインもOK。チェックアウトは11:00まで。アーリーチェックインは当日チェックアウトのお客様がいない場合、レイトチェックアウトは次のご予約がない場合に可能です。ご相談いただければ前日に確定します。","체크인은 숙소에 따라 15:00 또는 16:00부터예요(각 숙소 페이지 확인). 늦은 밤에도 셀프 체크인할 수 있어요. 체크아웃은 11:00까지 꼭 지켜 주세요. 당일 체크아웃이 없으면 얼리 체크인, 다음 예약이 없으면 레이트 체크아웃이 가능해요. 문의해 주시면 하루 전에 확정해 드려요."]],
-  [["从机场怎么过来？","How do I get here from the airport?","空港からの行き方は？","공항에서 어떻게 가나요?"],["在仁川机场坐机场快线（AREX）普通列车到弘大入口站，约1小时，不用换乘，然后从9号出口直接进楼。","Take the AREX all-stop train from Incheon Airport to Hongik Univ. Station (about 1 hour, no transfer), then walk in from Exit 9.","仁川空港から空港鉄道の一般列車で弘大入口駅へ（約1時間・乗換なし）、9番出口からそのまま建物へ。","인천공항에서 공항철도 일반열차로 홍대입구역까지(약 1시간, 환승 없음), 9번 출구에서 바로 건물로 들어와요."]],
+  [["从机场怎么过来？","How do I get here from the airport?","空港からの行き方は？","공항에서 어떻게 가나요?"],["在仁川机场坐机场快线（AREX）普通列车到弘大入口站，约1小时，不用换乘，然后从9号出口直接进楼。也可以坐机场大巴6002到弘大入口站，下车后步行约3分钟。","Take the AREX all-stop train from Incheon Airport to Hongik Univ. Station (about 1 hour, no transfer), then walk in from Exit 9. Airport bus 6002 also stops at Hongik Univ. Station, about a 3-minute walk away.","仁川空港から空港鉄道の一般列車で弘大入口駅へ（約1時間・乗換なし）、9番出口からそのまま建物へ。空港バス6002番なら弘大入口駅で下車、徒歩約3分です。","인천공항에서 공항철도 일반열차로 홍대입구역까지(약 1시간, 환승 없음), 9번 출구에서 바로 건물로 들어와요. 공항버스 6002번을 타면 홍대입구역 정류장에서 걸어서 약 3분이에요."]],
   [["怎么入住？要和房东见面吗？","How does check-in work?","チェックイン方法は？","체크인은 어떻게 하나요?"],["自助入住，不用见面，也不用等人。预订确认后，我们会把房号和进门方式发给您。","Self check-in — no meeting, no waiting. We send the unit number and entry details after booking.","セルフチェックインで対面不要。予約確定後に部屋番号と入室方法をお送りします。","셀프 체크인이라 만날 필요 없어요. 예약 확정 후 호실과 출입 방법을 보내드려요."]],
   [["一间最多住几个人？","How many people per apartment?","1室何名まで？","한 곳에 몇 명까지 묵을 수 있나요?"],["每间3张Queen大床，最多住6人。人更多可以在同一栋楼订2–3间。","Three queen beds, up to 6 guests per apartment. Bigger groups can book 2–3 apartments in the same building.","クイーンベッド3台、1室6名まで。さらに大人数なら同じ建物で2〜3室を。","퀸 침대 3개, 한 곳에 최대 6명이에요. 더 많으면 같은 건물에서 2~3곳을 예약하세요."]],
   [["可以用来申请签证、填入境卡或K-ETA吗？","Can I use this stay for a visa, arrival card or K-ETA?","ビザ申請・入国カード・K-ETAに使えますか？","비자 신청·입국카드·K-ETA에 쓸 수 있나요?"],["可以。我们是在韩国正式注册的经营者。预订确认后，会把签证申请、入境卡和K-ETA需要的住宿地址、联系电话发给您。","Yes. We are a registered business in Korea. Once your booking is confirmed, we send the accommodation address and phone number you need for visa applications, the arrival card and K-ETA.","はい。韓国で正式に登録された事業者です。予約確定後、ビザ申請・入国カード・K-ETAに必要な宿泊先の住所と電話番号をお送りします。","네. 한국에 정식 등록된 사업자입니다. 예약이 확정되면 비자 신청·입국카드·K-ETA에 필요한 숙소 주소와 연락처를 보내 드립니다."]],
@@ -509,7 +528,7 @@ const T={
   [["可以用中文联系吗？","Can I message in Chinese?","中国語で連絡できますか？","중국어로 연락해도 되나요?"],["可以，直接加微信发中文消息就行。","Yes — just message us on WeChat.","はい、WeChatで中国語のメッセージをどうぞ。","네, 위챗으로 중국어 메시지를 보내주세요."],"wx"]
  ],
  bookT:["预订与咨询","Book & ask","予約・お問い合わせ","예약 · 문의"],
- bookP:["在以下平台都能预订，价格和空房以平台显示为准。不确定选哪间？先加微信问我们。","Book on any of these sites — prices and availability are shown there. Not sure which apartment? Message us first.","以下のサイトで予約できます。料金・空室は各サイトでご確認ください。迷ったらまずご相談を。","아래 사이트에서 예약할 수 있어요. 가격·빈방은 각 사이트 기준이에요. 고민되면 먼저 물어보세요."],
+ bookP:["在以下平台都能预订，价格和空房以平台显示为准。想直接咨询？填好房间、日期和人数，就能用微信联系我们。","Book on any of these sites — prices and availability are shown there. To ask us directly, fill in the apartment, dates and guests, then message us on WeChat.","以下のサイトで予約できます。料金・空室は各サイトでご確認ください。直接のお問い合わせは、部屋・日程・人数を入力してWeChatでどうぞ。","아래 사이트에서 예약할 수 있어요. 가격·빈방은 각 사이트 기준이에요. 직접 문의하려면 숙소·날짜·인원을 입력한 뒤 위챗으로 연락하세요."],
  wxL:["微信号","WeChat ID","WeChat ID","위챗 ID"],wxCopy:["复制微信号","Copy WeChat ID","IDをコピー","ID 복사"],
  wxHint:["复制后打开微信 → 添加朋友 → 粘贴搜索","Copy, then WeChat → Add Contacts → paste","コピーしてWeChatの「友だち追加」で検索","복사 후 위챗 '친구 추가'에서 검색"],
  wxNone:["（待填写）","(to be added)","（準備中）","(입력 필요)"],qrNone:["微信二维码","WeChat QR","WeChat QR","위챗 QR"],
@@ -556,7 +575,8 @@ let L=0;const st={ci:"",co:"",n:2};
 try{const s=localStorage.getItem("h9_lang");if(s){const i=LANGS.findIndex(x=>x[0]==s);if(i>=0)L=i}}catch(e){}
 const tx=(a,v)=>{let s=Array.isArray(a)?(a[L]??a[0]):a;if(v)for(const k in v)s=s.split("{"+k+"}").join(v[k]);return s};
 const t=(k,v)=>tx(T[k],v);
-const img=(c,sz)=>{if(!c)return"";if(/[\/.]/.test(c))return c;const[i,k]=c.split(":");return`https://cf.bstatic.com/xdata/images/hotel/${sz||"max1024x768"}/${i}.jpg?k=${k}&o=`};
+const IMGB=/(^|\.)hongdae9stay\.com$|^localhost$|^127\./.test(location.hostname)?"":"https://hongdae9stay.com/";const MOB=matchMedia("(max-width:760px)").matches;
+const img=(c,sz)=>{if(!c)return"";if(/[\/.]/.test(c))return IMGB+((MOB||sz=="max500")&&/^img\/.*\.jpg$/.test(c)?c.replace(/\.jpg$/,".m.jpg"):c);const[i,k]=c.split(":");return`https://cf.bstatic.com/xdata/images/hotel/${sz||"max1024x768"}/${i}.jpg?k=${k}&o=`};
 const ph=(src,extra="")=>`<div class="ph">${extra}${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:IC.photo}</div>`;
 const nights=()=>{if(!st.ci||!st.co)return 0;return Math.round((new Date(st.co+"T00:00")-new Date(st.ci+"T00:00"))/864e5)};
 const showWx=()=>!!(CONTACT.wechat||DRAFT);
@@ -575,19 +595,19 @@ function renderHome(){
  $("scoreN").textContent=t("scoreN",{n:SCORE.n});
  $("chips").innerHTML=T.chips.concat(CONTACT.wechat?[T.chipWx]:[]).map(c=>`<span class="chip">${tx(c)}</span>`).join("");
  $("stats").innerHTML=T.stats.map(s=>`<div class="stat"><b>${s.v}</b><em>${tx(s.u)}</em><p>${tx(s.d)}</p></div>`).join("");
- $("g9").innerHTML=R.filter(r=>r.g=="lg").map(r=>{const f=freeState(r.id);return`<a class="tile${f===false?" full":""}" href="#room-${r.id}">${badge(f)}${ph(img(r.ph[0],"max500"))}<b>${r.no}</b><span>${t("upto",{n:r.max})}<i class="bd" style="font-style:normal"> · ${tx(r.beds[0])}</i></span></a>`}).join("");
- many();
+ $("g9").innerHTML=R.filter(r=>r.g=="lg").map(r=>{const f=freeState(r.id);return`<a class="tile${f===false?" full":""}" href="#room-${r.id}">${badge(f)}${ph(img(r.ph[0],"max500"))}<b>${r.no}</b><span>${r.tg?`<u>${tx(r.tg)}</u>`:""}${t("upto",{n:r.max})}<i class="bd" style="font-style:normal"> · ${tx(r.beds[0])}</i></span></a>`}).join("");
+ many();renderRes();
  $("hc").innerHTML=R.filter(r=>r.g=="sr").map(r=>{const f=freeState(r.id);return`<a class="hcard${f===false?" full":""}" href="#room-${r.id}">${badge(f)}${ph(img(r.ph[0],"max500"))}<div class="t"><h3>${esc(tx(r.n))}</h3><p>${t("upto",{n:r.max})} · ${tx(r.beds[0])}</p><p>${tx(G.sr.walk)}</p><span class="go">${t("view")}</span></div></a>`}).join("");
  $("wg").innerHTML=T.why.map(w=>`<div class="wi"><div class="ic">${IC[w[0]]}</div><h3>${tx(w[1])}</h3><p>${tx(w[2])}</p></div>`).join("")+`<div class="wi tr"><h3>${tx(T.trustT)}</h3><p>${tx(T.trustP)}</p><p class="rg2">${t("regl")} ${esc(BIZ.reg)}</p></div>`;
  const sv=[SCORE.comfort,SCORE.clean,SCORE.value];
  $("bigscore").innerHTML=`<div class="n">${SCORE.v}<small> /10</small></div><p class="l">${t("based",{n:SCORE.n})}</p>${T.sub.map((s,i)=>`<div class="bar"><span>${tx(s)}</span><i style="--w:${sv[i]*10}%"></i><b>${sv[i]}</b></div>`).join("")}<p class="pct">${t("pct",{p:SCORE.pct})}</p>`;
- $("rw").innerHTML=REV.map(r=>`<article class="rc"><div class="top"><span class="av">${esc([...r.n][0].toUpperCase())}</span><span class="who">${esc(r.n)}<small>${ym(r.d)}</small></span><span class="ten">10</span></div><q>${esc(r.t)}</q>${r.b?`<p>${esc(r.b)}</p>`:""}${r.tr&&L==0?`<p class="tr"><b>${t("trl")}</b>${esc(r.tr)}</p>`:""}</article>`).join("");
+ $("rw").innerHTML=REV.map(r=>`<article class="rc"><div class="top"><span class="av">${esc([...r.n][0].toUpperCase())}</span><span class="who">${esc(r.n)}<small>${ym(r.d)}${r.s&&SRC[r.s]?" · "+esc(Array.isArray(SRC[r.s])?tx(SRC[r.s]):SRC[r.s]):""}</small></span>${r.sc?`<span class="ten">${r.sc}</span>`:""}</div><q>${esc(r.t)}</q>${r.b?`<p>${esc(r.b)}</p>`:""}${r.tr&&L==0?`<p class="tr"><b>${t("trl")}</b>${esc(r.tr)}</p>`:""}</article>`).join("");
  $("map").innerHTML=mapSvg();
  $("steps").innerHTML=T.steps.map((s,i)=>`<li data-n="${i+1}"><b>${tx(s[0])}</b><p>${tx(s[1])}</p></li>`).join("");
  const q=encodeURIComponent("홍대입구역 9번 출구");
  $("maps").innerHTML=`<a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">Naver</a><a class="btn line" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=${encodeURIComponent("弘大入口站")}">${L==0?"高德地图":"Amap"}</a><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Google</a>`;
  $("faqs").innerHTML=T.faq.filter(f=>f[2]!="wx"||showWx()).map(f=>`<details><summary>${tx(f[0])}</summary><p>${tx(f[1])}</p></details>`).join("");
- $("wx").innerHTML=`<div><div class="lab"><i>${IC.wx}</i>${t("wxL")}</div><div class="id">${CONTACT.wechat?esc(CONTACT.wechat):t("wxNone")}</div><p class="hint">${t("wxHint")}</p>${CONTACT.wechat?`<button class="btn" data-copy="${esc(CONTACT.wechat)}">${t("wxCopy")}</button>`:""}</div><div class="qr">${CONTACT.wechatQR?`<img src="${esc(CONTACT.wechatQR)}" alt="WeChat QR">`:t("qrNone")}</div>`;
+ renderWx();
  const oc=[];
  if(CONTACT.whatsapp)oc.push(`<a href="https://wa.me/${esc(CONTACT.whatsapp)}" target="_blank" rel="noopener">WhatsApp ${esc(CONTACT.phone)}</a>`);
  if(CONTACT.xhs)oc.push(`<a href="${esc(CONTACT.xhs)}" target="_blank" rel="noopener">小红书</a>`);
@@ -619,7 +639,7 @@ function renderCal(r){const box=$("rvCal");if(!box)return;if(!known(r.id)){box.i
 function pickDay(k){const r=cur();if(!r)return;const b=bookedSet(r.id);CAL.msg="";
  if(!st.ci||st.co||k<=st.ci){if(b.has(k))return;st.ci=k;st.co=""}
  else{if(nightsOf(st.ci,k).some(x=>b.has(x))){CAL.msg=t("avClash");st.ci=b.has(k)?"":k;st.co=""}else st.co=k}
- $("rci").value=st.ci;$("rco").value=st.co;$("ci").value=st.ci;$("co").value=st.co;boxUpdate(r)}
+ $("rci").value=st.ci;$("rco").value=st.co;coMin("rci","rco");$("ci").value=st.ci;$("co").value=st.co;boxUpdate(r)}
 function many(){const n=st.n,k=Math.ceil(n/6);$("many").innerHTML=n>6?t("manyN",{n,k}):t("manyDef")}
 function mapSvg(){const z=L==0;
  return`<svg viewBox="0 0 600 300" role="img" aria-label="map"><rect width="600" height="300" rx="14" fill="#f6f1ea"/>
@@ -634,18 +654,45 @@ function mapSvg(){const z=L==0;
  <rect x="300" y="22" width="230" height="70" rx="12" fill="#e5303c"/>
  <text x="415" y="52" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">${esc(tx(BRAND.name))}</text>
  <text x="415" y="74" text-anchor="middle" fill="#ffe1e3" font-size="12">${z?"9号出口直连 · 0米":"Connected to Exit 9 · 0 m"}</text></svg><small>${z?"示意图 · 非实际比例":"Schematic · not to scale"}</small>`}
-function renderDetail(r){const g=G[r.g];
+function coMin(a,b){const A=$(a),B=$(b);if(!A||!B)return"";const d=A.value?new Date(A.value+"T00:00"):new Date();if(A.value)d.setDate(d.getDate()+1);const m=iso(d);B.min=m;return A.value?m:""}
+function linkDates(a,b){const A=$(a),B=$(b);if(!A||!B)return;A.addEventListener("change",()=>{const m=coMin(a,b);if(m&&(!B.value||B.value<m)){B.value=m;B.dispatchEvent(new Event("change",{bubbles:true}))}});coMin(a,b)}
+const IQ={r:"",done:false,msg:""};
+function renderWx(){
+ const opts=`<option value="">${t("iqPick")}</option><option value="any">${t("iqAny")}</option>`+R.map(x=>`<option value="${x.id}">${esc(tx(x.n))}</option>`).join("");
+ let g="";for(let i=1;i<=18;i++)g+=`<option value="${i}">${t("g",{n:i})}</option>`;
+ $("wx").innerHTML=`<div class="iqw"><div class="lab"><i>${IC.wx}</i>${t("iqT")}</div><p class="hint">${t("iqP")}</p><form id="iq" class="iq"><label><span>${t("iqRoom")}</span><select id="iqr">${opts}</select></label><label><span>${t("ci")}</span><input type="date" id="iqci"></label><label><span>${t("co")}</span><input type="date" id="iqco"></label><label><span>${t("guests")}</span><select id="iqn">${g}</select></label><button class="btn" type="submit">${t("iqGo")}</button></form><p class="hint" id="iqe" aria-live="polite"></p><div id="iqo" hidden></div></div>`;
+ $("iqr").value=IQ.r;$("iqci").value=st.ci||"";$("iqco").value=st.co||"";$("iqn").value=st.n;$("iqci").min=$("iqco").min=iso(new Date());linkDates("iqci","iqco");
+ if(IQ.done)iqShow();
+}
+function iqShow(){const o=$("iqo");o.hidden=false;
+ o.innerHTML=`<div class="iqm"><b>${t("iqMsgL")}</b><pre>${esc(IQ.msg)}</pre><button class="btn line" data-copy="${esc(IQ.msg)}">${t("iqCopy")}</button></div><div class="iqc"><div><div class="hint">${t("wxL")}</div><div class="id">${esc(CONTACT.wechat)}</div><button class="btn line" data-copy="${esc(CONTACT.wechat)}">${t("wxCopy")}</button><p class="hint" style="margin-top:8px">${t("iqHow")}</p><a class="btn" href="weixin://" style="margin-top:8px">${t("iqOpen")}</a></div><div class="qr">${CONTACT.wechatQR?`<img src="${esc(CONTACT.wechatQR)}" alt="WeChat QR">`:t("qrNone")}</div></div>`}
+function iqSubmit(){const rid=$("iqr").value,ci=$("iqci").value,co=$("iqco").value,n=+$("iqn").value;
+ const k=ci&&co?Math.round((new Date(co+"T00:00")-new Date(ci+"T00:00"))/864e5):0;
+ if(!rid||!ci||!co){$("iqe").textContent=t("iqNeed");return}
+ if(k<1){$("iqe").textContent=t("bad");return}
+ $("iqe").textContent="";const rr=R.find(x=>x.id==rid);
+ IQ.r=rid;IQ.done=true;IQ.msg=[t("iqM0"),t("iqM1",{r:rr?tx(rr.n):t("iqAny")}),t("iqM2",{ci,co,k}),t("iqM3",{n})].join("\n");
+ st.ci=ci;st.co=co;st.n=n;$("ci").value=ci;$("co").value=co;$("gu").value=n;iqShow();
+ (navigator.clipboard?navigator.clipboard.writeText(IQ.msg):Promise.reject()).then(()=>toast(t("iqCopied")),()=>{});
+ $("iqo").scrollIntoView({behavior:"smooth",block:"center"})}
+function renderRes(){const el=$("res");if(!el)return;if(!st.ci||!st.co||nights()<1){el.innerHTML="";return}
+ const kn=R.filter(r=>r.g=="lg"&&known(r.id));if(!kn.length){el.innerHTML="";return}
+ const free=kn.filter(r=>freeState(r.id)),full=kn.filter(r=>freeState(r.id)===false);
+ const card=r=>`<div class="rsc"><a class="rsp" href="#room-${r.id}">${ph(img(r.ph[0],"max500"))}</a><div class="rsb"><h3>${esc(tx(r.n))}${r.tg?`<small>${tx(r.tg)}</small>`:""}</h3><p>${t("upto",{n:r.max})} · ${tx(r.beds[0])}</p>${r.g=="lg"?`<p class="ft">${FT.map(f=>`<i>${tx(f)}</i>`).join("")}</p>`:""}<div class="rsa"><a class="btn line" href="#room-${r.id}">${t("resView")}</a><button class="btn" data-iq="${r.id}">${t("wxBtn")}</button></div></div></div>`;
+ const sr=st.n>6?R.filter(r=>r.g=="sr"&&st.n<=r.max):[];
+ el.innerHTML=`<div class="resh"><h2 class="st">${t("resT",{ci:st.ci,co:st.co,k:nights(),g:t("g",{n:st.n})})}</h2><p class="sp">${free.length?t("avCount",{k:free.length}):t("resNone")}${st.n>6?" "+t("manyN",{n:st.n,k:Math.ceil(st.n/6)}):""}</p></div>`+(free.length?`<div class="rsl">${free.map(card).join("")}</div>`:"")+(sr.length?`<p class="sp" style="margin-top:16px">${t("resSr",{n:st.n})}</p><div class="rsl">${sr.map(card).join("")}</div>`:"")+(full.length?`<p class="rsf">${t("resFull")} ${full.map(r=>esc(tx(r.n))).join(" · ")}</p>`:"")}
+function renderDetail(r){const g=G[r.g];IQ.r=r.id;IQ.done=false;
  document.title=tx(r.n)+" · "+tx(BRAND.name);
  $("rvT").textContent=tx(r.n);$("rvC").textContent=[tx(g.walk),t("upto",{n:r.max}),...r.beds.map(b=>tx(b))].join(" · ");
  $("gal").innerHTML=[0,1,2,3,4].map(i=>ph(img(r.ph[i],i?"max500":"max1280x900"))).join("")+(r.ph.length?`<button class="btn pa" data-lb="0">${t("allph",{n:r.ph.length})}</button>`:"");
  $("gcs").innerHTML=(r.ph.length?r.ph:[""]).map(c=>ph(img(c,"max1024x768"))).join("");$("gcn").textContent=r.ph.length?`1 / ${r.ph.length}`:"";
- const fx=[t("upto",{n:r.max}),...r.beds.map(b=>tx(b)),...r.hl.map(h=>tx(h)),t("cico",{ci:r.ci,co:g.co}),t("self"),tx(g.walk)];
+ const fx=[...(r.tg?[tx(r.tg)]:[]),t("upto",{n:r.max}),...r.beds.map(b=>tx(b)),...r.hl.map(h=>tx(h)),t("cico",{ci:r.ci,co:g.co}),t("self"),tx(g.walk)];
  $("rm").innerHTML=`<section><h2>${t("glance")}</h2><div class="facts">${fx.map(f=>`<div>${esc(f)}</div>`).join("")}</div></section>
  <section><h2>${t("about")}</h2><p style="color:#4a4640">${tx(g.intro)}</p></section>
  <section><h2>${t("amen")}</h2>${g.amen.map(a=>`<div class="am"><b>${tx(a[0])}</b><ul>${a[1].map(i=>`<li>${tx(i)}</li>`).join("")}</ul></div>`).join("")}<div class="am not"><b>${t("not")}</b><ul>${g.not.map(i=>`<li>${tx(i)}</li>`).join("")}</ul></div></section>
  <section><h2>${t("rules")}</h2><ul class="list">${g.rules.map(x=>`<li>${tx(x,{ci:r.ci,co:g.co})}</li>`).join("")}</ul></section>
  ${r.g=="lg"?`<section style="border:0"><h2>${t("routeT")}</h2><ol class="list">${T.steps.map(s=>`<li><b>${tx(s[0])}</b> — ${tx(s[1])}</li>`).join("")}</ol></section>`:""}`;
- $("rci").value=st.ci;$("rco").value=st.co;$("rgu").value=st.n;CAL.m=null;CAL.msg="";boxUpdate(r);
+ $("rci").value=st.ci;$("rco").value=st.co;coMin("rci","rco");$("rgu").value=st.n;CAL.m=null;CAL.msg="";boxUpdate(r);
 }
 function boxUpdate(r){const n=nights();let s=n>0?t("nights",{n,g:t("g",{n:st.n})}):t("seldate");if(st.n>r.max)s=t("over",{n:r.max});
  const f=freeState(r.id);if(f===false)s=t("avClash");
@@ -671,6 +718,7 @@ function lbN(){const s=$("lbs");const i=Math.round(s.scrollLeft/Math.max(1,s.cli
 const lbMove=d=>{const s=$("lbs");s.scrollTo({left:(lbN()+d)*s.clientWidth,behavior:"smooth"})};
 document.addEventListener("click",e=>{
  const lb=e.target.closest("[data-l]");if(lb){L=+lb.dataset.l;try{localStorage.setItem("h9_lang",LANGS[L][0])}catch(x){}apply();return}
+ const iqb=e.target.closest("[data-iq]");if(iqb){IQ.r=iqb.dataset.iq;IQ.done=false;if(document.body.classList.contains("detail")){location.hash="#book"}else{renderWx();$("book").scrollIntoView({behavior:"smooth"})}return}
  const go=e.target.closest("[data-go]");if(go){const w=go.dataset.go;
   if(w=="box"){$("rvbox").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(document.body.classList.contains("detail")){location.hash="#"+w;return}
@@ -688,7 +736,8 @@ addEventListener("keydown",e=>{if(!$("lb").classList.contains("on"))return;if(e.
 $("rp").onclick=()=>$("rw").scrollBy({left:-$("rw").clientWidth*.85,behavior:"smooth"});
 $("rn").onclick=()=>$("rw").scrollBy({left:$("rw").clientWidth*.85,behavior:"smooth"});
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-["ci","co","rci","rco"].forEach(id=>$(id).min=iso(new Date()));
+["ci","co","rci","rco"].forEach(id=>$(id).min=iso(new Date()));linkDates("ci","co");linkDates("rci","rco");
+addEventListener("submit",e=>{if(e.target.id=="iq"){e.preventDefault();iqSubmit()}});
 $("sf").addEventListener("submit",e=>{e.preventDefault();
  st.ci=$("ci").value;st.co=$("co").value;st.n=+$("gu").value;
  if(st.ci&&st.co&&nights()<1){$("shint").textContent=t("bad");return}
