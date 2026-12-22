@@ -376,11 +376,11 @@ footer p{margin:4px 0}
 /* ================= 편집 영역 =================
    글은 모두 [中文, English, 日本語, 한국어] 순서입니다. */
 const LANGS=[["zh","中"],["en","EN"],["ja","日"],["ko","한"]];
-const DRAFT="초안(중국 타깃 밝은 버전) · 채울 것: 위챗 ID·QR, 携程 링크, 숙소별 체크인 시간(15/16시), 세린 하우스 정보·사진(빈방 달력은 연결 대기), 사업자 정보. 다 채우면 이 줄은 비우세요.";
+const DRAFT=""; // 남은 일: 携程 링크, 세린 하우스 사진·빈방 달력, 사업자 정보
 const BRAND={name:["弘大9号出口民宿","Hongdae Exit 9 Stay","弘大9番出口ステイ","홍대 9번 출구 스테이"],sub:["首尔 · 弘大入口站整套公寓","Seoul · Whole apartments at Hongik Univ. Stn","ソウル・弘大入口駅の一棟貸し","서울 · 홍대입구역 독채 숙소"]};
 const CONTACT={
- wechat:"",          // 위챗 ID (예: "seoul_xxx")
- wechatQR:"",        // 위챗 QR 이미지 경로 (예: "img/wechat-qr.png")
+ wechat:"hongdae9stay",          // 위챗 ID (예: "seoul_xxx")
+ wechatQR:"wechat-qr.svg",        // 위챗 QR 이미지 경로 (예: "img/wechat-qr.png")
  whatsapp:"821032961304", phone:"+82 10-3296-1304",
  line:"", email:"", xhs:""  // xhs = 샤오훙수 프로필 주소
 };
@@ -400,9 +400,9 @@ const U=n=>({id:"u"+n,g:"lg",no:n,ci:CI[n]||"15:00",max:6,
  hl:[["一室公寓","Open-plan apartment","ワンルームアパート","원룸형 아파트"]],
  ph:PH[n]||[],ota:OTA});
 const R=["01","02","03","04","05","06","07","08","09"].map(U).concat([
- {id:"serene-0f",g:"sr",no:"0F",ci:"16:00",max:6,n:["Serene House · 0F 花园层","Serene House · Garden floor (0F)","セリーンハウス・0F","세린 하우스 0F(지하)"],beds:[["2间卧室 · 5张Queen大床 · 1个卫生间 · 宽敞客厅","2 bedrooms · 5 queen beds · 1 bathroom · large living room","寝室2室・クイーンベッド5台・バスルーム1・広いリビング","방 2개 · 퀸 침대 5개 · 화장실 1개 · 넓은 거실"]],hl:[["独立出入口","Own entrance","専用入口","독립 출입"]],ph:[],ota:{trip:"",agoda:"",booking:"",airbnb:""}},
- {id:"serene-1f",g:"sr",no:"1F",ci:"16:00",max:6,n:["Serene House · 1F","Serene House · 1F","セリーンハウス・1F","세린 하우스 1층"],beds:[["3间卧室 · 7张Queen大床 · 2个卫生间 · 宽敞客厅","3 bedrooms · 7 queen beds · 2 bathrooms · large living room","寝室3室・クイーンベッド7台・バスルーム2・広いリビング","방 3개 · 퀸 침대 7개 · 화장실 2개 · 넓은 거실"]],hl:[["独栋 · 整层独享","Whole floor to yourselves","フロア貸切","층 전체 단독 사용"]],ph:[],ota:{trip:"",agoda:"",booking:"",airbnb:""}},
- {id:"serene-2f",g:"sr",no:"2F",ci:"16:00",max:12,n:["Serene House · 2F","Serene House · 2F","セリーンハウス・2F","세린 하우스 2층"],beds:[["3间卧室 · 5张Queen大床 · 1个卫生间 + 1个独立淋浴间 · 露台","3 bedrooms · 5 queen beds · 1 bathroom + separate shower room · terrace","寝室3室・クイーンベッド5台・バスルーム1＋シャワー室1・テラス","방 3개 · 퀸 침대 5개 · 화장실 1개 + 별도 샤워실 1개 · 테라스"]],hl:[["独栋 · 整层独享","Whole floor to yourselves","フロア貸切","층 전체 단독 사용"]],ph:[],ota:{trip:"",agoda:"",booking:"",airbnb:""}}
+ {id:"serene-0f",g:"sr",no:"0F",ci:"16:00",max:10,n:["Serene House · 0F 花园层","Serene House · Garden floor (0F)","セリーンハウス・0F","세린 하우스 0F(지하)"],beds:[["2间卧室 · 5张Queen大床 · 1个卫生间 · 宽敞客厅","2 bedrooms · 5 queen beds · 1 bathroom · large living room","寝室2室・クイーンベッド5台・バスルーム1・広いリビング","방 2개 · 퀸 침대 5개 · 화장실 1개 · 넓은 거실"]],hl:[["独立出入口","Own entrance","専用入口","독립 출입"]],ph:[],ota:{trip:"",agoda:"",booking:"",airbnb:""}},
+ {id:"serene-1f",g:"sr",no:"1F",ci:"16:00",max:14,n:["Serene House · 1F","Serene House · 1F","セリーンハウス・1F","세린 하우스 1층"],beds:[["3间卧室 · 7张Queen大床 · 2个卫生间 · 宽敞客厅","3 bedrooms · 7 queen beds · 2 bathrooms · large living room","寝室3室・クイーンベッド7台・バスルーム2・広いリビング","방 3개 · 퀸 침대 7개 · 화장실 2개 · 넓은 거실"]],hl:[["独栋 · 整层独享","Whole floor to yourselves","フロア貸切","층 전체 단독 사용"]],ph:[],ota:{trip:"",agoda:"",booking:"",airbnb:""}},
+ {id:"serene-2f",g:"sr",no:"2F",ci:"16:00",max:10,n:["Serene House · 2F","Serene House · 2F","セリーンハウス・2F","세린 하우스 2층"],beds:[["3间卧室 · 5张Queen大床 · 1个卫生间 + 1个独立淋浴间 · 露台","3 bedrooms · 5 queen beds · 1 bathroom + separate shower room · terrace","寝室3室・クイーンベッド5台・バスルーム1＋シャワー室1・テラス","방 3개 · 퀸 침대 5개 · 화장실 1개 + 별도 샤워실 1개 · 테라스"]],hl:[["独栋 · 整层独享","Whole floor to yourselves","フロア貸切","층 전체 단독 사용"]],ph:[],ota:{trip:"",agoda:"",booking:"",airbnb:""}}
 ]);
 // 실제 Booking.com 10점 만점 후기에서 좋은 내용만 원문 그대로 발췌 (tr = 중국어 번역)
 const REV=[
@@ -492,7 +492,7 @@ const T={
  openmap:["在地图里打开（在韩国推荐用 Naver 地图，支持中文）","Open in a map app (Naver Map works best in Korea)","地図アプリで開く（韓国ではNaver地図がおすすめ）","지도 앱에서 열기"],
  faqT:["常见问题","FAQ","よくある質問","자주 묻는 질문"],
  faq:[
-  [["几点入住？几点退房？","Check-in and check-out times?","チェックイン・アウトは何時？","체크인·체크아웃은 몇 시인가요?"],["入住 15:00 或 16:00 起（每间不同，请看房间页面），深夜到也可以自助入住。退房 11:00 前，请一定准时。想提前入住或延迟退房，请先咨询。","Check-in from 15:00 or 16:00 depending on the apartment (see its page); late-night self check-in is fine. Check-out by 11:00, please be on time. For early check-in or late check-out, please ask first.","チェックインは部屋により15:00または16:00から（各部屋のページをご確認ください）。深夜のセルフチェックインもOK。チェックアウトは11:00まで。アーリー・レイトはご相談ください。","체크인은 숙소에 따라 15:00 또는 16:00부터예요(각 숙소 페이지 확인). 늦은 밤에도 셀프 체크인할 수 있어요. 체크아웃은 11:00까지 꼭 지켜 주세요. 얼리 체크인·레이트 체크아웃은 먼저 문의해 주세요."]],
+  [["几点入住？几点退房？","Check-in and check-out times?","チェックイン・アウトは何時？","체크인·체크아웃은 몇 시인가요?"],["入住 15:00 或 16:00 起（每间不同，请看房间页面），深夜到也可以自助入住。退房 11:00 前，请一定准时。入住当天没有客人退房时可以提前入住，退房当天没有下一位客人时可以延迟退房。请先咨询，我们会在前一天给您确认。","Check-in from 15:00 or 16:00 depending on the apartment (see its page); late-night self check-in is fine. Check-out by 11:00, please be on time. Early check-in is possible when no one checks out that day, and late check-out when no one arrives after you. Ask us and we will confirm the day before.","チェックインは部屋により15:00または16:00から（各部屋のページをご確認ください）。深夜のセルフチェックインもOK。チェックアウトは11:00まで。アーリーチェックインは当日チェックアウトのお客様がいない場合、レイトチェックアウトは次のご予約がない場合に可能です。ご相談いただければ前日に確定します。","체크인은 숙소에 따라 15:00 또는 16:00부터예요(각 숙소 페이지 확인). 늦은 밤에도 셀프 체크인할 수 있어요. 체크아웃은 11:00까지 꼭 지켜 주세요. 당일 체크아웃이 없으면 얼리 체크인, 다음 예약이 없으면 레이트 체크아웃이 가능해요. 문의해 주시면 하루 전에 확정해 드려요."]],
   [["从机场怎么过来？","How do I get here from the airport?","空港からの行き方は？","공항에서 어떻게 가나요?"],["在仁川机场坐机场快线（AREX）普通列车到弘大入口站，约1小时，不用换乘，然后从9号出口直接进楼。","Take the AREX all-stop train from Incheon Airport to Hongik Univ. Station (about 1 hour, no transfer), then walk in from Exit 9.","仁川空港から空港鉄道の一般列車で弘大入口駅へ（約1時間・乗換なし）、9番出口からそのまま建物へ。","인천공항에서 공항철도 일반열차로 홍대입구역까지(약 1시간, 환승 없음), 9번 출구에서 바로 건물로 들어와요."]],
   [["怎么入住？要和房东见面吗？","How does check-in work?","チェックイン方法は？","체크인은 어떻게 하나요?"],["自助入住，不用见面，也不用等人。预订确认后，我们会把房号和进门方式发给您。","Self check-in — no meeting, no waiting. We send the unit number and entry details after booking.","セルフチェックインで対面不要。予約確定後に部屋番号と入室方法をお送りします。","셀프 체크인이라 만날 필요 없어요. 예약 확정 후 호실과 출입 방법을 보내드려요."]],
   [["一间最多住几个人？","How many people per apartment?","1室何名まで？","한 곳에 몇 명까지 묵을 수 있나요?"],["每间3张Queen大床，睡床最多6人。7–8人入住时，会在地上加铺一张Queen尺寸的床垫，请提前告诉我们。人更多可以在同一栋楼订2–3间。","Three queen beds sleep 6. For 7–8 guests we add a queen-size topper on the floor — please tell us in advance. Bigger groups can book 2–3 apartments in the same building.","クイーンベッド3台で6名まで。7〜8名の場合は床にクイーンサイズのマットをご用意しますので、事前にお知らせください。さらに大人数なら同じ建物で2〜3室を。","퀸 침대 3개라 6명까지 침대에서 주무실 수 있어요. 7~8명이면 바닥에 퀸 사이즈 토퍼를 깔아 드리니 미리 알려 주세요. 더 많으면 같은 건물에서 2~3곳을 예약하세요."]],
