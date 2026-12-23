@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>弘大9号出口民宿 · 首尔弘大入口站9号出口直连整套公寓</title>
 <meta name="claude:search" content="A bright, photo-led booking website in Simplified Chinese for nine whole apartments in a building connected to Hongik Univ. Station Exit 9 in Seoul, plus a separate house. Visitors browse the nine units as a 3×3 photo grid, read real 10/10 guest reviews, see airport-train directions, copy a WeChat ID and jump to booking sites. Warm white background, dark text and a single red accent, like a Xiaohongshu-style homestay page.">
-<meta name="description" content="首尔弘大入口站9号出口直连大楼的整套公寓，共9间，每间最多6人。仁川机场坐机场快线直达，不用出站。Booking.com 住客评分9.1（128条评价）。自助入住。">
+<meta name="description" content="首尔弘大入口站9号出口直连大楼的整套公寓，共9间，每间最多6人。仁川机场坐机场快线直达，不用出站。Agoda 住客评分9.4（9间房708条评价平均）、Booking.com 9.1（130条评价）。自助入住。">
 <meta property="og:type" content="website"><meta property="og:site_name" content="弘大9号出口民宿"><meta property="og:title" content="弘大9号出口民宿 · 弘大入口站9号出口直连整套公寓"><meta property="og:description" content="首尔弘大入口站9号出口直连，9间整套公寓，每间3张Queen大床、最多6人。机场快线直达，自助入住。"><meta property="og:url" content="https://hongdae9stay.com/"><meta property="og:image" content="https://hongdae9stay.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fbf8f4">
 <link rel="icon" type="image/png" href="https://hongdae9stay.com/img/icon.png"><link rel="apple-touch-icon" href="https://hongdae9stay.com/img/icon.png">
 <meta name="keywords" content="首尔民宿,弘大民宿,弘大入口站,首尔整套公寓,韩国民宿,弘大住宿,首尔自由行住宿">
@@ -96,7 +96,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,248,244,.92);backdro
     <h1 data-u="h1"></h1>
     <p class="h1b" data-u="h1b"></p>
     <p class="lead" data-u="lead"></p>
-    <a class="score" href="#reviews"><b>9.1</b><span><span data-u="scoreL"></span><small id="scoreN"></small></span></a>
+    <div class="scores"><a class="score ag" href="#reviews"><b id="agV"></b><span>Agoda<small id="agN"></small></span></a><a class="score" href="#reviews"><b id="bkV"></b><span>Booking.com<small id="scoreN"></small></span></a></div>
     <div class="sg" id="sg"></div>
     <form class="search" id="sf">
       <label><span data-u="ci"></span><input type="date" id="ci"></label>
@@ -195,7 +195,7 @@ footer details{margin-bottom:14px}footer details ul{margin:0;padding:0 18px 14px
 .wi .ic svg{width:26px;height:26px}
 .wi h3{font-size:18px;font-weight:800}.wi p{font-size:14px;color:#4a4640;margin-top:8px}
 @media(max-width:900px){.wg{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.wg{grid-template-columns:1fr}.wi{display:grid;grid-template-columns:48px 1fr;gap:0 14px}.wi .ic{grid-row:span 2;margin:0}}
+@media(max-width:520px){.wg{grid-template-columns:1fr}.wi{display:grid;grid-template-columns:48px 1fr;gap:0 14px}.wi .ic{grid-row:span 2;margin:0}.wi.tr{display:block}}
 </style>
 <section class="blk why"><div class="wrap">
   <h2 class="st" data-u="whyT"></h2>
@@ -383,6 +383,33 @@ footer p{margin:4px 0}
 .lbb{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#ddd;font-size:14px;gap:8px}
 .lbb .btn{min-width:46px;padding:0 12px}
 </style>
+<style>
+/* 2026-12-23: 배치 보정, 평점 두 개, 여러 방 선택 */
+.hcard em{right:auto;left:8px}
+.rc q,.rc p{word-break:normal;overflow-wrap:anywhere}
+.rw{align-items:flex-start}
+.rc .tr{font-size:12px}
+.rc .ten.agoda{background:#1b1a1d;border-radius:8px}
+.bar{grid-template-columns:6.5em minmax(0,1fr) 2.2em}
+.nw{white-space:nowrap}
+.scores{display:flex;flex-wrap:wrap;gap:8px}
+.score.ag b{background:#1b1a1d;border-radius:8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo .n{font-size:44px}.duo .n small{font-size:16px}.duo .l{margin:6px 0 0;font-size:13px;line-height:1.4}
+.subt{font-size:12px;color:var(--mu);font-weight:700;margin:16px 0 4px;padding-top:14px;border-top:1px solid var(--ln)}
+.rsc.sel{border-color:var(--rd);box-shadow:0 0 0 2px var(--rd)}
+.rsp .ck{position:absolute;left:8px;top:8px;z-index:2;width:30px;height:30px;border-radius:50%;background:var(--rd);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;line-height:1;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.btn.picked{background:var(--ink)}.btn.picked:hover{background:#000}
+.selb{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--mu)}
+.selb.on{background:var(--sf);border:1.5px solid var(--rd);border-radius:14px;padding:10px 12px 10px 16px;color:var(--ink)}
+.selb .btn{flex:none;min-height:42px}
+@media(min-width:761px){.selb.on{position:sticky;bottom:12px;z-index:5;box-shadow:var(--sh)}}
+.iq .iqrs{grid-column:1/-1;background:var(--sf2);border-radius:12px;padding:8px 12px 12px}
+.iqk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.iqk button{border:1.5px solid var(--ln);background:var(--sf);border-radius:99px;padding:8px 12px;min-height:40px;font:600 14px/1.2 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.iqk button[aria-pressed=true]{background:var(--rd);border-color:var(--rd);color:#fff}
+.iqk button[aria-pressed=true]::before{content:"✓ "}
+</style>
 <footer><div class="wrap" id="foot"></div></footer>
 <div class="bbar" id="bbar"><button class="btn line" data-go="book" data-u="wxBtn"></button><button class="btn" data-go="rooms" id="bb2"></button></div>
 <div id="lb" role="dialog" aria-modal="true"><div class="lbb"><span id="lbn"></span><span style="display:flex;gap:8px"><button class="btn line" id="lbp" aria-label="prev">‹</button><button class="btn line" id="lbq" aria-label="next">›</button><button class="btn" id="lbx" aria-label="close">✕</button></span></div><div id="lbs"></div></div>
@@ -401,13 +428,15 @@ const CONTACT={
  whatsapp:"821032961304", phone:"+82 10-3296-1304",
  line:"", email:"", xhs:""  // xhs = 샤오훙수 프로필 주소
 };
-const BIZ={name:"hongdae9stay",ceo:"Jay Lee",reg:"510-18-98222",addr:"19, Wausan-ro 29na-gil, Mapo-gu, Seoul (서울 마포구 와우산로29나길 19)",tel:"+82 10-3296-1304",email:"kkreaboy@gmail.com"};
+const BIZ={name:"hongdae9stay",ceo:"Jay Lee",reg:"510-18-98222",addr:"19, Wausan-ro 29na-gil, Mapo-gu, Seoul",addrKo:"서울 마포구 와우산로29나길 19",tel:"+82 10-3296-1304",email:"kkreaboy@gmail.com"};
 // 빈방 달력 파일 (GitHub Actions가 30분마다 갱신). 위에서부터 차례로 시도
 const AVAIL_URLS=["availability.json","https://kkreaboy-a11y.github.io/hongdaestuido/stay/availability.json"];
 const OTA={ // 예약 사이트 주소 (비우면 버튼이 안 보임) · 携程이 맨 앞
  trip:"", agoda:"", booking:"https://www.booking.com/hotel/kr/netflix-amp-1sec-from-hongdae-sub-amp-wifi-1.html", airbnb:""
 };
-const SCORE={v:"9.1",n:128,comfort:"9.4",clean:"9.4",value:"9.3",pct:73}; // Booking.com 관리화면 기준 (2026-12-18)
+const SCORE={v:"9.1",n:130,loc:"9.9",comfort:"9.4",clean:"9.3",value:"9.3",pct:73}; // Booking.com 공개 페이지 기준 (2026-12-23). pct는 관리화면 12-18 기준
+// Agoda: 9개 방 후기 수로 가중 평균한 값 (관리화면 2026-12-23). 방별 점수/후기 수: 01 9.4/121, 02 9.4/87, 03 9.0/101, 04 9.4/107, 05 9.6/92, 06 9.5/72, 07 9.5/60, 08 9.8/51, 09 9.6/17
+const AGODA={v:"9.4",n:708};
 // 사진: 직접 올린 파일 "img/파일.jpg" (PC용 1440px). 같은 이름의 "파일.m.jpg"가 휴대폰용(880px)
 const PH={"hero":["img/08-1.jpg","img/09-1.jpg","img/07-1.jpg","img/06-1.jpg"],"01":["img/01-1.jpg","img/01-2.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-h.jpg","img/c-plug.jpg"],"02":["img/02-1.jpg","img/02-2.jpg","img/02-3.jpg","img/02-4.jpg","img/02-5.jpg","img/02-6.jpg","img/02-7.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-r.jpg","img/c-plug.jpg"],"03":["img/03-1.jpg","img/03-2.jpg","img/03-3.jpg","img/03-4.jpg","img/03-5.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-h.jpg","img/c-plug.jpg"],"04":["img/04-1.jpg","img/04-2.jpg","img/04-3.jpg","img/04-4.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-r.jpg","img/c-plug.jpg"],"05":["img/05-1.jpg","img/05-2.jpg","img/05-3.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-h.jpg","img/c-plug.jpg"],"06":["img/06-1.jpg","img/06-2.jpg","img/06-3.jpg","img/06-4.jpg","img/06-5.jpg","img/06-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/06-view.jpg","img/c-plug.jpg"],"07":["img/07-1.jpg","img/07-2.jpg","img/07-3.jpg","img/07-4.jpg","img/07-5.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-h.jpg","img/c-plug.jpg"],"08":["img/08-1.jpg","img/08-2.jpg","img/08-3.jpg","img/08-4.jpg","img/08-5.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-r.jpg","img/c-plug.jpg"],"09":["img/09-1.jpg","img/09-2.jpg","img/09-3.jpg","img/09-4.jpg","img/09-5.jpg","img/09-6.jpg","img/c-shower.jpg","img/c-dry.jpg","img/c-toilet.jpg","img/c-view-h.jpg","img/c-plug.jpg"],"s0":["img/s0-1.jpg","img/s0-2.jpg","img/s0-3.jpg","img/s0-4.jpg","img/s0-5.jpg","img/s0-6.jpg","img/s-house.jpg","img/s-yard.jpg"],"s1":["img/s1-1.jpg","img/s1-2.jpg","img/s1-3.jpg","img/s1-4.jpg","img/s1-5.jpg","img/s1-6.jpg","img/s1-7.jpg","img/s-house.jpg","img/s-yard.jpg"],"s2":["img/s2-1.jpg","img/s2-2.jpg","img/s2-3.jpg","img/s2-4.jpg","img/s2-5.jpg","img/s2-6.jpg","img/s2-7.jpg","img/s2-8.jpg","img/s-house.jpg","img/s-yard.jpg"]};
 const TAGS={"01":["蓝调 · 6人长桌","Blue · table for 6","ブルー・6人テーブル","블루 · 6인 식탁"],"02":["原木风 · 街景","Wood · street view","ウッド調・街ビュー","원목 · 거리 뷰"],"03":["白色系 · 采光好","White · bright","ホワイト・明るい","화이트 · 채광"],"04":["吊椅 · 原木桌","Hanging chair","ハンギングチェア","행잉 체어"],"05":["吧台 · 奶油粉","Bar table · pink","バーテーブル","바 테이블 · 핑크"],"06":["绿墙 · 休闲椅","Green wall","グリーンの壁","그린 월"],"07":["粉色系 · 摇椅","Pink · rocking chair","ピンク・ロッキングチェア","핑크 · 흔들의자"],"08":["复古撞色","Retro colors","レトロカラー","레트로 컬러"],"09":["法式水晶灯","French chandelier","シャンデリア","프렌치 샹들리에"]}; // 방별 특징 한 줄
@@ -423,22 +452,75 @@ const R=["01","02","03","04","05","06","07","08","09"].map(U).concat([
  {id:"serene-1f",g:"sr",no:"1F",ci:"16:00",max:14,n:["Serene House · 1F","Serene House · 1F","セリーンハウス・1F","세린 하우스 1층"],beds:[["3间卧室 · 7张Queen大床 · 2个卫生间 · 宽敞客厅","3 bedrooms · 7 queen beds · 2 bathrooms · large living room","寝室3室・クイーンベッド7台・バスルーム2・広いリビング","방 3개 · 퀸 침대 7개 · 화장실 2개 · 넓은 거실"]],hl:[["独栋 · 整层独享","Whole floor to yourselves","フロア貸切","층 전체 단독 사용"]],ph:PH.s1||[],ota:{trip:"",agoda:"",booking:"",airbnb:""}},
  {id:"serene-2f",g:"sr",no:"2F",ci:"16:00",max:10,n:["Serene House · 2F","Serene House · 2F","セリーンハウス・2F","세린 하우스 2층"],beds:[["3间卧室 · 5张Queen大床 · 1个卫生间 + 1个独立淋浴间 · 露台","3 bedrooms · 5 queen beds · 1 bathroom + separate shower room · terrace","寝室3室・クイーンベッド5台・バスルーム1＋シャワー室1・テラス","방 3개 · 퀸 침대 5개 · 화장실 1개 + 별도 샤워실 1개 · 테라스"]],hl:[["独栋 · 整层独享","Whole floor to yourselves","フロア貸切","층 전체 단독 사용"]],ph:PH.s2||[],ota:{trip:"",agoda:"",booking:"",airbnb:""}}
 ]);
-// 실제 Booking.com 10점 만점 후기에서 좋은 내용만 원문 그대로 발췌 (tr = 중국어 번역)
-// 후기 목록 — 여기서 직접 고치거나 추가합니다. n=이름, d=연-월, t=본문, b=덧붙임, tr=중국어 번역(외국어 후기), s=출처(booking/agoda/wechat), sc=점수(없으면 생략)
+// 후기 목록 — 실제 손님 후기에서 발췌. Booking.com은 10점, Agoda는 9점 이상만 넣습니다.
+// n=이름, d=연-월, s=출처(booking/agoda/wechat), sc=점수, o=원문 언어(zh/en/ja/ko/fr/es)
+// t=본문, b=덧붙임. 둘 다 [중국어 간체, 영어, 일본어, 한국어] 순서. 원문 언어가 아닌 화면에서는 "번역" 표시가 자동으로 붙습니다.
+const LN={zh:["中文","Chinese","中国語","중국어"],en:["英语","English","英語","영어"],ja:["日语","Japanese","日本語","일본어"],ko:["韩语","Korean","韓国語","한국어"],fr:["法语","French","フランス語","프랑스어"],es:["西班牙语","Spanish","スペイン語","스페인어"]};
 const SRC={booking:"Booking.com",agoda:"Agoda",wechat:["微信直订住客","Direct booking guest","直接予約のゲスト","직접 예약 손님"]};
 const REV=[
- {n:"Lai Har",d:"2026-11",s:"booking",sc:10,t:"从机场坐机场快线直达民宿，房东给的路线指引很清楚，很容易就找到上楼的电梯，环境舒适又安全，希望下次再来住。",b:"位置非常方便，地铁站就在楼下。"},
- {n:"Shihyi",d:"2026-08",s:"booking",sc:10,t:"位置方便，干净整齐，和照片完全一样！"},
- {n:"kao",d:"2026-02",s:"booking",sc:10,t:"民宿位置真的超方便，24小时进出也没问题……倒垃圾也很方便。",b:"出发前就能拿到房东的联系方式，不会找不到人，房东也能很快解决问题，下次还会再来住。值得推荐"},
- {n:"丰继",d:"2026-06",s:"booking",sc:10,t:"非常棒！！期待下次入住❤️❤️",b:"地理位置超好！住宿环境非常好👍"},
- {n:"周",d:"2026-02",s:"booking",sc:10,t:"离弘大商圈非常近！",b:"位置，还有电热的床铺、漂亮的设计"},
- {n:"千郁",d:"2026-01",s:"booking",sc:10,t:"空间很大，交通方便，周边信息和房内设备的介绍清楚明了"},
- {n:"WANTING",d:"2026-04",s:"booking",sc:10,t:"位置方便，设备齐全，有问题都能很快回复"},
- {n:"Sumika",d:"2026-12",s:"booking",sc:10,t:"次韓国に行く時もまた泊まりたいです。",b:"駅から近い。 バストイレ別で必要なものが全部ある。",tr:"下次去韩国还想住这里。离车站很近，卫浴分开，需要的东西一应俱全。"},
- {n:"Tehaamana",d:"2026-12",s:"booking",sc:10,t:"Un séjour très confortable ! Tout y est ! C’est très spacieux, calme et très propre.",b:"Tout ! Le confort et le calme !",tr:"住得非常舒服！什么都有！空间很大，安静又很干净。——一切都好！舒适又安静！"},
- {n:"黄",d:"2026-03",s:"booking",sc:10,t:"在闹市区，很好逛"},
- {n:"Claudia Michelle",d:"2026-12",s:"booking",sc:10,t:"Excelente ubicación",b:"Increíble ubicación y fácil acceso",tr:"位置绝佳，交通方便。"},
- {n:"Pamela",d:"2025-12",s:"booking",sc:10,t:"位置优越"}
+ {n:"Lai Har",d:"2026-11",s:"booking",sc:10,o:"zh",
+  t:["从机场坐机场快线直达民宿，房东给的路线指引很清楚，很容易就找到上楼的电梯，环境舒适又安全，希望下次再来住。","Took the airport train straight to the apartment. The host's directions were clear and we found the lift up easily. Comfortable and safe — we hope to stay again.","空港鉄道でそのまま宿まで行けました。ホストの道案内が分かりやすく、上の階へのエレベーターもすぐ見つかりました。快適で安全な環境で、また泊まりたいです。","공항철도로 숙소까지 바로 왔어요. 호스트가 알려준 길 안내가 명확해서 올라가는 엘리베이터도 쉽게 찾았습니다. 편안하고 안전해서 다음에도 묵고 싶어요."],
+  b:["位置非常方便，地铁站就在楼下。","Very convenient location — the subway station is right downstairs.","立地がとても便利で、地下鉄駅がすぐ下にあります。","위치가 정말 편리하고, 지하철역이 바로 아래에 있어요."]},
+ {n:"Cindy",d:"2026-11",s:"agoda",sc:10,o:"en",
+  t:["谢谢房东！我们住了3晚，完全不后悔。位置超级方便，房间舒适、设施齐全，也很有现代感 :)","Thankyou host for the apartment, we stayed for 3 nights and no regrets at all! The location is super convenient and the room are comfortable, complete, and modern :)","ホストさんありがとう！3泊しましたが、まったく後悔なし。立地はとても便利で、部屋も快適、設備も揃っていてモダンでした :)","호스트님 감사해요! 3박 했는데 전혀 후회 없어요. 위치가 정말 편리하고 방도 편안하고, 다 갖춰져 있고 현대적이에요 :)"]},
+ {n:"MEGUMI",d:"2026-10",s:"agoda",sc:9.6,o:"ja",
+  t:["和车站直接相连，周围餐厅、商店应有尽有，买了重的东西也能马上放回房间，非常方便。入住和退房都很顺利，房间也够宽敞，一定还会再来。","Directly connected to the station, with every kind of restaurant and shop around — we could drop off heavy shopping right away. Check-in and check-out were smooth and the room was plenty big. We'd love to come back.","駅直結で周囲にはあらゆる飲食店やショップがあり、買い物した重い荷物もすぐに置きに行けるので大変便利でした。チェックインとチェックアウトもスムーズで、部屋の広さもじゅうぶんあり、是非また利用したいと思っています。","역과 바로 연결돼 있고 주변에 식당과 가게가 다 있어서, 쇼핑한 무거운 짐도 바로 두러 갈 수 있어 정말 편했어요. 체크인·체크아웃도 순조로웠고 방도 충분히 넓었습니다. 꼭 다시 이용하고 싶어요."]},
+ {n:"Shihyi",d:"2026-08",s:"booking",sc:10,o:"zh",
+  t:["位置方便，干净整齐，和照片完全一样！","Convenient location, clean and tidy, and exactly like the photos!","立地が便利で清潔、写真とまったく同じでした！","위치 편리하고 깨끗하고 정돈돼 있어요. 사진과 완전히 똑같아요!"]},
+ {n:"LICHING",d:"2026-07",s:"agoda",sc:10,o:"zh",
+  t:["位置好，和地铁站是一体的，附近商圈特别好逛，Olive Young 就在旁边，太好买了，缺点就是太烧钱💰","Great location, built right onto the subway station. The shopping area around is fantastic and Olive Young is next door — the only downside is how much money you'll burn 💰","立地が良く、地下鉄駅と一体の建物。周りの繁華街は買い物が楽しく、Olive Youngもすぐ隣。欠点はお金を使いすぎることだけ💰","위치가 좋고 지하철역과 한 건물이에요. 주변 상권이 구경하기 정말 좋고 올리브영이 바로 옆이라 쇼핑하기 딱이에요. 단점은 돈을 너무 쓰게 된다는 것💰"]},
+ {n:"丰继",d:"2026-06",s:"booking",sc:10,o:"zh",
+  t:["非常棒！！期待下次入住❤️❤️","Wonderful!! Looking forward to staying again ❤️❤️","最高でした！！次の滞在が楽しみです❤️❤️","정말 좋았어요!! 다음 숙박이 기대돼요❤️❤️"],
+  b:["地理位置超好！住宿环境非常好👍","Fantastic location! The apartment itself is great 👍","立地が抜群！お部屋の環境もとても良いです👍","위치가 정말 좋고 숙소 환경도 아주 좋아요👍"]},
+ {n:"KAI YI",d:"2026-06",s:"agoda",sc:9.6,o:"zh",
+  t:["民宿交通非常方便，地铁就在楼下，又在弘大商圈里，购物、吃饭选择很多！房间非常舒适，房东也很好，有问题都能马上处理，非常推荐！","Transport couldn't be easier — the subway is right downstairs, and it's in the Hongdae area with loads of shopping and restaurants. The room is very comfortable and the host is great, sorting out any issue right away. Highly recommended!","交通がとても便利で、地下鉄はすぐ下。弘大エリアなので買い物も食事も選び放題！部屋はとても快適で、ホストも親切。問題があればすぐ対応してくれます。とてもおすすめ！","교통이 정말 편리해요. 지하철이 바로 아래에 있고 홍대 상권이라 쇼핑·식당 선택지가 많아요! 방도 아주 편안하고 호스트도 좋아서 문제가 생기면 바로 처리해 줍니다. 강력 추천!"]},
+ {n:"HIROMI",d:"2026-06",s:"agoda",sc:10,o:"ja",
+  t:["一家人入住。逛街逛到一半都能回来上个洗手间的位置。一楼就有 Olive Young 和便利店，走几步就是弘大街。设备齐全，尤其是洗烘一体机，帮了大忙。还想再来。","Stayed as a family. It's so central you can pop back for the bathroom mid-stroll. Olive Young and a convenience store on the ground floor, Hongdae street a short walk away. Well equipped — the washer-dryer was especially welcome. We'd like to come again.","家族で泊まりました。街歩きして、トイレに帰れるような立地。一階にオリーブヤングとコンビニ。歩いてすぐホンデ通り。設備も揃っていて、特に洗濯乾燥機は、ありがたかったです。また、利用したいです。","가족끼리 묵었어요. 거리 구경하다가 화장실 가러 돌아올 수 있을 만큼 가까운 위치예요. 1층에 올리브영과 편의점이 있고 조금만 걸으면 홍대 거리. 설비도 잘 갖춰져 있고 특히 세탁건조기가 고마웠어요. 또 이용하고 싶습니다."]},
+ {n:"まゆ",d:"2026-06",s:"agoda",sc:10,o:"ja",
+  t:["什么都齐全！最重要的是位置太棒了！……房间和照片一模一样！……下次来韩国还想住这里！","Everything was there!! Above all, the location was the best!! … And the room was exactly like the photos!! … Next time I come to Korea I want to stay here again!!","何もかもが揃っていて!! 何よりも、立地が最高でした!! ……写真のまんまでしたし!! ……次、また韓国へ来る時はまた泊まりたい!!と思いました。","없는 게 없어요!! 무엇보다 위치가 최고였어요!! …… 방도 사진 그대로였고요!! …… 다음에 한국에 올 때도 또 묵고 싶어요!!"]},
+ {n:"fadhh",d:"2026-05",s:"agoda",sc:10,o:"en",
+  t:["民宿很漂亮也很舒服，有三张Queen大床，需要的设施都有。附近就有商店，走路就能到弘大街。这次住得非常满意！","The homestay is very beautiful and comfortable, with three queen beds and all the facilities you need. There are shops nearby, and Hongdae Street is within walking distance. I was very happy with my stay!","とてもきれいで快適な宿でした。クイーンベッドが3台あり、必要な設備は全部揃っています。近くにお店があり、弘大通りも徒歩圏内。大満足の滞在でした！","숙소가 정말 예쁘고 편안해요. 퀸 침대 3개에 필요한 시설이 다 있어요. 근처에 가게도 있고 홍대 거리도 걸어서 갈 수 있어요. 아주 만족스러운 숙박이었습니다!"]},
+ {n:"WanXia",d:"2026-05",s:"agoda",sc:10,o:"en",
+  t:["离地铁站非常近，9号出口直接就能到。楼下同一栋楼里就有GS25。位置很好，入住简单，Wi-Fi也很快！总体性价比很高！","Very close to the train station, direct access from exit 9. GS25 is just downstairs in the same building. Very good location, easy to check in, WiFi is great! Overall value for money!","駅からとても近く、9番出口から直接アクセスできます。同じ建物の下にGS25があります。立地がとても良く、チェックインも簡単、Wi-Fiも快適！全体的にコスパが良いです！","역에서 아주 가깝고 9번 출구에서 바로 연결돼요. 같은 건물 아래에 GS25가 있어요. 위치가 아주 좋고 체크인도 쉽고 와이파이도 훌륭해요! 전체적으로 가성비 좋아요!"]},
+ {n:"JHEN YI",d:"2026-05",s:"agoda",sc:10,o:"zh",
+  t:["地理位置优越，楼下还有GS25，而且从地铁到房间一路有电梯，不用搬行李。下次旅行如果是四个人以上，还想再住！","Superb location with a GS25 downstairs, and there are lifts all the way from the subway to the room — no hauling luggage. If we travel as four or more again, we'd stay here again!","立地が抜群で、下にはGS25も。地下鉄から部屋までエレベーターがあるので荷物を運ぶ必要なし。次も4人以上の旅行ならまた泊まりたい！","위치가 뛰어나고 아래에 GS25도 있어요. 지하철에서 방까지 엘리베이터가 있어서 짐을 들고 나를 필요가 없어요. 다음 여행도 4명 이상이면 또 묵고 싶어요!"]},
+ {n:"WANTING",d:"2026-04",s:"booking",sc:10,o:"zh",
+  t:["位置方便，设备齐全，有问题都能很快回复","Convenient location, fully equipped, and questions get answered fast.","立地が便利で設備も充実。質問にもすぐ返信がありました。","위치 편리하고 설비도 다 갖춰져 있어요. 문의에도 금방 답해 줍니다."]},
+ {n:"Yi Zhen",d:"2026-04",s:"agoda",sc:10,o:"zh",
+  t:["房间很漂亮，很像韩剧里的布置。位置超棒，非常方便……房内设施应有尽有：转接头、暖炉、洗衣机、大冰箱，浴室干湿分离……整体非常满意，带长辈完全没问题💗","The room is beautiful, like a K-drama set. Fantastic location, so convenient… Everything is provided: adapters, a heater, a washing machine, a big fridge, and a separate shower… Very satisfied overall — no problem at all bringing older family members 💗","部屋がとてもきれいで、韓国ドラマのセットのよう。立地は最高でとても便利……変換プラグ、ヒーター、洗濯機、大きな冷蔵庫と設備も何でも揃い、シャワーとトイレは別……全体的に大満足。年配の家族連れでもまったく問題なし💗","방이 정말 예뻐요. 한국 드라마 속 인테리어 같아요. 위치 최고, 아주 편리…… 변환 플러그, 난로, 세탁기, 큰 냉장고까지 없는 게 없고 욕실은 건식 분리…… 전체적으로 매우 만족. 어르신 모시고 와도 전혀 문제없어요💗"]},
+ {n:"黄",d:"2026-03",s:"booking",sc:10,o:"zh",
+  t:["在闹市区，很好逛","Right in the busy centre — great for wandering around.","繁華街の中にあって、街歩きが楽しいです。","번화가 한가운데라 돌아다니기 좋아요."]},
+ {n:"CHOR KWAN",d:"2026-03",s:"agoda",sc:10,o:"zh",
+  t:["房间很大，东西很齐全，住得很舒服。地点非常方便：地铁9号出口就是大楼B2，坐到1楼再换另一部电梯就能上来，不用走到室外，下雨也不怕。楼下有 Olive Young、便利店、KFC，后街全是餐厅和商铺……下次还会再来🤗","The room is big and fully equipped — very comfortable. The location is so convenient: subway Exit 9 is the building's B2; ride up to the 1st floor, switch lifts and you're in, without going outside, so rain is no worry. Olive Young, a convenience store and KFC downstairs, and the back street is full of restaurants and shops… We'll be back 🤗","部屋は広く、何でも揃っていてとても快適。立地は抜群で、地下鉄9番出口がそのまま建物のB2。1階まで上がって別のエレベーターに乗り換えるだけで、外に出ないので雨でも安心。下にはOlive Young、コンビニ、KFC、裏通りにはレストランやお店がたくさん……また来ます🤗","방이 크고 물건이 다 갖춰져 있어 아주 편했어요. 위치가 정말 편리해요. 지하철 9번 출구가 곧 건물 B2라서 1층까지 올라가 다른 엘리베이터로 갈아타면 들어올 수 있고, 밖으로 나가지 않으니 비가 와도 걱정 없어요. 아래에 올리브영, 편의점, KFC가 있고 뒷골목은 식당과 가게가 가득…… 다음에도 올게요🤗"]},
+ {n:"Ya Jou",d:"2026-03",s:"agoda",sc:10,o:"zh",
+  t:["空间干净舒适，设备齐全，离弘大地铁站很近，楼下就有行李寄存柜，退房后寄存行李也很方便。","Clean, comfortable and fully equipped, very close to Hongdae station. There are luggage lockers downstairs, so storing bags after check-out is easy too.","清潔で快適、設備も充実。弘大の地下鉄駅からすぐで、下に荷物ロッカーがあるのでチェックアウト後の荷物預けも便利です。","공간이 깨끗하고 편안하고 설비도 잘 갖춰져 있어요. 홍대 지하철역에서 아주 가깝고, 아래에 짐 보관함이 있어서 체크아웃 후 짐 맡기기도 편해요."]},
+ {n:"kao",d:"2026-02",s:"booking",sc:10,o:"zh",
+  t:["民宿位置真的超方便，24小时进出也没问题……倒垃圾也很方便。","The location is truly super convenient, and you can come and go 24 hours… taking out the rubbish is easy too.","立地が本当に便利で、24時間出入りできます……ゴミ出しも簡単でした。","위치가 정말 편리하고 24시간 드나들 수 있어요…… 쓰레기 버리기도 편했습니다."],
+  b:["出发前就能拿到房东的联系方式，不会找不到人，房东也能很快解决问题，下次还会再来住。值得推荐","You get the host's contact before you leave home, so you can always reach someone, and problems get solved quickly. We'll stay again. Recommended.","出発前にホストの連絡先が分かるので安心です。問題にもすぐ対応してくれました。また泊まります。おすすめです。","출발 전에 호스트 연락처를 받아서 연락이 안 될 걱정이 없고, 문제도 금방 해결해 줬어요. 다음에도 묵을 거예요. 추천합니다."]},
+ {n:"周",d:"2026-02",s:"booking",sc:10,o:"zh",
+  t:["离弘大商圈非常近！","So close to the Hongdae shopping area!","弘大の繁華街にとても近い！","홍대 상권과 정말 가까워요!"],
+  b:["位置，还有电热的床铺、漂亮的设计","The location, plus the heated beds and the lovely design.","立地、それに電気毛布付きの暖かいベッドと素敵なデザイン。","위치, 그리고 전기장판 깔린 침대와 예쁜 인테리어."]},
+ {n:"JungWei",d:"2026-02",s:"agoda",sc:10,o:"zh",
+  t:["机场巴士6002一到站就是住宿地点，回程的站就在对面不远。出了大门就是地铁9号出口……紧邻最热闹的弘大逛街区，吃的逛的选择都很多。房间相当整洁，杯碗餐具都很充足……房东会在入住前给出详细指引，我们三个人住，觉得非常舒服。","Airport bus 6002 stops right at the apartment, and the return stop is just across the road. Step out of the main door and you're at subway Exit 9… right beside Hongdae's liveliest shopping streets, with plenty to eat and browse. The room was very tidy with plenty of cups, bowls and cutlery… The host sends detailed instructions before check-in. Three of us stayed and it was very comfortable.","空港バス6002を降りたらすぐ宿で、帰りのバス停も向かいのすぐ近く。玄関を出ると地下鉄9番出口……弘大で一番にぎやかなエリアのすぐそばで、食事も買い物も選択肢が豊富。部屋はとても清潔で、コップや食器も十分……チェックイン前にホストが詳しく案内してくれます。3人で泊まり、とても快適でした。","공항버스 6002번에서 내리면 바로 숙소이고, 돌아갈 때 타는 곳도 맞은편 가까이에 있어요. 정문을 나서면 지하철 9번 출구…… 가장 번화한 홍대 거리와 붙어 있어 먹을 곳, 구경할 곳이 많아요. 방도 꽤 깔끔하고 컵·그릇·식기가 넉넉합니다…… 입실 전에 호스트가 자세히 안내해 줘요. 셋이 묵었는데 아주 편했습니다."]},
+ {n:"Yin-Min",d:"2026-02",s:"agoda",sc:10,o:"zh",
+  t:["房间干净整洁，浴室和卫生间分开，不用排队，最棒的是还有洗脱烘一体的洗衣机。房东给的入住指引很明确……下次再来首尔会优先选这里❤️","Clean and tidy, with the shower and toilet separate so no queuing — and best of all, a washer-dryer. The host's check-in instructions were very clear… Next time in Seoul this will be my first choice ❤️","部屋は清潔で、バスとトイレが別なので順番待ちなし。何より洗濯から乾燥までできる洗濯機が最高。ホストのチェックイン案内もとても明確……次にソウルへ来る時は真っ先にここを選びます❤️","방이 깨끗하고 정돈돼 있고, 욕실과 화장실이 분리돼 있어 기다릴 필요가 없어요. 무엇보다 세탁부터 건조까지 되는 세탁기가 최고. 호스트의 입실 안내도 아주 명확했어요…… 다음에 서울에 오면 여기를 먼저 고를 거예요❤️"]},
+ {n:"千郁",d:"2026-01",s:"booking",sc:10,o:"zh",
+  t:["空间很大，交通方便，周边信息和房内设备的介绍清楚明了","Spacious, easy transport, and the guide to the neighbourhood and the equipment in the room was clear.","広くて交通も便利。周辺情報や室内設備の案内も分かりやすかったです。","공간이 넓고 교통이 편리해요. 주변 정보와 객실 설비 안내도 알기 쉬웠습니다."]},
+ {n:"Sumika",d:"2026-12",s:"booking",sc:10,o:"ja",
+  t:["下次去韩国还想住这里。","I'd like to stay here again next time I'm in Korea.","次韓国に行く時もまた泊まりたいです。","다음에 한국에 갈 때도 또 묵고 싶어요."],
+  b:["离车站很近，卫浴分开，需要的东西一应俱全。","Close to the station. Separate bath and toilet, and everything you need is there.","駅から近い。 バストイレ別で必要なものが全部ある。","역에서 가깝고, 욕실과 화장실이 분리돼 있고 필요한 게 다 있어요."]},
+ {n:"Tehaamana",d:"2026-12",s:"booking",sc:10,o:"fr",
+  t:["住得非常舒服！什么都有！空间很大，安静又很干净。","A very comfortable stay! Everything is there! Very spacious, quiet and very clean.","とても快適な滞在でした！何でも揃っています！とても広く、静かで清潔です。","정말 편안하게 지냈어요! 없는 게 없어요! 아주 넓고 조용하고 깨끗합니다."],
+  b:["一切都好！舒适又安静！","Everything! The comfort and the calm!","すべてが良い！快適さと静けさ！","전부 다요! 편안함과 조용함!"]},
+ {n:"Claudia Michelle",d:"2026-12",s:"booking",sc:10,o:"es",
+  t:["位置绝佳","Excellent location","最高の立地","위치가 최고예요"],
+  b:["位置好得没话说，交通方便。","Incredible location and easy access.","素晴らしい立地でアクセスも簡単。","위치가 정말 좋고 찾아가기 쉬워요."]},
+ {n:"TOMOMI",d:"2025-12",s:"agoda",sc:10,o:"ja",
+  t:["离车站近，设备很新很干净，什么都齐全，住起来特别舒服！！还想再来住！！谢谢！！","Close to the station, with clean facilities and everything provided — an incredibly comfortable place to stay!! I want to stay again!! Thank you!!","駅から近くて、設備が綺麗で、全て揃っていて、最高に過ごしやすい施設でした！！ また泊まりたいです！！ ありがとうございました！！","역에서 가깝고 시설이 깨끗하고 다 갖춰져 있어서 정말 지내기 편한 곳이었어요!! 또 묵고 싶어요!! 감사합니다!!"]},
+ {n:"EUN BI",d:"2025-12",s:"agoda",sc:10,o:"ko",
+  t:["就在弘大入口站9号出口前面，位置一流。房间里有3张双人床，6个人都能睡在床上。我们5个人，难得能聊一整晚，很开心。餐桌5个人用也很宽敞，椅子也舒服。马桶、洗手台、淋浴间都是分开的，很方便。","Right in front of Hongik Univ. Station Exit 9 — the best location. Three double beds mean up to six can all sleep in a bed. There were five of us and it was great to chat all night for once. The dining table was really roomy for five and the chairs comfortable. Toilet, basin and shower are all separate, which was handy.","弘大入口駅9番出口の目の前で、立地は最高。ダブルベッドが3台あり、6人まで全員ベッドで寝られます。私たちは5人で、久しぶりに一晩中おしゃべりできて良かったです。食卓も5人で使うのに十分広く、椅子も快適。トイレ、洗面台、シャワーがすべて別で便利でした。","홍대입구역 9번출구 바로 앞이라서 위치 최고였어요. 방에 2인 침대 3개 있어서 6명까지 모두 침대에서 잘 수 있어요. 저희는 5명이었는데 간만에 밤새 수다 떨 수 있어서 좋았네요. 식탁도 5명이 사용하기에 정말 넓었고 의자도 편했어요. 변기, 세면대, 샤워실이 다 분리되어 있어서 편했어요."]},
+ {n:"Pamela",d:"2025-12",s:"booking",sc:10,o:"zh",
+  t:["位置优越","Superb location","抜群の立地","위치가 뛰어나요"]}
 ];
 /* ================= 편집 영역 끝 ================= */
 
@@ -461,6 +543,17 @@ const G={
   rules:[["入住 {ci} 起（自助入住）","Check-in from {ci} (self check-in)","チェックイン {ci}から（セルフ）","체크인 {ci}부터 (셀프 체크인)"],["退房 {co} 前","Check-out by {co}","チェックアウト {co}まで","체크아웃 {co}까지"],["深夜也可以入住（自助入住）","Late-night arrival is fine (self check-in)","深夜のチェックインOK（セルフ）","늦은 시간 체크인 가능 (셀프 체크인)"],["想提前入住或延迟退房，请先咨询","Early check-in or late check-out: please ask first","アーリーチェックイン・レイトチェックアウトは要相談","얼리 체크인·레이트 체크아웃은 문의해 주세요"],["地址和进门方式会在预订确认后发给您","Address and entry details are sent after booking","住所と入室方法は予約確定後にご案内します","주소와 출입 방법은 예약 확정 후 안내해 드립니다"]]}
 };
 const T={
+ agB:["Agoda · 9间房共 {n} 条评价的平均分","Agoda · average of {n} reviews across the 9 apartments","Agoda・9室の口コミ{n}件の平均","Agoda · 9곳 후기 {n}개 평균"],
+ bkB:["Booking.com · {n} 条评价","Booking.com · {n} reviews","Booking.com・口コミ{n}件","Booking.com · 후기 {n}개"],
+ subT:["Booking.com 分项评分","Booking.com category scores","Booking.com 項目別スコア","Booking.com 항목별 점수"],
+ trFrom:["译自{l}","Translated from {l}","{l}から翻訳","{l} 원문을 번역"],
+ selAdd:["选这间","Select","この部屋を選ぶ","이 방 선택"],selOn:["✓ 已选","✓ Selected","✓ 選択中","✓ 선택됨"],
+ selBar:["已选 <b>{k}</b> 间：{r}","<b>{k}</b> selected: {r}","<b>{k}</b>室を選択中：{r}","<b>{k}</b>곳 선택: {r}"],
+ selGo:["一起咨询 ›","Ask about these ›","まとめて問い合わせ ›","한꺼번에 문의 ›"],
+ selHint:["可以多选几间，一起咨询。","Select more than one to ask about them together.","複数選んで、まとめて問い合わせできます。","여러 곳을 골라 한꺼번에 문의할 수 있어요."],
+ bbSel:["咨询已选的{k}间","Ask about {k} selected","選択した{k}室を問い合わせ","선택한 {k}곳 문의"],
+ iqFull:["所选日期已订满：{r}。请取消这间或更换日期。","Booked on these dates: {r}. Please deselect it or change dates.","この日程は満室です：{r}。選択を外すか日程を変更してください。","고른 날짜에 예약이 찬 곳: {r}. 선택을 빼거나 날짜를 바꿔 주세요."],
+ iqM1n:["房间：{r}（共{k}间）","Apartments: {r} ({k} in total)","部屋：{r}（計{k}室）","숙소: {r} (총 {k}곳)"],
  // 첫 화면 인원별 안내: [탭 글자, 설명, 버튼 글자, 이동할 곳]
  sgL:["几个人住？","How many of you?","何名様ですか？","몇 명이 묵으세요?"],
  sg:[
@@ -475,7 +568,7 @@ const T={
  h1b:["弘大入口站9号出口直连 · 整套公寓","Whole apartments connected to Exit 9","9番出口直結の一棟貸しアパート","9번 출구와 연결된 독채 숙소"],
  lead:["从仁川机场坐机场快线直达弘大入口站，拖着行李不用出站、下雨也不怕。9间整套公寓都在同一栋楼，每间最多住6人，人多可以多订几间一起住。","Take the airport train straight to Hongik Univ. Station and walk in with your luggage without ever going outside. Nine whole apartments in one building, up to 6 guests each — groups can book several.","仁川空港から空港鉄道で弘大入口駅へ直行、荷物を持ったまま外に出ずに到着。同じ建物に一棟貸し9室、各最大6名。グループは複数室で。","인천공항에서 공항철도로 홍대입구역까지 직행, 짐을 들고 밖에 나가지 않고 도착해요. 한 건물에 독채 9곳, 한 곳에 최대 6명. 여럿이면 몇 곳을 함께 예약하세요."],
  scoreL:["Booking.com 住客评分","Guest score on Booking.com","Booking.com 評価","Booking.com 평점"],
- scoreN:["{n}条真实评价","{n} verified reviews","口コミ{n}件","후기 {n}개"],
+ scoreN:["{n}条评价","{n} reviews","口コミ{n}件","후기 {n}개"],
  ci:["入住","Check-in","チェックイン","체크인"],co:["退房","Check-out","チェックアウト","체크아웃"],guests:["人数","Guests","人数","인원"],
  g:["{n}人","{n} guests","{n}名","{n}명"],chk:["查看空房","Check availability","空室を見る","빈방 보기"],
  chips:[["机场快线直达","Airport train direct","空港鉄道で直行","공항철도 직행"],["9号出口直连","Connected to Exit 9","9番出口直結","9번 출구 연결"],["整套独享","Whole home to yourselves","まるごと貸切","독채 단독 사용"],["自助入住","Self check-in","セルフチェックイン","셀프 체크인"],["正规注册 · 签证/K-ETA可用","Registered · OK for visa & K-ETA","正規登録・ビザ/K-ETA対応","정식 사업자 · 비자·K-ETA 가능"]],
@@ -483,7 +576,7 @@ const T={
  trustP:["我们是在韩国正式注册的经营者。预订确认后，会把签证申请、入境卡和K-ETA需要的住宿地址、联系电话发给您。","We are a registered business in Korea. Once your booking is confirmed, we send the accommodation address and phone number you need for visa applications, the arrival card and K-ETA.","韓国で正式に登録された事業者です。予約確定後、ビザ申請・入国カード・K-ETAに必要な宿泊先の住所と電話番号をお送りします。","한국에 정식 등록된 사업자입니다. 예약이 확정되면 비자 신청·입국카드·K-ETA에 필요한 숙소 주소와 연락처를 보내 드립니다."],
  termsL:[["以下规则适用于通过微信直接预订。","These terms apply to direct bookings made via WeChat.","WeChatでの直接予約に適用されます。","위챗으로 직접 예약할 때 적용됩니다."],["订金：支付总房费的35%作为订金后，预订确认。","Deposit: your booking is confirmed once a deposit of 35% of the total is paid.","予約金：宿泊料金の35%をお支払いいただくと予約確定となります。","예약금: 총 숙박비의 35%를 입금하시면 예약이 확정됩니다."],["取消：入住日30天前取消，退还已付款项；距入住日不足30天取消，只退还总房费的5%，订金中其余的30%不予退还。","Cancellation: cancel at least 30 days before check-in and we refund what you paid; within 30 days of check-in, we refund 5% of the total and keep the remaining 30% of the deposit.","キャンセル：チェックイン日の30日前までのキャンセルはお支払い済みの金額を返金します。それ以降は宿泊料金の5%のみ返金し、予約金の残り30%は返金できません。","취소: 체크인 30일 전까지 취소하시면 환불해 드립니다. 그 이후에는 총 숙박비의 5%만 환불되고, 예약금 중 나머지 30%는 환불되지 않습니다."],["通过 Booking.com、Agoda 等平台预订的，按各平台的规则办理。","Bookings made on Booking.com, Agoda or other platforms follow that platform's policy.","Booking.com・Agodaなどでのご予約は、各サイトの規定に従います。","Booking.com·Agoda 등 플랫폼 예약은 각 플랫폼 규정을 따릅니다."]],
  iqT:["微信咨询","Ask on WeChat","WeChatで問い合わせ","위챗 문의"],iqP:["先填这三项，生成第一条消息，再用微信发给我们。","Fill these in first and we prepare your first message to send on WeChat.","まず3項目を入力すると、WeChatで送る最初のメッセージを用意します。","먼저 세 가지를 입력하면 위챗으로 보낼 첫 메시지를 만들어 드려요."],
- iqRoom:["房间","Apartment","部屋","숙소"],iqPick:["请选择","Select","選択","선택"],iqAny:["还没想好，请推荐","Not sure, please recommend","未定・おすすめ希望","미정 · 추천 원해요"],iqGo:["生成咨询内容","Prepare my message","メッセージを作成","문의 내용 만들기"],
+ iqRoom:["房间（可多选）","Apartments (pick one or more)","部屋（複数選択可）","숙소 (여러 곳 선택 가능)"],iqPick:["请选择","Select","選択","선택"],iqAny:["还没想好，请推荐","Not sure, please recommend","未定・おすすめ希望","미정 · 추천 원해요"],iqGo:["生成咨询内容","Prepare my message","メッセージを作成","문의 내용 만들기"],
  iqNeed:["请先选好房间、入住和退房日期。","Please choose an apartment and both dates.","部屋と日程を選択してください。","숙소와 입실·퇴실 날짜를 먼저 골라 주세요."],iqMsgL:["第一条消息（已复制）","Your first message (copied)","最初のメッセージ（コピー済み）","첫 메시지 (복사됨)"],iqCopy:["再复制一次","Copy again","もう一度コピー","다시 복사"],
  iqHow:["打开微信 → 添加朋友 → 搜索微信号 → 粘贴消息发送","Open WeChat → Add Contacts → search the ID → paste and send","WeChat →「友だち追加」でIDを検索 → 貼り付けて送信","위챗 → 친구 추가 → ID 검색 → 메시지 붙여넣고 전송"],iqOpen:["打开微信","Open WeChat","WeChatを開く","위챗 열기"],iqCopied:["已复制，去微信粘贴发送","Copied. Paste it in WeChat","コピーしました。WeChatに貼り付けてください","복사했어요. 위챗에 붙여넣으세요"],
  iqM0:["你好，想咨询弘大9号出口民宿：","Hi, I'd like to ask about Hongdae Exit 9 Stay:","こんにちは。弘大9番出口ステイについて問い合わせです：","안녕하세요, 홍대 9번 출구 스테이 문의드립니다:"],iqM1:["房间：{r}","Apartment: {r}","部屋：{r}","숙소: {r}"],iqM2:["日期：{ci} 入住，{co} 退房（{k}晚）","Dates: check-in {ci}, check-out {co} ({k} nights)","日程：{ci} チェックイン、{co} チェックアウト（{k}泊）","날짜: {ci} 체크인, {co} 체크아웃 ({k}박)"],iqM3:["人数：{n}人","Guests: {n}","人数：{n}名","인원: {n}명"],
@@ -493,7 +586,7 @@ const T={
  stats:[
   {v:"0",u:["分钟","min","分","분"],d:["9号出口直连大楼，不用出站","Exit 9 leads straight into the building","9番出口からそのまま建物へ","9번 출구에서 바로 건물로"]},
   {v:"≈1",u:["小时","hr","時間","시간"],d:["仁川机场坐机场快线直达，不用换乘","Incheon Airport by AREX, no transfer","仁川空港から空港鉄道で乗換なし","인천공항에서 공항철도로 환승 없이"]},
-  {v:"9.1",u:["分","/10","点","점"],d:["Booking.com 128条住客评价","from 128 guest reviews on Booking.com","Booking.com 口コミ128件","Booking.com 후기 128개"]},
+  {v:AGODA.v,u:["分","/10","点","점"],d:["Agoda 9间房 {n}条评价平均","average of {n} Agoda reviews","Agoda 9室・口コミ{n}件の平均","Agoda 9곳 후기 {n}개 평균"]},
   {v:"6",u:["人","guests","名","명"],d:["每间整套公寓最多入住","max per apartment","1室あたり最大","한 곳당 최대"]}
  ],
  gridT:["9间房，一张九宫格","Nine apartments, one grid","9部屋をひと目で","9개 숙소를 한눈에"],
@@ -515,9 +608,9 @@ const T={
  ],
  revT:["住客怎么说","What guests say","ゲストの声","손님 후기"],
  based:["基于 {n} 条 Booking.com 真实评价","Based on {n} Booking.com reviews","Booking.com 口コミ{n}件","Booking.com 후기 {n}개 기준"],
- sub:[["舒适","Comfort","快適さ","편안함"],["干净","Cleanliness","清潔さ","청결도"],["性价比","Value","コスパ","가성비"]],
+ sub:[["位置","Location","ロケーション","위치"],["舒适","Comfort","快適さ","편안함"],["干净","Cleanliness","清潔さ","청결도"],["性价比","Value","コスパ","가성비"]],
  pct:["<b>{p}%</b> 的住客打了 9 分以上","<b>{p}%</b> of guests scored 9 or higher","<b>{p}%</b>が9点以上","<b>{p}%</b>가 9점 이상"],
- revNote:["以上为 Booking.com 满分（10分）评价摘录，部分评价经简体转换或翻译。","Excerpts from 10/10 reviews on Booking.com; some are converted to Simplified Chinese or translated.","Booking.com 満点（10点）口コミの抜粋です（一部は簡体字への変換・翻訳）。","Booking.com 10점 만점 후기 발췌입니다(일부는 간체 변환·번역)."],
+ revNote:["以上摘自 Booking.com（10分）和 Agoda（9分以上）的住客评价，部分内容经翻译或简体转换，“……”为省略。","Excerpts from guest reviews on Booking.com (10/10) and Agoda (9 or higher). Some are translated; “…” marks omitted text.","Booking.com（10点）とAgoda（9点以上）の口コミからの抜粋です。一部は翻訳で、「……」は省略を示します。","Booking.com(10점)과 Agoda(9점 이상) 후기에서 발췌했습니다. 일부는 번역이며 ‘……’는 생략한 부분입니다."],
  trl:["译","Translation","訳","번역"],
  ym:["{y}年{m}月","{m}/{y}","{y}年{m}月","{y}년 {m}월"],
  routeT:["怎么过来","Getting here","アクセス","오시는 길"],
@@ -608,16 +701,16 @@ function renderSg(){const o=T.sg[SG];$("sg").innerHTML=`<span class="sgl">${t("s
 function renderHome(){
  const hp=PH.hero||[];
  $("hp").innerHTML=ph(img(hp[0],"max1280x900"))+ph(img(hp[1],"max1024x768"))+ph(img(hp[2],"max1024x768"))+`<span class="pin"><i>9</i>${tx(G.lg.walk)}</span>`;
- $("scoreN").textContent=t("scoreN",{n:SCORE.n});
+ $("scoreN").textContent=t("scoreN",{n:SCORE.n});$("agN").textContent=t("scoreN",{n:AGODA.n});$("agV").textContent=AGODA.v;$("bkV").textContent=SCORE.v;
  $("chips").innerHTML=T.chips.concat(CONTACT.wechat?[T.chipWx]:[]).map(c=>`<span class="chip">${tx(c)}</span>`).join("");
- $("stats").innerHTML=T.stats.map(s=>`<div class="stat"><b>${s.v}</b><em>${tx(s.u)}</em><p>${tx(s.d)}</p></div>`).join("");
+ $("stats").innerHTML=T.stats.map(s=>`<div class="stat"><b>${s.v}</b><em>${tx(s.u)}</em><p>${tx(s.d,{n:AGODA.n})}</p></div>`).join("");
  $("g9").innerHTML=R.filter(r=>r.g=="lg").map(r=>{const f=freeState(r.id);return`<a class="tile${f===false?" full":""}" href="#room-${r.id}">${badge(f)}${ph(img(r.ph[0],"max500"))}<b>${r.no}</b><span>${r.tg?`<u>${tx(r.tg)}</u>`:""}${t("upto",{n:r.max})}<i class="bd" style="font-style:normal"> · ${tx(r.beds[0])}</i></span></a>`}).join("");
  many();renderRes();
  $("hc").innerHTML=R.filter(r=>r.g=="sr").map(r=>{const f=freeState(r.id);return`<a class="hcard${f===false?" full":""}" href="#room-${r.id}">${badge(f)}${ph(img(r.ph[0],"max500"))}<div class="t"><h3>${esc(tx(r.n))}</h3><p>${t("upto",{n:r.max})} · ${tx(r.beds[0])}</p><p>${tx(G.sr.walk)}</p><span class="go">${t("view")}</span></div></a>`}).join("");
- $("wg").innerHTML=T.why.map(w=>`<div class="wi"><div class="ic">${IC[w[0]]}</div><h3>${tx(w[1])}</h3><p>${tx(w[2])}</p></div>`).join("")+`<div class="wi tr"><h3>${tx(T.trustT)}</h3><p>${tx(T.trustP)}</p><p class="rg2">${t("regl")} ${esc(BIZ.reg)}</p></div>`;
- const sv=[SCORE.comfort,SCORE.clean,SCORE.value];
- $("bigscore").innerHTML=`<div class="n">${SCORE.v}<small> /10</small></div><p class="l">${t("based",{n:SCORE.n})}</p>${T.sub.map((s,i)=>`<div class="bar"><span>${tx(s)}</span><i style="--w:${sv[i]*10}%"></i><b>${sv[i]}</b></div>`).join("")}<p class="pct">${t("pct",{p:SCORE.pct})}</p>`;
- $("rw").innerHTML=REV.map(r=>`<article class="rc"><div class="top"><span class="av">${esc([...r.n][0].toUpperCase())}</span><span class="who">${esc(r.n)}<small>${ym(r.d)}${r.s&&SRC[r.s]?" · "+esc(Array.isArray(SRC[r.s])?tx(SRC[r.s]):SRC[r.s]):""}</small></span>${r.sc?`<span class="ten">${r.sc}</span>`:""}</div><q>${esc(r.t)}</q>${r.b?`<p>${esc(r.b)}</p>`:""}${r.tr&&L==0?`<p class="tr"><b>${t("trl")}</b>${esc(r.tr)}</p>`:""}</article>`).join("");
+ $("wg").innerHTML=T.why.map(w=>`<div class="wi"><div class="ic">${IC[w[0]]}</div><h3>${tx(w[1])}</h3><p>${tx(w[2])}</p></div>`).join("")+`<div class="wi tr"><h3>${tx(T.trustT)}</h3><p>${tx(T.trustP)}</p><p class="rg2">${t("regl")} <span class="nw">${esc(BIZ.reg)}</span></p></div>`;
+ const sv=[SCORE.loc,SCORE.comfort,SCORE.clean,SCORE.value];
+ $("bigscore").innerHTML=`<div class="duo"><div><div class="n">${AGODA.v}<small> /10</small></div><p class="l">${t("agB",{n:AGODA.n})}</p></div><div><div class="n">${SCORE.v}<small> /10</small></div><p class="l">${t("bkB",{n:SCORE.n})}</p></div></div><p class="subt">${t("subT")}</p>${T.sub.map((s,i)=>`<div class="bar"><span>${tx(s)}</span><i style="--w:${sv[i]*10}%"></i><b>${sv[i]}</b></div>`).join("")}<p class="pct">${t("pct",{p:SCORE.pct})}</p>`;
+ $("rw").innerHTML=REV.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(r=>{const tr=r.o&&r.o!=["zh","en","ja","ko"][L];return`<article class="rc"><div class="top"><span class="av">${esc([...r.n][0].toUpperCase())}</span><span class="who">${esc(r.n)}<small>${ym(r.d)}${r.s&&SRC[r.s]?" · "+esc(Array.isArray(SRC[r.s])?tx(SRC[r.s]):SRC[r.s]):""}</small></span>${r.sc?`<span class="ten ${r.s||""}">${r.sc}</span>`:""}</div><q>${esc(tx(r.t))}</q>${r.b?`<p>${esc(tx(r.b))}</p>`:""}${tr?`<p class="tr">${t("trFrom",{l:tx(LN[r.o])})}</p>`:""}</article>`}).join("");
  $("map").innerHTML=mapSvg();
  $("steps").innerHTML=T.steps.map((s,i)=>`<li data-n="${i+1}"><b>${tx(s[0])}</b><p>${tx(s[1])}</p></li>`).join("");
  const q=encodeURIComponent("홍대입구역 9번 출구");
@@ -657,47 +750,53 @@ function pickDay(k){const r=cur();if(!r)return;const b=bookedSet(r.id);CAL.msg="
  else{if(nightsOf(st.ci,k).some(x=>b.has(x))){CAL.msg=t("avClash");st.ci=b.has(k)?"":k;st.co=""}else st.co=k}
  $("rci").value=st.ci;$("rco").value=st.co;coMin("rci","rco");$("ci").value=st.ci;$("co").value=st.co;boxUpdate(r)}
 function many(){const n=st.n,k=Math.ceil(n/6);$("many").innerHTML=n>6?t("manyN",{n,k}):t("manyDef")}
-function mapSvg(){const z=L==0;
+function mapSvg(){const M=a=>esc(tx(a));
  return`<svg viewBox="0 0 600 300" role="img" aria-label="map"><rect width="600" height="300" rx="14" fill="#f6f1ea"/>
- <rect x="0" y="128" width="600" height="34" fill="#fff"/><text x="18" y="120" fill="#8a8278" font-size="14">${z?"杨花路":"Yanghwa-ro"}</text>
+ <rect x="0" y="128" width="600" height="34" fill="#fff"/><text x="18" y="120" fill="#8a8278" font-size="14">${M(["杨花路","Yanghwa-ro","楊花路","양화로"])}</text>
  <path d="M0 238 H600" stroke="#9ec5a8" stroke-width="8"/><path d="M0 252 H600" stroke="#7fb3e0" stroke-width="8"/>
- <text x="18" y="282" fill="#5c7f69" font-size="13">${z?"地铁2号线 · 机场快线 · 京义中央线（地下）":"Line 2 · AREX · Gyeongui (underground)"}</text>
+ <text x="18" y="282" fill="#5c7f69" font-size="13">${M(["地铁2号线 · 机场快线 · 京义中央线（地下）","Line 2 · AREX · Gyeongui (underground)","2号線・空港鉄道・京義中央線（地下）","2호선 · 공항철도 · 경의중앙선 (지하)"])}</text>
  <rect x="190" y="198" width="220" height="70" rx="12" fill="#fff" stroke="#2f8f5b" stroke-width="2"/>
- <text x="300" y="228" text-anchor="middle" fill="#1b1a1d" font-size="17" font-weight="800">${z?"弘大入口站":L==2?"弘大入口駅":L==3?"홍대입구역":"Hongik Univ. Stn"}</text>
- <text x="300" y="250" text-anchor="middle" fill="#6d6862" font-size="12">${z?"地下站厅":"Concourse"}</text>
+ <text x="300" y="228" text-anchor="middle" fill="#1b1a1d" font-size="17" font-weight="800">${M(["弘大入口站","Hongik Univ. Stn","弘大入口駅","홍대입구역"])}</text>
+ <text x="300" y="250" text-anchor="middle" fill="#6d6862" font-size="12">${M(["地下站厅","Concourse","地下コンコース","지하 대합실"])}</text>
  <path d="M372 198 V88" stroke="#e5303c" stroke-width="4" stroke-dasharray="7 6"/>
  <circle cx="372" cy="186" r="17" fill="#e5303c"/><text x="372" y="192" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">9</text>
  <rect x="300" y="22" width="230" height="70" rx="12" fill="#e5303c"/>
  <text x="415" y="52" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">${esc(tx(BRAND.name))}</text>
- <text x="415" y="74" text-anchor="middle" fill="#ffe1e3" font-size="12">${z?"9号出口直连 · 0米":"Connected to Exit 9 · 0 m"}</text></svg><small>${z?"示意图 · 非实际比例":"Schematic · not to scale"}</small>`}
+ <text x="415" y="74" text-anchor="middle" fill="#ffe1e3" font-size="12">${M(["9号出口直连 · 0米","Connected to Exit 9 · 0 m","9番出口直結・0m","9번 출구 연결 · 0m"])}</text></svg><small>${M(["示意图 · 非实际比例","Schematic · not to scale","イメージ図（縮尺は正確ではありません）","약도 · 실제 비율 아님"])}</small>`}
 function coMin(a,b){const A=$(a),B=$(b);if(!A||!B)return"";const d=A.value?new Date(A.value+"T00:00"):new Date();if(A.value)d.setDate(d.getDate()+1);const m=iso(d);B.min=m;return A.value?m:""}
 function linkDates(a,b){const A=$(a),B=$(b);if(!A||!B)return;A.addEventListener("change",()=>{const m=coMin(a,b);if(m&&(!B.value||B.value<m)){B.value=m;B.dispatchEvent(new Event("change",{bubbles:true}))}});coMin(a,b)}
-const IQ={r:"",done:false,msg:""};
+const IQ={any:false,done:false,msg:""};const SEL=new Set();const JN=["、",", ","、",", "]; // SEL = 문의할 방으로 고른 숙소 id
+const selRooms=()=>R.filter(x=>SEL.has(x.id));
+function syncSel(){document.querySelectorAll("#iqk [data-iqt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.iqt=="any"?IQ.any&&!SEL.size:SEL.has(b.dataset.iqt)));if(IQ.done){IQ.done=false;const o=$("iqo");if(o)o.hidden=true}renderRes();updBar()}
+function updBar(){const r=cur(),b=$("bb2");if(!r&&SEL.size){b.textContent=t("bbSel",{k:SEL.size});b.dataset.go="iqsel"}else{b.textContent=r?t("bbBook"):t("bbRooms");b.dataset.go=r?"box":"rooms"}}
 function renderWx(){
- const opts=`<option value="">${t("iqPick")}</option><option value="any">${t("iqAny")}</option>`+R.map(x=>`<option value="${x.id}">${esc(tx(x.n))}</option>`).join("");
  let g="";for(let i=1;i<=18;i++)g+=`<option value="${i}">${t("g",{n:i})}</option>`;
- $("wx").innerHTML=`<div class="iqw"><div class="lab"><i>${IC.wx}</i>${t("iqT")}</div><p class="hint">${t("iqP")}</p><form id="iq" class="iq"><label><span>${t("iqRoom")}</span><select id="iqr">${opts}</select></label><label><span>${t("ci")}</span><input type="date" id="iqci"></label><label><span>${t("co")}</span><input type="date" id="iqco"></label><label><span>${t("guests")}</span><select id="iqn">${g}</select></label><button class="btn" type="submit">${t("iqGo")}</button></form><p class="hint" id="iqe" aria-live="polite"></p><div id="iqo" hidden></div></div>`;
- $("iqr").value=IQ.r;$("iqci").value=st.ci||"";$("iqco").value=st.co||"";$("iqn").value=st.n;$("iqci").min=$("iqco").min=iso(new Date());linkDates("iqci","iqco");
+ const chips=R.map(x=>`<button type="button" data-iqt="${x.id}" aria-pressed="${SEL.has(x.id)}">${esc(tx(x.n))}</button>`).join("")+`<button type="button" data-iqt="any" aria-pressed="${IQ.any&&!SEL.size}">${t("iqAny")}</button>`;
+ $("wx").innerHTML=`<div class="iqw"><div class="lab"><i>${IC.wx}</i>${t("iqT")}</div><p class="hint">${t("iqP")}</p><form id="iq" class="iq"><div class="iqrs"><span>${t("iqRoom")}</span><div class="iqk" id="iqk">${chips}</div></div><label><span>${t("ci")}</span><input type="date" id="iqci"></label><label><span>${t("co")}</span><input type="date" id="iqco"></label><label><span>${t("guests")}</span><select id="iqn">${g}</select></label><button class="btn" type="submit">${t("iqGo")}</button></form><p class="hint" id="iqe" aria-live="polite"></p><div id="iqo" hidden></div></div>`;
+ $("iqci").value=st.ci||"";$("iqco").value=st.co||"";$("iqn").value=st.n;$("iqci").min=$("iqco").min=iso(new Date());linkDates("iqci","iqco");
  if(IQ.done)iqShow();
 }
 function iqShow(){const o=$("iqo");o.hidden=false;
  o.innerHTML=`<div class="iqm"><b>${t("iqMsgL")}</b><pre>${esc(IQ.msg)}</pre><button class="btn line" data-copy="${esc(IQ.msg)}">${t("iqCopy")}</button></div><div class="iqc"><div><div class="hint">${t("wxL")}</div><div class="id">${esc(CONTACT.wechat)}</div><button class="btn line" data-copy="${esc(CONTACT.wechat)}">${t("wxCopy")}</button><p class="hint" style="margin-top:8px">${t("iqHow")}</p><a class="btn" href="weixin://" style="margin-top:8px">${t("iqOpen")}</a></div><div class="qr">${CONTACT.wechatQR?`<img src="${esc(CONTACT.wechatQR)}" alt="WeChat QR">`:t("qrNone")}</div></div>`}
-function iqSubmit(){const rid=$("iqr").value,ci=$("iqci").value,co=$("iqco").value,n=+$("iqn").value;
+function iqSubmit(){const ci=$("iqci").value,co=$("iqco").value,n=+$("iqn").value;
  const k=ci&&co?Math.round((new Date(co+"T00:00")-new Date(ci+"T00:00"))/864e5):0;
- if(!rid||!ci||!co){$("iqe").textContent=t("iqNeed");return}
+ if((!SEL.size&&!IQ.any)||!ci||!co){$("iqe").textContent=t("iqNeed");return}
  if(k<1){$("iqe").textContent=t("bad");return}
- $("iqe").textContent="";const rr=R.find(x=>x.id==rid);
- IQ.r=rid;IQ.done=true;IQ.msg=[t("iqM0"),t("iqM1",{r:rr?tx(rr.n):t("iqAny")}),t("iqM2",{ci,co,k}),t("iqM3",{n})].join("\n");
- st.ci=ci;st.co=co;st.n=n;$("ci").value=ci;$("co").value=co;$("gu").value=n;iqShow();
+ st.ci=ci;st.co=co;st.n=n;$("ci").value=ci;$("co").value=co;$("gu").value=n;
+ const rs=selRooms(),full=rs.filter(x=>freeState(x.id)===false);
+ if(full.length){$("iqe").textContent=t("iqFull",{r:full.map(x=>tx(x.n)).join(JN[L])});return}
+ $("iqe").textContent="";const names=rs.map(x=>tx(x.n)).join(JN[L]);
+ IQ.done=true;IQ.msg=[t("iqM0"),rs.length>1?t("iqM1n",{r:names,k:rs.length}):t("iqM1",{r:rs.length?names:t("iqAny")}),t("iqM2",{ci,co,k}),t("iqM3",{n})].join("\n");
+ iqShow();
  (navigator.clipboard?navigator.clipboard.writeText(IQ.msg):Promise.reject()).then(()=>toast(t("iqCopied")),()=>{});
  $("iqo").scrollIntoView({behavior:"smooth",block:"center"})}
 function renderRes(){const el=$("res");if(!el)return;if(!st.ci||!st.co||nights()<1){el.innerHTML="";return}
  const kn=R.filter(r=>r.g=="lg"&&known(r.id));if(!kn.length){el.innerHTML="";return}
  const free=kn.filter(r=>freeState(r.id)),full=kn.filter(r=>freeState(r.id)===false);
- const card=r=>`<div class="rsc"><a class="rsp" href="#room-${r.id}">${ph(img(r.ph[0],"max500"))}</a><div class="rsb"><h3>${esc(tx(r.n))}${r.tg?`<small>${tx(r.tg)}</small>`:""}</h3><p>${t("upto",{n:r.max})} · ${tx(r.beds[0])}</p>${r.g=="lg"?`<p class="ft">${FT.map(f=>`<i>${tx(f)}</i>`).join("")}</p>`:""}<div class="rsa"><a class="btn line" href="#room-${r.id}">${t("resView")}</a><button class="btn" data-iq="${r.id}">${t("wxBtn")}</button></div></div></div>`;
+ const card=r=>{const on=SEL.has(r.id);return`<div class="rsc${on?" sel":""}"><a class="rsp" href="#room-${r.id}">${ph(img(r.ph[0],"max500"))}${on?`<span class="ck" aria-hidden="true">✓</span>`:""}</a><div class="rsb"><h3>${esc(tx(r.n))}${r.tg?`<small>${tx(r.tg)}</small>`:""}</h3><p>${t("upto",{n:r.max})} · ${tx(r.beds[0])}</p>${r.g=="lg"?`<p class="ft">${FT.map(f=>`<i>${tx(f)}</i>`).join("")}</p>`:""}<div class="rsa"><a class="btn line" href="#room-${r.id}">${t("resView")}</a><button class="btn${on?" picked":""}" data-sel="${r.id}" aria-pressed="${on}">${on?t("selOn"):t("selAdd")}</button></div></div></div>`};
  const sr=st.n>6?R.filter(r=>r.g=="sr"&&st.n<=r.max):[];
- el.innerHTML=`<div class="resh"><h2 class="st">${t("resT",{ci:st.ci,co:st.co,k:nights(),g:t("g",{n:st.n})})}</h2><p class="sp">${free.length?t("avCount",{k:free.length}):t("resNone")}${st.n>6?" "+t("manyN",{n:st.n,k:Math.ceil(st.n/6)}):""}</p></div>`+(free.length?`<div class="rsl">${free.map(card).join("")}</div>`:"")+(sr.length?`<p class="sp" style="margin-top:16px">${t("resSr",{n:st.n})}</p><div class="rsl">${sr.map(card).join("")}</div>`:"")+(full.length?`<p class="rsf">${t("resFull")} ${full.map(r=>esc(tx(r.n))).join(" · ")}</p>`:"")}
-function renderDetail(r){const g=G[r.g];IQ.r=r.id;IQ.done=false;
+ el.innerHTML=`<div class="resh"><h2 class="st">${t("resT",{ci:st.ci,co:st.co,k:nights(),g:t("g",{n:st.n})})}</h2><p class="sp">${free.length?t("avCount",{k:free.length}):t("resNone")}${st.n>6?" "+t("manyN",{n:st.n,k:Math.ceil(st.n/6)}):""}</p></div>`+(free.length?`<div class="rsl">${free.map(card).join("")}</div>`:"")+(sr.length?`<p class="sp" style="margin-top:16px">${t("resSr",{n:st.n})}</p><div class="rsl">${sr.map(card).join("")}</div>`:"")+`<div class="selb${SEL.size?" on":""}"><span>${SEL.size?t("selBar",{k:SEL.size,r:esc(selRooms().map(x=>tx(x.n)).join(JN[L]))}):t("selHint")}</span>${SEL.size?`<button class="btn" data-go="iqsel">${t("selGo")}</button>`:""}</div>`+(full.length?`<p class="rsf">${t("resFull")} ${full.map(r=>esc(tx(r.n))).join(" · ")}</p>`:"")}
+function renderDetail(r){const g=G[r.g];IQ.done=false;
  document.title=tx(r.n)+" · "+tx(BRAND.name);
  $("rvT").textContent=tx(r.n);$("rvC").textContent=[tx(g.walk),t("upto",{n:r.max}),...r.beds.map(b=>tx(b))].join(" · ");
  $("gal").innerHTML=[0,1,2,3,4].map(i=>ph(img(r.ph[i],i?"max500":"max1280x900"))).join("")+(r.ph.length?`<button class="btn pa" data-lb="0">${t("allph",{n:r.ph.length})}</button>`:"");
@@ -716,7 +815,7 @@ function boxUpdate(r){const n=nights();let s=n>0?t("nights",{n,g:t("g",{n:st.n})
  $("rvS").textContent=s;$("rvO").innerHTML=otaBtns(r.ota,"bxo")}
 const cur=()=>{const h=location.hash.slice(1);return h.startsWith("room-")?R.find(r=>"room-"+r.id==h):null};
 function route(){const r=cur();document.body.classList.toggle("detail",!!r);
- $("bb2").textContent=r?t("bbBook"):t("bbRooms");$("bb2").dataset.go=r?"box":"rooms";
+ updBar();
  if(r){renderDetail(r);scrollTo(0,0)}else{document.title=tx(BRAND.name)+" · "+t("h1b");renderHome();const el=location.hash&&document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}}
 function apply(){
  document.documentElement.lang=["zh-Hans","en","ja","ko"][L];
@@ -726,7 +825,7 @@ function apply(){
  document.querySelectorAll("[data-u]").forEach(e=>e.innerHTML=t(e.dataset.u));
  const o=Array.from({length:18},(_,i)=>`<option value="${i+1}">${t("g",{n:i+1})}</option>`).join("");
  $("gu").innerHTML=o;$("rgu").innerHTML=o;$("gu").value=st.n;renderSg();
- $("foot").innerHTML=`<details><summary>${t("terms")}</summary><ul>${T.termsL.map(x=>`<li>${tx(x)}</li>`).join("")}</ul></details><p>${t("bizl")}: ${esc(BIZ.name||"—")} · ${t("ceol")}: ${esc(BIZ.ceo||"—")} · ${t("regl")}: ${esc(BIZ.reg||"—")}</p><p>${esc(BIZ.addr||"—")} · ${esc(BIZ.tel)}${BIZ.email?" · "+esc(BIZ.email):""}</p><p>© ${new Date().getFullYear()} ${esc(tx(BRAND.name))}</p>`;
+ $("foot").innerHTML=`<details><summary>${t("terms")}</summary><ul>${T.termsL.map(x=>`<li>${tx(x)}</li>`).join("")}</ul></details><p>${t("bizl")}: ${esc(BIZ.name||"—")} · ${t("ceol")}: ${esc(BIZ.ceo||"—")} · ${t("regl")}: <span class="nw">${esc(BIZ.reg||"—")}</span></p><p>${esc((L==3&&BIZ.addrKo)||BIZ.addr||"—")} · ${esc(BIZ.tel)}${BIZ.email?" · "+esc(BIZ.email):""}</p><p>© ${new Date().getFullYear()} ${esc(tx(BRAND.name))}</p>`;
  route()}
 function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1600)}
 function openLb(i){const r=cur();if(!r||!r.ph.length)return;const s=$("lbs");s.innerHTML=r.ph.map(c=>`<figure><img src="${esc(img(c,"max1280x900"))}" alt="" loading="lazy"></figure>`).join("");$("lb").classList.add("on");requestAnimationFrame(()=>{s.scrollLeft=s.clientWidth*Math.min(i,r.ph.length-1);lbN()})}
@@ -734,11 +833,13 @@ function lbN(){const s=$("lbs");const i=Math.round(s.scrollLeft/Math.max(1,s.cli
 const lbMove=d=>{const s=$("lbs");s.scrollTo({left:(lbN()+d)*s.clientWidth,behavior:"smooth"})};
 document.addEventListener("click",e=>{
  const lb=e.target.closest("[data-l]");if(lb){L=+lb.dataset.l;try{localStorage.setItem("h9_lang",LANGS[L][0])}catch(x){}apply();return}
- const iqb=e.target.closest("[data-iq]");if(iqb){IQ.r=iqb.dataset.iq;IQ.done=false;if(document.body.classList.contains("detail")){location.hash="#book"}else{renderWx();$("book").scrollIntoView({behavior:"smooth"})}return}
+ const sl=e.target.closest("[data-sel]");if(sl){const id=sl.dataset.sel;SEL.has(id)?SEL.delete(id):SEL.add(id);IQ.any=false;syncSel();const nb=document.querySelector(`[data-sel="${id}"]`);if(nb)nb.focus({preventScroll:true});return}
+ const ic=e.target.closest("[data-iqt]");if(ic){const id=ic.dataset.iqt;if(id=="any"){SEL.clear();IQ.any=true}else{SEL.has(id)?SEL.delete(id):SEL.add(id);IQ.any=false}syncSel();return}
  const sg=e.target.closest("[data-sg]");if(sg){SG=+sg.dataset.sg;const g=$("gu"),n=+g.value;if(SG==0&&n>6)g.value=2;if(SG==1&&(n<7||n>14))g.value=7;renderSg();document.querySelector(`[data-sg="${SG}"]`).focus({preventScroll:true});return}
  const go=e.target.closest("[data-go]");if(go){const w=go.dataset.go;
+  if(w=="iqsel"){$("book").scrollIntoView({behavior:"smooth"});return}
   if(w=="box"){$("rvbox").scrollIntoView({behavior:"smooth",block:"center"});return}
-  if(document.body.classList.contains("detail")){location.hash="#"+w;return}
+  if(document.body.classList.contains("detail")){if(w=="book"&&!SEL.size){const r0=cur();if(r0){SEL.add(r0.id);IQ.any=false}}location.hash="#"+w;return}
   $(w).scrollIntoView({behavior:"smooth"});return}
  const cd=e.target.closest("[data-cal]");if(cd&&!cd.disabled){pickDay(cd.dataset.cal);return}
  const cm=e.target.closest("[data-calm]");if(cm){CAL.m=new Date(CAL.m.getFullYear(),CAL.m.getMonth()+(+cm.dataset.calm),1);const r=cur();if(r)renderCal(r);return}
