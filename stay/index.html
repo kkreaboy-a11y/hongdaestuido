@@ -72,6 +72,12 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,248,244,.92);backdro
 .search label{display:flex;flex-direction:column;background:var(--sf2);border-radius:12px;padding:8px 12px}
 .search span{font-size:12px;color:var(--mu)}
 .search input,.search select{background:none;border:0;color:var(--ink);font:600 16px/1.4 inherit;font-family:inherit;padding:2px 0;width:100%}
+.sg{margin-top:20px}.sg+.search{margin-top:14px}.sgl{display:block;font-size:13px;color:var(--mu);font-weight:700;margin-bottom:6px}
+.sgt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--sf2);border-radius:14px;padding:4px;gap:4px}
+.sgt button{border:0;background:none;border-radius:11px;padding:6px 4px;min-height:46px;font:700 14px/1.25 inherit;font-family:inherit;color:var(--mu);cursor:pointer}
+.sgt button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.sgd{margin:8px 2px 0;font-size:14px;line-height:1.45;color:#3d3934;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.sgd button{flex:none;border:0;background:none;padding:10px 0;color:var(--rd2);font:800 14px/1.2 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}
 .shint{color:var(--rd2);font-weight:600;font-size:15px;margin-top:10px;min-height:1.2em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--sf);border:1px solid var(--ln);color:#3d3934}
@@ -91,6 +97,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,248,244,.92);backdro
     <p class="h1b" data-u="h1b"></p>
     <p class="lead" data-u="lead"></p>
     <a class="score" href="#reviews"><b>9.1</b><span><span data-u="scoreL"></span><small id="scoreN"></small></span></a>
+    <div class="sg" id="sg"></div>
     <form class="search" id="sf">
       <label><span data-u="ci"></span><input type="date" id="ci"></label>
       <label><span data-u="co"></span><input type="date" id="co"></label>
@@ -454,6 +461,13 @@ const G={
   rules:[["入住 {ci} 起（自助入住）","Check-in from {ci} (self check-in)","チェックイン {ci}から（セルフ）","체크인 {ci}부터 (셀프 체크인)"],["退房 {co} 前","Check-out by {co}","チェックアウト {co}まで","체크아웃 {co}까지"],["深夜也可以入住（自助入住）","Late-night arrival is fine (self check-in)","深夜のチェックインOK（セルフ）","늦은 시간 체크인 가능 (셀프 체크인)"],["想提前入住或延迟退房，请先咨询","Early check-in or late check-out: please ask first","アーリーチェックイン・レイトチェックアウトは要相談","얼리 체크인·레이트 체크아웃은 문의해 주세요"],["地址和进门方式会在预订确认后发给您","Address and entry details are sent after booking","住所と入室方法は予約確定後にご案内します","주소와 출입 방법은 예약 확정 후 안내해 드립니다"]]}
 };
 const T={
+ // 첫 화면 인원별 안내: [탭 글자, 설명, 버튼 글자, 이동할 곳]
+ sgL:["几个人住？","How many of you?","何名様ですか？","몇 명이 묵으세요?"],
+ sg:[
+  [["1–6人","1–6 guests","1〜6名","1~6명"],["整套公寓，9间可选，每间最多6人","A whole apartment to yourselves — 9 to choose from","一棟貸しの部屋を9室から（1室最大6名）","독채 9곳 중 선택, 한 곳에 최대 6명"],["看房间 ›","See rooms ›","部屋を見る ›","방 보기 ›"],"g9"],
+  [["7–14人 住一起","7–14 together","7〜14名で一緒に","7~14명 함께"],["独栋 Serene House 整层包下：1F最多14人，0F·2F最多10人","A whole floor of Serene House: 1F up to 14, 0F and 2F up to 10","セリーンハウスをフロア貸切：1Fは最大14名、0F・2Fは最大10名","세린 하우스 한 층 전체: 1층 최대 14명, 지하·2층 최대 10명"],["看房子 ›","See house ›","家を見る ›","집 보기 ›"],"hc"],
+  [["多组人 分开住","Groups, separate rooms","グループで別々に","여러 팀 따로"],["同一栋楼订2–3间，各住各的，出门一起走","Book 2–3 apartments in the same building","同じ建物で2〜3室。お部屋は別々、行動は一緒に","같은 건물에서 2~3곳 예약, 잠은 따로 이동은 함께"],["看订法 ›","How it works ›","予約の目安 ›","예약 방법 ›"],"many"]
+ ],
  navRooms:["选房","Rooms","お部屋","숙소"],navRev:["住客评价","Reviews","口コミ","후기"],navRoute:["交通","Getting here","アクセス","오시는 길"],navFaq:["常见问题","FAQ","よくある質問","FAQ"],
  wxBtn:["微信咨询","Message us","お問い合わせ","문의하기"],
  eyebrow:["首尔 · 弘大入口站","Seoul · Hongik Univ. Station","ソウル・弘大入口駅","서울 · 홍대입구역"],
@@ -589,6 +603,8 @@ function otaBtns(o,cls){const ks=Object.keys(ON).filter(k=>o[k]);if(!ks.length)r
  return`<div class="${cls}">${ks.map((k,i)=>`<a class="btn${i?" ws":""}" href="${esc(otaUrl(k,o[k]))}" target="_blank" rel="noopener">${tx(ON[k])}</a>`).join("")}</div>`}
 const ym=d=>{const[y,m]=d.split("-");return t("ym",{y,m:+m})};
 
+let SG=0;
+function renderSg(){const o=T.sg[SG];$("sg").innerHTML=`<span class="sgl">${t("sgL")}</span><div class="sgt" role="group" aria-label="${esc(t("sgL"))}">${T.sg.map((x,i)=>`<button type="button" data-sg="${i}" aria-pressed="${i==SG}">${tx(x[0])}</button>`).join("")}</div><p class="sgd"><span aria-live="polite">${tx(o[1])}</span><button type="button" data-go="${o[3]}">${tx(o[2])}</button></p>`}
 function renderHome(){
  const hp=PH.hero||[];
  $("hp").innerHTML=ph(img(hp[0],"max1280x900"))+ph(img(hp[1],"max1024x768"))+ph(img(hp[2],"max1024x768"))+`<span class="pin"><i>9</i>${tx(G.lg.walk)}</span>`;
@@ -709,7 +725,7 @@ function apply(){
  $("lang").innerHTML=LANGS.map((l,i)=>`<button data-l="${i}" aria-pressed="${i==L}" lang="${l[0]}">${l[1]}</button>`).join("");
  document.querySelectorAll("[data-u]").forEach(e=>e.innerHTML=t(e.dataset.u));
  const o=Array.from({length:18},(_,i)=>`<option value="${i+1}">${t("g",{n:i+1})}</option>`).join("");
- $("gu").innerHTML=o;$("rgu").innerHTML=o;$("gu").value=st.n;
+ $("gu").innerHTML=o;$("rgu").innerHTML=o;$("gu").value=st.n;renderSg();
  $("foot").innerHTML=`<details><summary>${t("terms")}</summary><ul>${T.termsL.map(x=>`<li>${tx(x)}</li>`).join("")}</ul></details><p>${t("bizl")}: ${esc(BIZ.name||"—")} · ${t("ceol")}: ${esc(BIZ.ceo||"—")} · ${t("regl")}: ${esc(BIZ.reg||"—")}</p><p>${esc(BIZ.addr||"—")} · ${esc(BIZ.tel)}${BIZ.email?" · "+esc(BIZ.email):""}</p><p>© ${new Date().getFullYear()} ${esc(tx(BRAND.name))}</p>`;
  route()}
 function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1600)}
@@ -719,6 +735,7 @@ const lbMove=d=>{const s=$("lbs");s.scrollTo({left:(lbN()+d)*s.clientWidth,behav
 document.addEventListener("click",e=>{
  const lb=e.target.closest("[data-l]");if(lb){L=+lb.dataset.l;try{localStorage.setItem("h9_lang",LANGS[L][0])}catch(x){}apply();return}
  const iqb=e.target.closest("[data-iq]");if(iqb){IQ.r=iqb.dataset.iq;IQ.done=false;if(document.body.classList.contains("detail")){location.hash="#book"}else{renderWx();$("book").scrollIntoView({behavior:"smooth"})}return}
+ const sg=e.target.closest("[data-sg]");if(sg){SG=+sg.dataset.sg;const g=$("gu"),n=+g.value;if(SG==0&&n>6)g.value=2;if(SG==1&&(n<7||n>14))g.value=7;renderSg();document.querySelector(`[data-sg="${SG}"]`).focus({preventScroll:true});return}
  const go=e.target.closest("[data-go]");if(go){const w=go.dataset.go;
   if(w=="box"){$("rvbox").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(document.body.classList.contains("detail")){location.hash="#"+w;return}
@@ -738,6 +755,7 @@ $("rn").onclick=()=>$("rw").scrollBy({left:$("rw").clientWidth*.85,behavior:"smo
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 ["ci","co","rci","rco"].forEach(id=>$(id).min=iso(new Date()));linkDates("ci","co");linkDates("rci","rco");
 addEventListener("submit",e=>{if(e.target.id=="iq"){e.preventDefault();iqSubmit()}});
+$("gu").addEventListener("change",()=>{const n=+$("gu").value,k=n<=6?(SG==2?2:0):n<=14?(SG==2?2:1):2;if(k!=SG){SG=k;renderSg()}});
 $("sf").addEventListener("submit",e=>{e.preventDefault();
  st.ci=$("ci").value;st.co=$("co").value;st.n=+$("gu").value;
  if(st.ci&&st.co&&nights()<1){$("shint").textContent=t("bad");return}
