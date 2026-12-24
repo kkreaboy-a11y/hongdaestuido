@@ -51,6 +51,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,248,244,.92);backdro
 @media(max-width:560px){.nav .btn{display:none}.logo small{display:none}}
 </style>
 <div class="draft" id="draft"></div>
+<a class="promo" id="promo" href="#sale" hidden></a>
 <header><div class="wrap nav">
   <a class="logo" href="#"><span class="mark">9</span><span><b id="brand"></b><small id="brand2"></small></span></a>
   <nav class="links"><a href="#rooms" data-u="navRooms"></a><a href="#reviews" data-u="navRev"></a><a href="#route" data-u="navRoute"></a><a href="#faq" data-u="navFaq"></a></nav>
@@ -120,6 +121,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,248,244,.92);backdro
 .stat p{color:#4a4640;font-size:14px;margin-top:8px;line-height:1.45}
 @media(max-width:760px){.stats .wrap{grid-template-columns:1fr 1fr}.stat{border-left:0;border-top:1px solid var(--ln);padding:20px 8px}.stat:nth-child(-n+2){border-top:0}.stat:nth-child(even){border-left:1px solid var(--ln);padding-left:18px}}
 </style>
+<section class="sale" id="sale" hidden><div class="wrap"><div class="slg"><div><h2 class="st" id="slT"></h2><p class="sp" id="slP"></p><p class="sp" id="slF"></p></div><div class="pbw" id="pb"></div></div><h3 class="dlh" data-u="dlT"></h3><div class="dls" id="dls"></div></div></section>
 <section class="stats"><div class="wrap" id="stats"></div></section>
 
 <style>
@@ -364,6 +366,7 @@ body.detail #home{display:none}body.detail #rv{display:block}
       <div class="bxd"><label><span data-u="ci"></span><input type="date" id="rci"></label><label><span data-u="co"></span><input type="date" id="rco"></label></div>
       <label class="bxg"><span data-u="guests"></span><select id="rgu"></select></label>
       <p class="bxs" id="rvS"></p>
+      <div id="rvP"></div>
       <div id="rvO"></div>
       <button class="btn line" data-go="book" data-u="wxBtn"></button>
     </div></aside>
@@ -422,6 +425,41 @@ footer p{margin:4px 0}
 .iqk button{border:1.5px solid var(--ln);background:var(--sf);border-radius:99px;padding:8px 12px;min-height:40px;font:600 14px/1.2 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
 .iqk button[aria-pressed=true]{background:var(--rd);border-color:var(--rd);color:#fff}
 .iqk button[aria-pressed=true]::before{content:"✓ "}
+</style>
+<style>
+/* 2026-12-24: 요금과 할인 (노란 표지판, 역 전광판) */
+.promo{display:flex;justify-content:center;align-items:baseline;gap:2px 12px;flex-wrap:wrap;background:#FFCE00;color:#1a1a1a;text-decoration:none;font-size:15px;line-height:1.45;padding:9px 16px;text-align:center}
+.promo[hidden]{display:none}.promo b{font-weight:900}.promo span{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sale{padding:48px 0 52px;background:var(--sf);border-bottom:1px solid var(--ln)}
+.slg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:center}
+.sale .sp{font-size:15px}.sale .sp+.sp{margin-top:6px}
+.pbw{background:#1a1a1a;color:#fff;border-radius:18px;padding:8px 20px 12px}
+.pb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pb th,.pb td{padding:12px 0 12px 14px;text-align:right;white-space:nowrap;vertical-align:middle}
+.pb th:first-child,.pb td:first-child{text-align:left;padding-left:0}
+.pb th{font-size:13px;font-weight:600;color:#c9c5bb}.pb td:first-child{font-weight:700;font-size:15px}
+.pb tbody tr{border-top:1px solid #3b3936}
+.pb s{color:#aaa59b;font-size:15px}.pb .nw2{font-size:19px;font-weight:800;line-height:1.25}.pb small{display:block;font-size:12px;font-weight:500;color:#c9c5bb}
+.pb .of{color:#FFCE00;font-weight:900;font-size:22px}
+.dlh{font-size:17px;font-weight:800;margin:30px 0 0}
+.dls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+.dls button{text-align:left;border:1.5px solid var(--ln);background:var(--bg);border-radius:14px;padding:12px 13px 11px;color:var(--ink);font:inherit;line-height:1.4;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.dls button:hover{border-color:var(--ink)}
+.dls b{font-size:15px;font-weight:700}.dls strong{font-size:20px;font-weight:900;line-height:1.3;white-space:nowrap}.dls strong small{font-size:13px;font-weight:600;color:var(--ink)}#slT span{text-wrap:balance}.dls small{font-size:13px;color:var(--mu)}
+.of2{font-style:normal;display:inline-block;background:#FFCE00;color:#1a1a1a;font-weight:800;border-radius:6px;padding:1px 7px;font-size:13px;line-height:1.5;white-space:nowrap}
+.dls .hol{background:#1a1a1a;color:#FFCE00}
+@media(max-width:1000px){.slg{grid-template-columns:1fr;gap:22px}.dls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.sale{padding:34px 0 38px}.dls{grid-template-columns:1fr 1fr}.pbw{padding:4px 14px 8px;margin-inline:-4px}.pb th,.pb td{padding:11px 0 11px 8px}.pb td:first-child{font-size:14px;white-space:normal}.pb s{font-size:13px}.pb .nw2{font-size:17px}.pb .of{font-size:19px}}
+.tile em.sl{background:#FFCE00;color:#1a1a1a}.tile .pr{font-style:normal;font-size:14px;font-weight:800;white-space:nowrap}
+.prc{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;margin-top:8px}.prc b{font-size:21px;font-weight:900;line-height:1.3}.prc b small{font-size:13px;font-weight:600}.prc s{font-size:13px;color:var(--mu)}
+.rsb .prs{font-size:13px;color:#4a4640;margin-top:2px}
+.selb b.tt{white-space:nowrap}
+.bill{margin:2px 0 0;padding:12px 0 0;border-top:1px solid var(--ln);display:grid;gap:7px;font-size:14px;line-height:1.45}
+.bill div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.bill dt{color:var(--mu)}.bill dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.bill s{color:var(--mu)}
+.bill .tot{border-top:1px solid var(--ln);padding-top:9px;align-items:flex-start}.bill .tot dt{color:var(--ink);font-weight:800;font-size:16px}.bill .tot dd{font-weight:900;font-size:20px;line-height:1.3}.bill .tot small{display:block;font-size:13px;font-weight:600;color:#4a4640}
+.bx .low{width:100%;border:1.5px dashed var(--ln);background:none;border-radius:12px;padding:10px 12px;text-align:left;font:inherit;font-size:14px;line-height:1.5;color:var(--ink);cursor:pointer}.bx .low:hover{border-color:var(--ink)}.bx .low b{font-size:17px}
+.calg .bk{display:block;margin-top:0}
+.calg.px button{height:46px;line-height:1.15}.calg.px button small{display:block;font-size:10px;font-weight:600;color:var(--mu);margin-top:3px;letter-spacing:-.02em}.calg.px button small.s{color:var(--rd2)}.calg.px .sel small,.calg.px .sel small.s{color:#fff}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
 <div class="bbar" id="bbar"><button class="btn line" data-go="book" data-u="wxBtn"></button><button class="btn" data-go="rooms" id="bb2"></button></div>
@@ -569,6 +607,20 @@ const T={
  bbSel:["咨询已选的{k}间","Ask about {k} selected","選択した{k}室を問い合わせ","선택한 {k}곳 문의"],
  iqFull:["所选日期已订满：{r}。请取消这间或更换日期。","Booked on these dates: {r}. Please deselect it or change dates.","この日程は満室です：{r}。選択を外すか日程を変更してください。","고른 날짜에 예약이 찬 곳: {r}. 선택을 빼거나 날짜를 바꿔 주세요."],
  iqM1n:["房间：{r}（共{k}间）","Apartments: {r} ({k} in total)","部屋：{r}（計{k}室）","숙소: {r} (총 {k}곳)"],
+ // 요금과 할인 (prices.json: 사장님 기준가 + 부킹 실제 요금)
+ pxA:["{m}月平均{z}","{ms} averages {z}","{m}月は平均{z}","{m}월 평균 {z}"],pxW:["{m}月平日{z}","{ms} weeknights {z}","{m}月の平日は{z}","{m}월 평일 {z}"],
+ pxFr:["每晚{p}起","from {p} a night","1泊{p}〜","1박 {p}부터"],promoGo:["看便宜的日期 ›","See the cheapest dates ›","お得な日を見る ›","싼 날짜 보기 ›"],
+ slP:["标准价是那一天原本的房价。现在的价格和Booking.com同一天的一样，{d}更新，之后可能会变。","The regular price is our usual rate for that date. The price now matches Booking.com for the same night. Updated {d}; it can change.","通常価格は、その日のもとの料金です。現在の価格はBooking.comの同じ日と同じです。{d}更新、今後変わることがあります。","기준가는 그 날짜의 원래 요금이에요. 지금 가격은 부킹닷컴의 같은 날짜와 같아요. {d}에 확인했고, 앞으로 바뀔 수 있어요."],
+ slF:["房价含2位。第3位起每人每晚加₩20,000，清洁费每次₩30,000。","The price covers 2 guests. From the 3rd guest, ₩20,000 per person per night. Cleaning is ₩30,000 per stay.","料金は2名分です。3人目から1人1泊₩20,000、清掃料は1回₩30,000です。","요금은 2명 기준이에요. 3번째 사람부터 1명당 1박 20,000원, 청소비는 1회 30,000원이에요."],
+ pbH:[["每晚平均（2位）","Avg. per night","1泊平均・2名","1박 평균 (2명)"],["标准价","Regular","通常価格","기준가"],["现在","Now","現在","지금"],["折扣","Saving","割引","할인"]],
+ pbD:["{m}月 周日–周四","{ms} Sun–Thu","{m}月 日〜木","{m}월 일~목"],pbE:["{m}月 周五、周六","{ms} Fri–Sat","{m}月 金・土","{m}월 금·토"],
+ dlT:["点一个日期，看哪几间空着","Tap a date to see which apartments are free","日付をタップすると空室が見られます","날짜를 누르면 빈방이 보여요"],dlK:["{k}晚，{n}间空着","{k} nights, {n} free","{k}泊・{n}室空き","{k}박, {n}곳 비어 있음"],dlP:["每晚{p}","{p} a night","1泊{p}","1박 {p}"],hol:["春节","Lunar New Year","旧正月","설 연휴"],
+ pn:["/晚","/night","/泊","/박"],prS:["{k}晚{g}共{p}，含{x}","{p} in total for {k} nights, {g} ({x} included)","{k}泊{g}で合計{p}（{x}込み）","{k}박 {g} 합계 {p} ({x} 포함)"],prX:[["加人费、清洁费","extra guests and cleaning","追加人数・清掃料","추가 인원·청소비"],["清洁费","cleaning","清掃料","청소비"]],
+ selTot:["{k}晚{g}一共<b class=\"tt\">{p}</b>","<b class=\"tt\">{p}</b> for {k} nights, {g}","{k}泊{g}で合計<b class=\"tt\">{p}</b>","{k}박 {g} 합계 <b class=\"tt\">{p}</b>"],
+ blS:["标准价，{k}晚","Regular price, {k} nights","通常価格・{k}泊","기준가, {k}박"],blN:["现在，{k}晚","Now, {k} nights","現在・{k}泊","지금, {k}박"],blX:["加{e}位，{k}晚","{e} extra guests, {k} nights","追加{e}名・{k}泊","추가 {e}명, {k}박"],blC:["清洁费","Cleaning fee","清掃料","청소비"],blT:["合计","Total","合計","합계"],blP:["每人每晚{p}","{p} per person per night","1人1泊{p}","1명 1박 {p}"],
+ blF:["和Booking.com同价，{d}更新。最终以我们的回复为准。","Same price as Booking.com, updated {d}. Our reply has the final word.","Booking.comと同じ料金です（{d}更新）。最終的には当店の返信をご確認ください。","부킹닷컴과 같은 요금이에요({d} 확인). 최종 요금은 답장으로 알려 드려요."],blAsk:["这几天的价格请微信问我们。","Please ask us for the price on these dates.","この日程の料金はお問い合わせください。","이 날짜의 요금은 문의해 주세요."],
+ low:["这间最便宜的日期","Cheapest dates here","この部屋がお得な日","이 숙소가 가장 싼 날"],calP:["价格是每晚2位的房价，人民币为约数。","Prices are per night for 2 guests, in thousand won.","1泊2名の料金です（万ウォン）。","1박 2명 요금이에요(만 원)."],
+ iqM4:["网站显示的价格：{p}（{k}晚，含{x}）","Price shown on the site: {p} ({k} nights, {x} included)","サイト表示の料金：{p}（{k}泊、{x}込み）","사이트에 나온 요금: {p} ({k}박, {x} 포함)"],
  // 첫 화면 인원별 안내: [탭 글자, 설명, 버튼 글자, 이동할 곳]
  sgL:["几个人住？","How many of you?","何名様ですか？","몇 명이 묵으세요?"],
  sg:[
@@ -645,6 +697,7 @@ const T={
  faqT:["常见问题","FAQ","よくある質問","자주 묻는 질문"],
  faq:[
   [["几点入住？几点退房？","Check-in and check-out times?","チェックイン・アウトは何時？","체크인·체크아웃은 몇 시인가요?"],["入住 15:00 或 16:00 起（每间不同，请看房间页面），深夜到也可以自助入住。退房 11:00 前，请一定准时。入住当天没有客人退房时可以提前入住，退房当天没有下一位客人时可以延迟退房。请先咨询，我们会在前一天给您确认。","Check-in from 15:00 or 16:00 depending on the apartment (see its page); late-night self check-in is fine. Check-out by 11:00, please be on time. Early check-in is possible when no one checks out that day, and late check-out when no one arrives after you. Ask us and we will confirm the day before.","チェックインは部屋により15:00または16:00から（各部屋のページをご確認ください）。深夜のセルフチェックインもOK。チェックアウトは11:00まで。アーリーチェックインは当日チェックアウトのお客様がいない場合、レイトチェックアウトは次のご予約がない場合に可能です。ご相談いただければ前日に確定します。","체크인은 숙소에 따라 15:00 또는 16:00부터예요(각 숙소 페이지 확인). 늦은 밤에도 셀프 체크인할 수 있어요. 체크아웃은 11:00까지 꼭 지켜 주세요. 당일 체크아웃이 없으면 얼리 체크인, 다음 예약이 없으면 레이트 체크아웃이 가능해요. 문의해 주시면 하루 전에 확정해 드려요."]],
+  [["房费怎么算？","How is the price worked out?","料金はどう計算されますか？","요금은 어떻게 계산되나요?"],["房价含2位。第3位起，每人每晚加₩20,000。清洁费每次₩30,000。选好日期和人数，房间页面会直接算出总价，和Booking.com上的价格一样。","The nightly price covers 2 guests. From the 3rd guest it is ₩20,000 per person per night, plus a ₩30,000 cleaning fee per stay. Pick dates and guests on an apartment page and the total appears. It is the same price as on Booking.com.","1泊の料金は2名分です。3人目から1人1泊₩20,000、清掃料が1回₩30,000かかります。お部屋のページで日付と人数を選ぶと合計が出ます。Booking.comと同じ料金です。","1박 요금은 2명 기준이에요. 3번째 사람부터 1명당 1박 20,000원, 청소비는 1회 30,000원이에요. 숙소 페이지에서 날짜와 인원을 고르면 합계가 바로 나와요. 부킹닷컴과 같은 요금이에요."]],
   [["从机场怎么过来？","How do I get here from the airport?","空港からの行き方は？","공항에서 어떻게 가나요?"],["在仁川机场坐机场快线（AREX）普通列车到弘大入口站，约1小时，不用换乘，然后从9号出口直接进楼。也可以坐机场大巴6002到弘大入口站，下车后步行约3分钟。","Take the AREX all-stop train from Incheon Airport to Hongik Univ. Station (about 1 hour, no transfer), then walk in from Exit 9. Airport bus 6002 also stops at Hongik Univ. Station, about a 3-minute walk away.","仁川空港から空港鉄道の一般列車で弘大入口駅へ（約1時間・乗換なし）、9番出口からそのまま建物へ。空港バス6002番なら弘大入口駅で下車、徒歩約3分です。","인천공항에서 공항철도 일반열차로 홍대입구역까지(약 1시간, 환승 없음), 9번 출구에서 바로 건물로 들어와요. 공항버스 6002번을 타면 홍대입구역 정류장에서 걸어서 약 3분이에요."]],
   [["怎么入住？要和房东见面吗？","How does check-in work?","チェックイン方法は？","체크인은 어떻게 하나요?"],["自助入住，不用见面，也不用等人。预订确认后，我们会把房号和进门方式发给您。","Self check-in — no meeting, no waiting. We send the unit number and entry details after booking.","セルフチェックインで対面不要。予約確定後に部屋番号と入室方法をお送りします。","셀프 체크인이라 만날 필요 없어요. 예약 확정 후 호실과 출입 방법을 보내드려요."]],
   [["一间最多住几个人？","How many people per apartment?","1室何名まで？","한 곳에 몇 명까지 묵을 수 있나요?"],["每间3张Queen大床，最多住6人。人更多可以在同一栋楼订2–3间。","Three queen beds, up to 6 guests per apartment. Bigger groups can book 2–3 apartments in the same building.","クイーンベッド3台、1室6名まで。さらに大人数なら同じ建物で2〜3室を。","퀸 침대 3개, 한 곳에 최대 6명이에요. 더 많으면 같은 건물에서 2~3곳을 예약하세요."]],
@@ -725,8 +778,8 @@ function renderHome(){
  $("scoreN").textContent=t("scoreN",{n:SCORE.n});$("agN").textContent=t("scoreN",{n:AGODA.n});$("agV").textContent=AGODA.v;$("bkV").textContent=SCORE.v;
  $("chips").innerHTML=T.chips.concat(CONTACT.wechat?[T.chipWx]:[]).map(c=>`<span class="chip">${tx(c)}</span>`).join("");
  $("stats").innerHTML=T.stats.map(s=>`<div class="stat"><b>${s.v}</b><em>${tx(s.u)}</em><p>${tx(s.d,{n:AGODA.n})}</p></div>`).join("");
- $("g9").innerHTML=R.filter(r=>r.g=="lg").map(r=>{const f=freeState(r.id);return`<a class="tile${f===false?" full":""}" href="#room-${r.id}">${badge(f)}${ph(img("img/n/t"+r.no+".jpg","max500"))}<b>${r.no}</b><span>${r.tg?`<u>${r.cl?`<i class="cl" style="background:${r.cl}"></i>`:""}${tx(r.tg).split(" · ").map((x,i)=>i?`<i class="bd" style="font-style:normal"> · ${x}</i>`:x).join("")}</u>`:""}${t("upto",{n:r.max})}<i class="bd" style="font-style:normal"> · ${tx(r.beds[0])}</i></span></a>`}).join("");
- many();renderRes();
+ $("g9").innerHTML=R.filter(r=>r.g=="lg").map(r=>{const f=freeState(r.id),lo=PX.d&&AV.data&&known(r.id)?lowOf(r.id):null,pq=f?pxR(r.id,st.ci,st.co):f===null&&nights()<1?lo:null;return`<a class="tile${f===false?" full":""}" href="#room-${r.id}">${f===null&&lo?`<em class="sl">${off(lo.v,lo.b)}</em>`:badge(f)}${ph(img("img/n/t"+r.no+".jpg","max500"))}<b>${r.no}</b><span>${r.tg?`<u>${r.cl?`<i class="cl" style="background:${r.cl}"></i>`:""}${tx(r.tg).split(" · ").map((x,i)=>i?`<i class="bd" style="font-style:normal"> · ${x}</i>`:x).join("")}</u>`:""}${pq?`<i class="pr">${f?amt(pq.v/pq.k)+t("pn"):t("pxFr",{p:amt(pq.v/pq.k)})}</i>`:`${t("upto",{n:r.max})}<i class="bd" style="font-style:normal"> · ${tx(r.beds[0])}</i>`}</span></a>`}).join("");
+ renderSale();many();renderRes();
  $("hc").innerHTML=R.filter(r=>r.g=="sr").map(r=>{const f=freeState(r.id);return`<a class="hcard${f===false?" full":""}" href="#room-${r.id}">${badge(f)}${ph(img(r.ph[0],"max500"))}<div class="t"><h3>${esc(tx(r.n))}</h3><p>${t("upto",{n:r.max})} · ${tx(r.beds[0])}</p><p>${tx(G.sr.walk)}</p><span class="go">${t("view")}</span></div></a>`}).join("");
  $("wg").innerHTML=T.why.map(w=>`<div class="wi"><div class="ic">${IC[w[0]]}</div><h3>${tx(w[1])}</h3><p>${tx(w[2])}</p></div>`).join("")+`<div class="wi tr"><h3>${tx(T.trustT)}</h3><p>${tx(T.trustP)}</p><p class="rg2">${t("regl")} <span class="nw">${esc(BIZ.reg)}</span></p></div>`;
  const sv=[SCORE.loc,SCORE.comfort,SCORE.clean,SCORE.value];
@@ -746,26 +799,71 @@ function renderHome(){
  $("ob").innerHTML=`<h3>${t("otaT")}</h3>${otaBtns(OTA,"otas")}<p>${t("otaNote")}</p>${oc.length?`<div class="oc">${oc.join("")}</div>`:""}`;
 }
 const AV={data:null,sets:{}};
-function bookedSet(id){if(AV.sets[id])return AV.sets[id];const S=new Set();for(const[a,b]of(AV.data.units[id]||[])){let d=new Date(a+"T00:00");const e=new Date(b+"T00:00");while(d<e){S.add(iso(d));d.setDate(d.getDate()+1)}}return AV.sets[id]=S}
+function bookedSet(id){if(AV.sets[id])return AV.sets[id];const S=new Set();for(const[a,b]of(AV.data.units[id]||[])){let d=new Date(a+"T00:00");const e=new Date(b+"T00:00");while(d<e){S.add(iso(d));d.setDate(d.getDate()+1)}}if(PX.d&&PX.fresh&&PX.d.now[id])PX.d.now[id].forEach((v,i)=>{if(!v)S.add(addDay(PX.d.from,i))});return AV.sets[id]=S}
 const known=id=>!!(AV.data&&AV.data.units&&(id in AV.data.units)&&!(AV.data.unknown||[]).includes(id));
 function nightsOf(ci,co){const out=[];let d=new Date(ci+"T00:00");const e=new Date(co+"T00:00");while(d<e){out.push(iso(d));d.setDate(d.getDate()+1)}return out}
-function freeState(id){if(!known(id)||!st.ci||!st.co||nights()<1)return null;const b=bookedSet(id);return nightsOf(st.ci,st.co).every(d=>!b.has(d))}
+function freeState(id){if(!known(id)||!st.ci||!st.co||nights()<1||st.co>avEnd())return null;const b=bookedSet(id);return nightsOf(st.ci,st.co).every(d=>!b.has(d))}
 const badge=f=>f===null?"":`<em class="${f?"":"no"}">${f?t("avFree"):t("avFull")}</em>`;
 async function loadAvail(){for(const u of AVAIL_URLS){try{const r=await fetch(u,{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&j.units){AV.data=j;AV.sets={};route();return}}}catch(e){}}}
+/* 요금: prices.json = {updated, from, base[기준가], now{숙소:[부킹 실제 요금, 0=닫힘]}, extra, incl, clean, cny} (천 원 단위) */
+const PX={d:null,fresh:false};
+const addDay=(k,n)=>{const d=new Date(k+"T00:00");d.setDate(d.getDate()+n);return iso(d)};
+const utc=k=>Date.UTC(+k.slice(0,4),k.slice(5,7)-1,+k.slice(8)),dayIx=k=>Math.round((utc(k)-utc(PX.d.from))/864e5);
+const avEnd=()=>AV.data&&AV.data.from&&AV.data.days?addDay(AV.data.from,AV.data.days):"9999";
+function pxN(id,k){const P=PX.d,a=P&&P.now[id];if(!a)return null;const i=dayIx(k),b=P.base[i];if(i<0||!b)return null;const v=i<a.length?a[i]:b;return v?[b,v]:null} // 그 밤의 [기준가, 현재가]
+function pxR(id,ci,co){let b=0,v=0,k=0;for(const d of nightsOf(ci,co)){const p=pxN(id,d);if(!p)return null;b+=p[0];v+=p[1];k++}return k?{b,v,k}:null}
+function pxT(ids,ci,co,n){if(!PX.d||!ids.length||!ci||!co||co<=ci||n>6*ids.length)return null;let b=0,v=0,k=0;for(const id of ids){const r=pxR(id,ci,co);if(!r)return null;b+=r.b;v+=r.v;k=r.k}
+ const P=PX.d,e=Math.max(0,n-P.incl*ids.length),ex=e*P.extra*k,cl=P.clean*ids.length;return{b,v,k,e,ex,cl,t:v+ex+cl}}
+const won=x=>"₩"+(Math.round(x)*1000).toLocaleString("en-US"),yuan=x=>"¥"+Math.round(x*PX.d.cny).toLocaleString("en-US");
+const amt=x=>L==0?"约"+yuan(x):won(x),both=x=>L==0?`${won(x)}（约${yuan(x)}）`:won(x);
+function off(v,b){const r=v/b;if(!(r<.955))return"";const z=Math.ceil(r*100-1e-6)/10,p=Math.floor((1-r)*100+1e-6);return tx([z+"折",p+"% off",p+"%OFF",p+"% 할인"])} // 할인은 늘 작은 쪽으로 반올림
+const tag=(v,b)=>{const o=off(v,b);return o?`<em class="of2">${o}</em>`:""};
+const md=k=>{const d=new Date(k+"T00:00"),m=d.getMonth()+1,x=d.getDate();return tx([`${m}月${x}日`,d.toLocaleString("en",{month:"short"})+" "+x,`${m}月${x}日`,`${m}월 ${x}일`])};
+const mdr=(a,b)=>a.slice(0,7)==b.slice(0,7)?tx([`${+a.slice(5,7)}月${+a.slice(8)}–${+b.slice(8)}日`,md(a)+"–"+(+b.slice(8)),`${+a.slice(5,7)}月${+a.slice(8)}–${+b.slice(8)}日`,`${+a.slice(5,7)}월 ${+a.slice(8)}–${+b.slice(8)}일`]):md(a)+"–"+md(b);
+const pxDay=()=>md(iso(new Date(PX.d.updated)));
+const lgs=()=>R.filter(r=>r.g=="lg"&&known(r.id));
+/* 비어 있는 밤만 모아 달마다 평균을 낸다 */
+function pxMonths(){if(!PX.d||!AV.data)return[];const M={},end=avEnd(),t0=iso(new Date());
+ for(const r of lgs()){const b=bookedSet(r.id);for(let i=Math.max(0,dayIx(t0)),k=addDay(PX.d.from,i);i<PX.d.base.length&&k<end;i++,k=addDay(k,1)){if(b.has(k))continue;const p=pxN(r.id,k);if(!p)continue;const w=new Date(k+"T00:00").getDay()>4?1:0,m=k.slice(0,7),o=(M[m]=M[m]||[{b:0,v:0,n:0},{b:0,v:0,n:0}])[w];o.b+=p[0];o.v+=p[1];o.n++}}
+ return Object.keys(M).sort().map(k=>({k,d:M[k][0],e:M[k][1],b:M[k][0].b+M[k][1].b,v:M[k][0].v+M[k][1].v,n:M[k][0].n+M[k][1].n})).filter(x=>x.n>4&&x.v/x.b<.9).slice(0,2)}
+/* 3박을 이어서 묵을 수 있는 가장 싼 날들. ids 를 주면 그 방만 */
+function pxDeals(ids,max){const C=[],end=avEnd(),t0=addDay(iso(new Date()),1);
+ for(let i=0,a=t0;i<75;i++,a=addDay(a,1)){const b=addDay(a,3);if(b>end)break;const fr=ids.filter(id=>{const s=bookedSet(id);return nightsOf(a,b).every(d=>!s.has(d))});let m=null;for(const id of fr){const s=pxR(id,a,b);if(s&&(!m||s.v<m.v))m=s}if(m)C.push({...m,a,z:b,n:fr.length,hol:a=="2027-02-05"})}
+ const far=(o,x)=>o.every(y=>Math.abs(utc(y.a)-utc(x.a))>3.5*864e5),best=C.filter(x=>off(x.v,x.b)).sort((x,y)=>x.v/x.b-y.v/y.b||y.n-x.n||(x.a<y.a?-1:1)),out=max>1?C.filter(x=>x.hol):[],per={};
+ for(const x of best){if(out.length>=max)break;const m=x.a.slice(0,7);if((per[m]||0)>=(max>1?3:9)||!far(out,x))continue;per[m]=(per[m]||0)+1;out.push(x)}
+ return out.sort((x,y)=>x.a<y.a?-1:1)}
+const pxLow={};
+function lowOf(id){const k=id+AV.data?.updated;if(k in pxLow)return pxLow[k];const o=pxDeals([id],1)[0]||null;return pxLow[k]=o}
+function renderSale(){const M=pxMonths(),S=$("sale"),P=$("promo");if(!M.length){S.hidden=P.hidden=true;return}
+ const mn=x=>new Date(x.k+"-01T00:00").toLocaleString("en",{month:"long"}),v=(x,z)=>({m:+x.k.slice(5),mn:mn(x),ms:mn(x).slice(0,3),z}),D=pxDeals(lgs().map(r=>r.id),6);
+ const ti=M.map(x=>x.v/x.b<.7?t("pxA",v(x,off(x.v,x.b))):t("pxW",v(x,off(x.d.v,x.d.b)))).join(["，",", ","、",", "][L]),lo=D.length?Math.min(...D.map(x=>x.v/x.k)):0;
+ P.innerHTML=`<b>${ti}${lo?["，",", ","、",", "][L]+t("pxFr",{p:amt(lo)}):""}</b><span>${t("promoGo")}</span>`;
+ $("slT").innerHTML=ti.split(["，",", ","、",", "][L]).map((x,i,a)=>`<span style="display:inline-block">${x}${i<a.length-1?["，",", ","、",", "][L].trim():""}</span>`).join(L==0||L==2?"":" ");$("slP").textContent=t("slP",{d:pxDay()});$("slF").textContent=t("slF");
+ const row=(x,o,k)=>o.n<3?"":`<tr><td>${t(k,v(x))}</td><td><s>${won(o.b/o.n)}</s></td><td class="nw2">${won(o.v/o.n)}${L==0?`<small>约${yuan(o.v/o.n)}</small>`:""}</td><td class="of">${(off(o.v,o.b)||"—").replace(/%.*/,"%")}</td></tr>`;
+ $("pb").innerHTML=`<table class="pb"><thead><tr>${T.pbH.map(h=>`<th>${tx(h)}</th>`).join("")}</tr></thead><tbody>${M.map(x=>row(x,x.d,"pbD")+row(x,x.e,"pbE")).join("")}</tbody></table>`;
+ $("dls").innerHTML=D.map(x=>`<button type="button" data-deal="${x.a}|${x.z}"><b>${mdr(x.a,x.z)}</b><strong>${amt(x.v/x.k)}<small>${t("pn")}</small></strong><span>${tag(x.v,x.b)}${x.hol?` <em class="of2 hol">${t("hol")}</em>`:""}</span><small>${t("dlK",{k:x.k,n:x.n})}</small></button>`).join("");
+ S.hidden=P.hidden=false}
+/* 고른 날짜의 요금 한 줄: 1박 평균, 할인, 합계 */
+function prcHtml(id){const m=Math.ceil(st.n/6),n=Math.ceil(st.n/m),p=pxT([id],st.ci,st.co,n);if(!p)return PX.d&&id[0]=="u"?`<p class="prs">${t("blAsk")}</p>`:"";
+ return`<div class="prc"><b>${amt(p.v/p.k)}<small>${t("pn")}</small></b>${off(p.v,p.b)?`<s>${L==0?yuan(p.b/p.k):won(p.b/p.k)}</s>${tag(p.v,p.b)}`:""}</div><p class="prs">${t("prS",{k:p.k,g:t("g",{n}),p:both(p.t),x:tx(T.prX[p.ex?0:1])})}${n>2?[ "，",". ","、",". "][L]+t("blP",{p:amt(p.t/p.k/n)}):""}</p>`}
+function billHtml(r){if(!PX.d||!AV.data||r.g!="lg"||!known(r.id))return"";if(nights()<1){const x=lowOf(r.id);return x?`<button type="button" class="low" data-pick="${x.a}|${x.z}">${t("low")}：${mdr(x.a,x.z)}<br><b>${t("dlP",{p:both(x.v/x.k)})}</b> ${tag(x.v,x.b)}</button>`.replace("：",L==0||L==2?"：":": "):""}
+ if(freeState(r.id)===false||st.n>r.max)return"";const p=pxT([r.id],st.ci,st.co,st.n);if(!p)return`<p class="bxs">${t("blAsk")}</p>`;const o=off(p.v,p.b),rw=(a,b,c)=>`<div${c?` class="${c}"`:""}><dt>${a}</dt><dd>${b}</dd></div>`;
+ return`<dl class="bill">${o?rw(t("blS",{k:p.k}),`<s>${won(p.b)}</s>`):""}${rw(t("blN",{k:p.k}),`${tag(p.v,p.b)} ${won(p.v)}`)}${p.ex?rw(t("blX",{e:p.e,k:p.k}),won(p.ex)):""}${rw(t("blC"),won(p.cl))}${rw(t("blT"),`${won(p.t)}<small>${[L==0?"约"+yuan(p.t):"",st.n>1?t("blP",{p:amt(p.t/p.k/st.n)}):""].filter(Boolean).join(["，",", ","、",", "][L])}</small>`,"tot")}</dl><p class="bxs" style="font-size:12px;margin-top:8px">${t("blF",{d:pxDay()})}</p>`}
+async function loadPrices(){let j=null;try{const r=await fetch("prices.json",{cache:"no-store"});if(r.ok)j=await r.json()}catch(e){}const age=j?(Date.now()-new Date(j.updated))/864e5:99;if(!j||!j.now||!(age<14))return;PX.d=j;PX.fresh=age<3;AV.sets={};route()} // 2주 넘게 안 고친 요금은 보여 주지 않는다
 const CAL={m:null,msg:""};
 function renderCal(r){const box=$("rvCal");if(!box)return;if(!known(r.id)){box.innerHTML="";return}
- const b=bookedSet(r.id),today=iso(new Date());
- if(!CAL.m){const base=st.ci?new Date(st.ci+"T00:00"):new Date();CAL.m=new Date(base.getFullYear(),base.getMonth(),1)}
+ const b=bookedSet(r.id),today=iso(new Date()),end=avEnd(),px=!!(PX.d&&PX.d.now[r.id]);
+ if(!CAL.m){const lw=!st.ci&&PX.d&&PX.d.now[r.id]?lowOf(r.id):null,base=st.ci||lw?new Date((st.ci||lw.a)+"T00:00"):new Date();CAL.m=new Date(base.getFullYear(),base.getMonth(),1)}
  const y=CAL.m.getFullYear(),m=CAL.m.getMonth();const first=new Date(y,m,1);const lead=(first.getDay()+6)%7;const days=new Date(y,m+1,0).getDate();
  const mn=first.toLocaleString("en",{month:"short"});
  let cells=tx(T.wkd).map(w=>`<span>${w}</span>`).join("")+"<span></span>".repeat(lead);
- for(let d=1;d<=days;d++){const k=iso(new Date(y,m,d));const past=k<today,bk=b.has(k);
+ for(let d=1;d<=days;d++){const k=iso(new Date(y,m,d));const past=k<today,bk=b.has(k)||k>=end,q=px&&!past&&!bk?pxN(r.id,k):null;
   const inR=st.ci&&st.co&&k>st.ci&&k<st.co,sel=k===st.ci||k===st.co;
   const prevFree=st.ci&&!st.co&&k>st.ci&&nightsOf(st.ci,k).every(x=>!b.has(x));
   const canCo=bk&&prevFree;
   const cls=[past?"past":"",bk?"bk":"",canCo?"co":"",inR?"in":"",sel?"sel":"",k===today?"today":""].join(" ");
-  cells+=`<button data-cal="${k}" class="${cls}" ${past||(bk&&!canCo)?"disabled":""}>${d}</button>`}
- box.innerHTML=`<div class="cal"><div class="calh"><button data-calm="-1" aria-label="prev">‹</button><b>${t("ymT",{y,m:m+1,mn})}</b><button data-calm="1" aria-label="next">›</button></div><div class="calg">${cells}</div><div class="calk"><span><i></i>${t("avFree")}</span><span><i class="f"></i>${t("avFull")}</span></div><p class="calmsg${CAL.msg?" err":""}">${CAL.msg||t("avPick")}</p></div><p class="bxs" style="font-size:12px">${t("avNote")}</p>`}
+  cells+=`<button data-cal="${k}" class="${cls}" ${past||(bk&&!canCo)?"disabled":""}>${d}${q?`<small${off(q[1],q[0])?' class="s"':""}>${tx(["¥"+Math.round(q[1]*PX.d.cny),q[1]+"K",(q[1]/10)+"万",(q[1]/10)+"만"])}</small>`:""}</button>`}
+ box.innerHTML=`<div class="cal"><div class="calh"><button data-calm="-1" aria-label="prev">‹</button><b>${t("ymT",{y,m:m+1,mn})}</b><button data-calm="1" aria-label="next">›</button></div><div class="calg${px?" px":""}">${cells}</div><div class="calk"><span><i></i>${t("avFree")}</span><span><i class="f"></i>${t("avFull")}</span></div><p class="calmsg${CAL.msg?" err":""}">${CAL.msg||t("avPick")}</p></div><p class="bxs" style="font-size:12px">${px?t("calP")+(L==1?" ":""):""}${t("avNote")}</p>`}
 function pickDay(k){const r=cur();if(!r)return;const b=bookedSet(r.id);CAL.msg="";
  if(!st.ci||st.co||k<=st.ci){if(b.has(k))return;st.ci=k;st.co=""}
  else{if(nightsOf(st.ci,k).some(x=>b.has(x))){CAL.msg=t("avClash");st.ci=b.has(k)?"":k;st.co=""}else st.co=k}
@@ -810,16 +908,16 @@ function iqSubmit(){const ci=$("iqci").value,co=$("iqco").value,n=+$("iqn").valu
  const rs=selRooms(),full=rs.filter(x=>freeState(x.id)===false);
  if(full.length){$("iqe").textContent=t("iqFull",{r:full.map(x=>tx(x.n)).join(JN[L])});return}
  $("iqe").textContent="";const names=rs.map(x=>tx(x.n)).join(JN[L]);
- IQ.done=true;IQ.msg=[t("iqM0"),rs.length>1?t("iqM1n",{r:names,k:rs.length}):t("iqM1",{r:rs.length?names:t("iqAny")}),t("iqM2",{ci,co,k}),t("iqM3",{n})].join("\n");
+ IQ.done=true;IQ.msg=[t("iqM0"),rs.length>1?t("iqM1n",{r:names,k:rs.length}):t("iqM1",{r:rs.length?names:t("iqAny")}),t("iqM2",{ci,co,k}),t("iqM3",{n}),(()=>{const p=pxT(rs.filter(x=>x.g=="lg").length==rs.length?rs.map(x=>x.id):[],ci,co,n);return p?t("iqM4",{p:won(p.t),k:p.k,x:tx(T.prX[p.ex?0:1])}):""})()].filter(Boolean).join("\n");
  iqShow();
  (navigator.clipboard?navigator.clipboard.writeText(IQ.msg):Promise.reject()).then(()=>toast(t("iqCopied")),()=>{const ta=document.createElement("textarea");ta.value=IQ.msg;document.body.appendChild(ta);ta.select();try{if(document.execCommand("copy"))toast(t("iqCopied"))}catch(x){}ta.remove()});
  $("iqo").scrollIntoView({behavior:"smooth",block:"center"})}
 function renderRes(){const el=$("res");if(!el)return;if(!st.ci||!st.co||nights()<1){el.innerHTML="";return}
  const kn=R.filter(r=>r.g=="lg"&&known(r.id));if(!kn.length){el.innerHTML="";return}
- const free=kn.filter(r=>freeState(r.id)),full=kn.filter(r=>freeState(r.id)===false);
- const card=r=>{const on=SEL.has(r.id);return`<div class="rsc${on?" sel":""}"><a class="rsp" href="#room-${r.id}">${ph(img(r.ph[0],"max500"))}${on?`<span class="ck" aria-hidden="true">✓</span>`:""}</a><div class="rsb"><h3>${esc(tx(r.n))}${r.tg?`<small>${tx(r.tg)}</small>`:""}</h3><p>${t("upto",{n:r.max})} · ${tx(r.beds[0])}</p>${r.g=="lg"?`<p class="ft">${FT.map(f=>`<i>${tx(f)}</i>`).join("")}</p>`:""}<div class="rsa"><a class="btn line" href="#room-${r.id}">${t("resView")}</a><button class="btn${on?" picked":""}" data-sel="${r.id}" aria-pressed="${on}">${on?t("selOn"):t("selAdd")}</button></div></div></div>`};
+ const free=kn.filter(r=>freeState(r.id)),pv=r=>{const p=pxR(r.id,st.ci,st.co);return p?p.v:1e9};free.sort((a,b)=>pv(a)-pv(b));const full=kn.filter(r=>freeState(r.id)===false);
+ const card=r=>{const on=SEL.has(r.id);return`<div class="rsc${on?" sel":""}"><a class="rsp" href="#room-${r.id}">${ph(img(r.ph[0],"max500"))}${on?`<span class="ck" aria-hidden="true">✓</span>`:""}</a><div class="rsb"><h3>${esc(tx(r.n))}${r.tg?`<small>${tx(r.tg)}</small>`:""}</h3><p>${t("upto",{n:r.max})} · ${tx(r.beds[0])}</p>${r.g=="lg"?`<p class="ft">${FT.map(f=>`<i>${tx(f)}</i>`).join("")}</p>`:""}${prcHtml(r.id)}<div class="rsa"><a class="btn line" href="#room-${r.id}">${t("resView")}</a><button class="btn${on?" picked":""}" data-sel="${r.id}" aria-pressed="${on}">${on?t("selOn"):t("selAdd")}</button></div></div></div>`};
  const sr=st.n>6?R.filter(r=>r.g=="sr"&&st.n<=r.max):[];
- el.innerHTML=`<div class="resh"><h2 class="st">${t("resT",{ci:st.ci,co:st.co,k:nights(),g:t("g",{n:st.n})})}</h2><p class="sp">${free.length?t("avCount",{k:free.length}):t("resNone")}${st.n>6?" "+t("manyN",{n:st.n,k:Math.ceil(st.n/6)}):""}</p></div>`+(free.length?`<div class="rsl">${free.map(card).join("")}</div>`:"")+(sr.length?`<p class="sp" style="margin-top:16px">${t("resSr",{n:st.n})}</p><div class="rsl">${sr.map(card).join("")}</div>`:"")+`<div class="selb${SEL.size?" on":""}"><span>${SEL.size?t("selBar",{k:SEL.size,r:esc(selRooms().map(x=>tx(x.n)).join(JN[L]))}):t("selHint")}</span>${SEL.size?`<button class="btn" data-go="iqsel">${t("selGo")}</button>`:""}</div>`+(full.length?`<p class="rsf">${t("resFull")} ${full.map(r=>esc(tx(r.n))).join(" · ")}</p>`:"")}
+ el.innerHTML=`<div class="resh"><h2 class="st">${t("resT",{ci:"",co:"",k:nights(),g:t("g",{n:st.n})}).replace(/^\s*–\s*/,mdr(st.ci,st.co)+(L==2?"":" "))}</h2><p class="sp">${free.length?t("avCount",{k:free.length}):t("resNone")}${st.n>6?" "+t("manyN",{n:st.n,k:Math.ceil(st.n/6)}):""}</p></div>`+(free.length?`<div class="rsl">${free.map(card).join("")}</div>`:"")+(sr.length?`<p class="sp" style="margin-top:16px">${t("resSr",{n:st.n})}</p><div class="rsl">${sr.map(card).join("")}</div>`:"")+`<div class="selb${SEL.size?" on":""}"><span>${SEL.size?t("selBar",{k:SEL.size,r:esc(selRooms().map(x=>tx(x.n)).join(JN[L]))})+(()=>{const p=pxT([...SEL],st.ci,st.co,st.n);return p?" "+t("selTot",{k:p.k,g:t("g",{n:st.n}),p:both(p.t)}):""})():t("selHint")}</span>${SEL.size?`<button class="btn" data-go="iqsel">${t("selGo")}</button>`:""}</div>`+(full.length?`<p class="rsf">${t("resFull")} ${full.map(r=>esc(tx(r.n))).join(" · ")}</p>`:"")}
 function renderDetail(r){const g=G[r.g];IQ.done=false;
  document.title=tx(r.n)+" · "+tx(BRAND.name);
  $("rvT").innerHTML=(r.cl?`<i class="cl" style="background:${r.cl}"></i>`:"")+esc(tx(r.n));$("rvC").textContent=[...(r.tg?[tx(r.tg)]:[]),tx(g.walk),t("upto",{n:r.max}),...r.beds.map(b=>tx(b))].join(" · ");
@@ -836,7 +934,7 @@ function renderDetail(r){const g=G[r.g];IQ.done=false;
 function boxUpdate(r){const n=nights();let s=n>0?t("nights",{n,g:t("g",{n:st.n})}):t("seldate");if(st.n>r.max)s=t("over",{n:r.max});
  const f=freeState(r.id);if(f===false)s=t("avClash");
  renderCal(r);
- $("rvS").textContent=s;$("rvO").innerHTML=otaBtns(r.ota,"bxo")}
+ $("rvS").textContent=s;$("rvP").innerHTML=billHtml(r);$("rvO").innerHTML=otaBtns(r.ota,"bxo")}
 const cur=()=>{const h=location.hash.slice(1);return h.startsWith("room-")?R.find(r=>"room-"+r.id==h):null};
 function route(){const r=cur();document.body.classList.toggle("detail",!!r);
  updBar();
@@ -860,6 +958,8 @@ document.addEventListener("click",e=>{
  const sl=e.target.closest("[data-sel]");if(sl){const id=sl.dataset.sel;SEL.has(id)?SEL.delete(id):SEL.add(id);IQ.any=false;syncSel();const nb=document.querySelector(`[data-sel="${id}"]`);if(nb)nb.focus({preventScroll:true});return}
  const ic=e.target.closest("[data-iqt]");if(ic){const id=ic.dataset.iqt;if(id=="any"){SEL.clear();IQ.any=true}else{SEL.has(id)?SEL.delete(id):SEL.add(id);IQ.any=false}syncSel();return}
  const sg=e.target.closest("[data-sg]");if(sg){SG=+sg.dataset.sg;const g=$("gu"),n=+g.value;if(SG==0&&n>6)g.value=2;if(SG==1&&(n<7||n>14))g.value=7;renderSg();document.querySelector(`[data-sg="${SG}"]`).focus({preventScroll:true});return}
+ const dl=e.target.closest("[data-deal]");if(dl){const[a,b]=dl.dataset.deal.split("|");$("ci").value=a;$("co").value=b;coMin("ci","co");search();return}
+ const pk=e.target.closest("[data-pick]");if(pk){const r=cur(),[a,b]=pk.dataset.pick.split("|");if(!r)return;st.ci=a;st.co=b;CAL.m=null;CAL.msg="";$("rci").value=$("ci").value=a;$("rco").value=$("co").value=b;coMin("rci","rco");boxUpdate(r);return}
  const go=e.target.closest("[data-go]");if(go){const w=go.dataset.go;
   if(w=="iqsel"){$("book").scrollIntoView({behavior:"smooth"});return}
   if(w=="box"){$("rvbox").scrollIntoView({behavior:"smooth",block:"center"});return}
@@ -881,16 +981,17 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 ["ci","co","rci","rco"].forEach(id=>$(id).min=iso(new Date()));linkDates("ci","co");linkDates("rci","rco");
 addEventListener("submit",e=>{if(e.target.id=="iq"){e.preventDefault();iqSubmit()}});
 $("gu").addEventListener("change",()=>{const n=+$("gu").value,k=n<=6?(SG==2?2:0):n<=14?(SG==2?2:1):2;if(k!=SG){SG=k;renderSg()}});
-$("sf").addEventListener("submit",e=>{e.preventDefault();
+$("sf").addEventListener("submit",e=>{e.preventDefault();search()});
+function search(){
  st.ci=$("ci").value;st.co=$("co").value;st.n=+$("gu").value;
  if(st.ci&&st.co&&nights()<1){$("shint").textContent=t("bad");return}
  const kn=R.filter(r=>known(r.id));const free=kn.filter(r=>freeState(r.id)).length;
  $("shint").innerHTML=(kn.length&&nights()>0?t("avCount",{k:free})+" ":"")+(st.n>6?t("manyN",{n:st.n,k:Math.ceil(st.n/6)}):t("fitAll",{g:t("g",{n:st.n})}));
- renderHome();$("rooms").scrollIntoView({behavior:"smooth"})});
+ renderHome();$("rooms").scrollIntoView({behavior:"smooth"})}
 ["rci","rco","rgu"].forEach(id=>$(id).addEventListener("change",()=>{st.ci=$("rci").value;st.co=$("rco").value;st.n=+$("rgu").value;$("ci").value=st.ci;$("co").value=st.co;$("gu").value=st.n;const r=cur();if(r)boxUpdate(r)}));
 addEventListener("hashchange",()=>{$("lb").classList.remove("on");route()});
 apply();
-loadAvail();
+loadAvail();loadPrices();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
