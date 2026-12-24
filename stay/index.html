@@ -87,6 +87,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,248,244,.92);backdro
 .hp{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:min(560px,62vw);position:relative}
 .hp .ph{border-radius:18px}.hp .ph:first-child{grid-row:span 2}
 .hp .pin{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;box-shadow:var(--sh);display:flex;align-items:center;gap:8px}
+.hp .hy{display:block;color:#fff;text-decoration:none}.hy img{object-position:50% 34%}.hy::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,26,0) 45%,rgba(12,18,26,.78))}.hy span{position:absolute;z-index:1;left:12px;right:10px;bottom:10px;font-size:15px;font-weight:700;line-height:1.3}@media(max-width:560px){.hy span{font-size:14px;left:10px;bottom:8px}}
 .pin i{font-style:normal;width:25px;height:25px;border-radius:6px;background:#FFCE00;color:#1a1a1a;border:2px solid #1a1a1a;display:grid;place-items:center;font-size:13px;font-weight:900}
 @media(max-width:900px){.hg{grid-template-columns:1fr;gap:22px}.hp{order:-1;height:auto;aspect-ratio:4/3.1}.hero{padding-top:14px}}
 @media(max-width:560px){.search{grid-template-columns:1fr 1fr}.search label:nth-child(3),.search .btn{grid-column:span 2}.hp{grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr;aspect-ratio:1/1}.hp .ph:first-child{grid-row:auto;grid-column:span 2}}
@@ -182,8 +183,10 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,248,244,.92);backdro
 .sh{background:#1d2733;color:#fff;padding:0 0 64px}
 .shh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:56px;align-items:end;max-width:1180px;margin:0 auto;padding:64px 18px 0}
 .shi{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#141b24}
-.shi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s ease}
-.shi .d{opacity:0}.sh.day .shi .d{opacity:1}
+.shi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shi i{position:absolute;inset:0;background:50% 50%/cover no-repeat;transition:opacity .5s ease var(--d);-webkit-mask-image:radial-gradient(ellipse var(--rx) var(--ry) at var(--mx) var(--my),#000 40%,transparent 100%);mask-image:radial-gradient(ellipse var(--rx) var(--ry) at var(--mx) var(--my),#000 40%,transparent 100%)}
+#shNi{transition:opacity 1.1s ease 4s}.shi .d{opacity:0;transition:opacity 1.3s ease}
+.sh.day .shi .d{opacity:1;transition:opacity .8s ease}.sh.day #shNi,.sh.day .shi i{opacity:0;transition:opacity 0s linear .85s}
 .shc h2{font-size:clamp(30px,4.6vw,50px);font-weight:800;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
 .shc p{margin-top:14px;font-size:17px;line-height:1.7;color:#dfe5ec;max-width:26em}
 .sht{display:inline-flex;gap:4px;background:rgba(255,255,255,.16);border-radius:999px;padding:4px;margin-top:22px}
@@ -213,13 +216,13 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,248,244,.92);backdro
  .shf{grid-template-columns:1fr;gap:24px;margin-top:34px}.shq{grid-template-columns:1fr;gap:26px}
  .shs{margin:44px -18px 0;padding:0 18px 8px;scroll-padding-left:18px}
 }
-@media(prefers-reduced-motion:reduce){.shi img{transition:none}}
+@media(prefers-reduced-motion:reduce){.shi img,.shi i,.sh.day #shNi,.sh.day .shi i{transition:none}}
 </style>
 <section class="sh" id="house">
   <div class="shh">
     <div class="shc"><h2 data-u="shT"></h2><p data-u="shP"></p>
       <div class="sht" role="group"><button data-dn="0" aria-pressed="false" data-u="dn0"></button><button data-dn="1" aria-pressed="true" data-u="dn1"></button></div></div>
-    <div class="shi"><img id="shNi" alt="" loading="lazy" decoding="async"><img class="d" id="shDi" alt="" loading="lazy" decoding="async"></div>
+    <div class="shi" id="shI"><img id="shOi" alt="" loading="lazy" decoding="async"><img id="shNi" alt="" loading="lazy" decoding="async"><img class="d" id="shDi" alt="" loading="lazy" decoding="async"></div>
   </div>
   <div class="wrap">
     <div class="shf"><div class="shp" id="shp"></div><div><div class="hc" id="hc"></div><p class="shn" data-u="shN"></p></div></div>
@@ -734,6 +737,7 @@ const T={
  fitAll:["9间都可以住{g}。点房间看照片，再到预订平台看当天空房。","All 9 fit {g}. Tap an apartment for photos, then check live availability on the booking site.","9室とも{g}で泊まれます。写真を見てから予約サイトで空室をご確認ください。","9곳 모두 {g} 숙박 가능해요. 사진을 보고 예약 사이트에서 빈방을 확인하세요."],
  bad:["退房日期要晚于入住日期","Check-out must be after check-in","チェックアウトはチェックインより後にしてください","체크아웃은 체크인 다음 날 이후로 골라주세요"],
  upto:["最多{n}人","Up to {n}","最大{n}名","최대 {n}명"],
+ hyL:["带院子的红砖小楼 ›","A house with a yard ›","庭のある一軒家 ›","마당 있는 벽돌집 ›"],
  shT:["弘大巷子里的红砖小楼","A red-brick house on a Hongdae side street","弘大の路地にある赤れんがの一軒家","홍대 골목의 붉은 벽돌집"],
  shP:["三层，带院子，一层只住一组客人。天黑以后，院子里的灯会亮。","Three floors and a yard, one group per floor. After dark, the lights in the yard come on.","3つのフロアと庭のある家です。1フロアに泊まるのは1組だけ。暗くなると庭の灯りがともります。","세 층과 마당이 있는 집이에요. 한 층에 한 팀만 묵어요. 해가 지면 마당에 불이 켜져요."],
  dn0:["白天","By day","昼","낮"],dn1:["天黑以后","After dark","夜","밤"],
@@ -832,6 +836,12 @@ const t=(k,v)=>tx(T[k],v);
 const IMGB=/(^|\.)hongdae9stay\.com$|^localhost$|^127\./.test(location.hostname)?"":"https://hongdae9stay.com/";const MOB=matchMedia("(max-width:760px)").matches;
 const img=(c,sz)=>{if(!c)return"";if(/[\/.]/.test(c))return IMGB+((MOB||sz=="max500")&&/^img\/.*\.jpg$/.test(c)?c.replace(/\.jpg$/,".m.jpg"):c);const[i,k]=c.split(":");return`https://cf.bstatic.com/xdata/images/hotel/${sz||"max1024x768"}/${i}.jpg?k=${k}&o=`};
 const ph=(src,extra="")=>`<div class="ph">${extra}${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:IC.photo}</div>`;
+const LAMP=[[.513,.489,.19,.075,1.5],[.472,.416,.13,.15,2.15],[.70,.42,.14,.10,2.8],[.82,.377,.42,.46,3.4]];let lampT=1;
+function lampFit(){const b=$("shI"),W=b.clientWidth,H=b.clientHeight,w=Math.max(W,H*1080/1347),ox=(W-w)/2,oy=(H-w*1347/1080)/2;b.querySelectorAll("i").forEach((e,k)=>{const[x,y,a,c]=LAMP[k];e.style.cssText+=`;--mx:${ox+w*x}px;--my:${oy+w*1347/1080*y}px;--rx:${w*a}px;--ry:${w*c}px`})}
+function lamps(){const b=$("shI");if(b.querySelector("i"))return;LAMP.forEach(l=>{const e=document.createElement("i");e.style.cssText=`background-image:url("${$("shNi").src}");--d:${l[4]}s`;b.insertBefore(e,$("shNi"))});lampFit();addEventListener("resize",lampFit);
+ if(!window.IntersectionObserver||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const set=d=>{$("house").classList.toggle("day",d);document.querySelectorAll("[data-dn]").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.dn=="0")==d))};set(true);
+ const io=new IntersectionObserver(v=>{if(!v.some(x=>x.isIntersecting))return;io.disconnect();setTimeout(()=>{if(lampT)set(false)},1300)},{threshold:.45});io.observe(b)}
 const nights=()=>{if(!st.ci||!st.co)return 0;return Math.round((new Date(st.co+"T00:00")-new Date(st.ci+"T00:00"))/864e5)};
 const showWx=()=>!!(CONTACT.wechat||DRAFT);
 function otaUrl(k,u){if(!u)return"";if(k=="booking")u=u.replace(/(\.[a-z-]+)?\.html$/,"."+BKL[LANGS[L][0]]+".html");
@@ -847,7 +857,7 @@ let SG=0;
 function renderSg(){const o=T.sg[SG];$("sg").innerHTML=`<span class="sgl">${t("sgL")}</span><div class="sgt" role="group" aria-label="${esc(t("sgL"))}">${T.sg.map((x,i)=>`<button type="button" data-sg="${i}" aria-pressed="${i==SG}">${tx(x[0])}</button>`).join("")}</div><p class="sgd"><span aria-live="polite">${tx(o[1])}</span><button type="button" data-go="${o[3]}">${tx(o[2])}</button></p>`}
 function renderHome(){
  const hp=PH.hero||[];
- $("hp").innerHTML=ph(img(hp[0],"max1280x900"))+ph(img(hp[1],"max1024x768"))+ph(img(hp[2],"max1024x768"))+`<span class="pin"><i>9</i>${tx(G.lg.walk)}</span>`;
+ $("hp").innerHTML=ph(img(hp[0],"max1280x900"))+ph(img(hp[1],"max1024x768"))+`<a class="ph hy" href="#house"><img src="${esc(img("img/sr/yn.jpg","max1024x768"))}" alt=""><span>${t("hyL")}</span></a>`+`<span class="pin"><i>9</i>${tx(G.lg.walk)}</span>`;
  $("scoreN").textContent=t("scoreN",{n:SCORE.n});$("agN").textContent=t("scoreN",{n:AGODA.n});$("agV").textContent=AGODA.v;$("bkV").textContent=SCORE.v;
  $("chips").innerHTML=T.chips.concat(CONTACT.wechat?[T.chipWx]:[]).map(c=>`<span class="chip">${tx(c)}</span>`).join("");
  $("stats").innerHTML=T.stats.map(s=>`<div class="stat"><b>${s.v}</b><em>${tx(s.u)}</em><p>${tx(s.d,{n:AGODA.n})}</p></div>`).join("");
@@ -855,7 +865,7 @@ function renderHome(){
  renderSale();many();renderRes();
  const sr=R.filter(r=>r.g=="sr");
  $("hc").innerHTML=sr.map(r=>{const f=freeState(r.id),x=SRX[r.id];return`<a class="hcard${f===false?" full":""}" href="#room-${r.id}">${badge(f)}${ph(img(x.cv,"max500"))}<div class="t"><h3>${esc(tx(r.n))}</h3><p>${t("upto",{n:r.max})} · ${tx(r.beds[0])}</p><p class="rt">${t("shR",{v:x.rt[0],n:x.rt[1]})}</p><span class="go">${t("view")}</span></div></a>`}).join("");
- [["shNi","yn","shA"],["shDi","yd","shA2"]].forEach(a=>{const e=$(a[0]);if(!e.src)e.src=img("img/sr/"+a[1]+".jpg","max1024x768");e.alt=t(a[2])});
+ [["shOi","yo"],["shNi","yn","shA"],["shDi","yd","shA2"]].forEach(a=>{const e=$(a[0]);if(!e.src)e.src=img("img/sr/"+a[1]+".jpg","max1024x768");if(a[2])e.alt=t(a[2])});lamps();
  $("shp").innerHTML=`<img src="${img("img/sr/front.jpg","max1024x768")}" alt="${esc(t("shT"))}" loading="lazy" decoding="async">`+[...sr].reverse().map(r=>{const x=SRX[r.id];return`<a href="#room-${r.id}" style="left:${x.xy[0]}%;top:${x.xy[1]}%"><b>${r.no}</b><span>${t("upto",{n:r.max})}<small>${tx(x.tag)}</small></span></a>`}).join("");
  $("shs").innerHTML=SRG.map(g=>`<figure><img src="${img("img/sr/"+g[0]+".jpg","max500")}" alt="${esc(tx(g[1]))}" loading="lazy" decoding="async"><figcaption>${tx(g[1])}</figcaption></figure>`).join("");
  $("shq").innerHTML=SRQ.map(q=>{const[y,m]=q.d.split("-"),own=["zh","en","ja","ko"][L]==q.o;return`<blockquote>${esc(tx(q.t))}<cite>${t("shC",{n:esc(q.n),y,m:+m,f:q.f})}${own?"":L==1?". "+t("trFrom",{l:tx(LN[q.o])}):L==3?" ("+t("trFrom",{l:tx(LN[q.o])})+")":"（"+t("trFrom",{l:tx(LN[q.o])})+"）"}</cite></blockquote>`}).join("");
@@ -1033,7 +1043,7 @@ function lbN(){const s=$("lbs");const i=Math.round(s.scrollLeft/Math.max(1,s.cli
 const lbMove=d=>{const s=$("lbs");s.scrollTo({left:(lbN()+d)*s.clientWidth,behavior:"smooth"})};
 document.addEventListener("click",e=>{
  const lb=e.target.closest("[data-l]");if(lb){L=+lb.dataset.l;try{localStorage.setItem("h9_lang",LANGS[L][0])}catch(x){}apply();return}
- const dn=e.target.closest("[data-dn]");if(dn){$("house").classList.toggle("day",dn.dataset.dn=="0");document.querySelectorAll("[data-dn]").forEach(b=>b.setAttribute("aria-pressed",b==dn));return}
+ const dn=e.target.closest("[data-dn]");if(dn){lampT=0;$("house").classList.toggle("day",dn.dataset.dn=="0");document.querySelectorAll("[data-dn]").forEach(b=>b.setAttribute("aria-pressed",b==dn));return}
  const ra=e.target.closest("[data-srall]");if(ra){["serene-0f","serene-1f","serene-2f"].forEach(i=>SEL.add(i));IQ.any=false;syncSel();$("book").scrollIntoView({behavior:"smooth"});return}
  const sl=e.target.closest("[data-sel]");if(sl){const id=sl.dataset.sel;SEL.has(id)?SEL.delete(id):SEL.add(id);IQ.any=false;syncSel();const nb=document.querySelector(`[data-sel="${id}"]`);if(nb)nb.focus({preventScroll:true});return}
  const ic=e.target.closest("[data-iqt]");if(ic){const id=ic.dataset.iqt;if(id=="any"){SEL.clear();IQ.any=true}else{SEL.has(id)?SEL.delete(id):SEL.add(id);IQ.any=false}syncSel();return}
