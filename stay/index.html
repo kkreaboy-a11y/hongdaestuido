@@ -257,7 +257,7 @@ footer details{margin-bottom:14px}footer details ul{margin:0;padding:0 18px 14px
   <h2 class="st" data-u="routeT"></h2>
   <div class="rt">
     <div class="map" id="map"></div>
-    <div><ol class="steps" id="steps"></ol><p style="font-size:14px;color:var(--mu);margin:4px 0 6px" data-u="openmap"></p><div class="maps" id="maps"></div></div>
+    <div><ol class="steps" id="steps"></ol><p id="rph" style="margin:0 0 18px"></p><p style="font-size:14px;color:var(--mu);margin:4px 0 6px" data-u="openmap"></p><div class="maps" id="maps"></div></div>
   </div>
 </div></section>
 
@@ -297,7 +297,7 @@ footer details{margin-bottom:14px}footer details ul{margin:0;padding:0 18px 14px
 .oc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .oc a{color:#fff;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 12px}
 @media(max-width:860px){.bk{grid-template-columns:1fr}}
-@media(max-width:420px){.wx{grid-template-columns:1fr}.wx .qr{display:none}}
+
 </style>
 <section class="blk book" id="book"><div class="wrap">
   <h2 class="st" data-u="bookT"></h2>
@@ -404,6 +404,16 @@ footer p{margin:4px 0}
 .selb.on{background:var(--sf);border:1.5px solid var(--rd);border-radius:14px;padding:10px 12px 10px 16px;color:var(--ink)}
 .selb .btn{flex:none;min-height:42px}
 @media(min-width:761px){.selb.on{position:sticky;bottom:12px;z-index:5;box-shadow:var(--sh)}}
+.wx{grid-template-columns:minmax(0,1fr)}
+.iqs{display:grid;gap:22px;margin-top:18px;padding-top:18px;border-top:1px solid var(--ln)}
+.iqs h4{margin:0 0 8px;font-size:17px;line-height:1.4;font-weight:800}
+.iqs pre{white-space:pre-wrap;font:inherit;background:var(--sf2);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.wx .iqs .btn{margin-top:0}.iqs .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wx .iqs .id{margin:0 6px 0 0}
+.wx .iqs .qr{width:200px;height:200px;border:1px solid var(--ln);background:#fff;border-radius:14px}
+.wx .iqs .qr.big{width:min(100%,260px);height:auto;aspect-ratio:1}
+.iqs .qr img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.iqs p{font-size:15px;line-height:1.6;color:var(--mu);margin:10px 0 0}
 .iq .iqrs{grid-column:1/-1;background:var(--sf2);border-radius:12px;padding:8px 12px 12px}
 .iqk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .iqk button{border:1.5px solid var(--ln);background:var(--sf);border-radius:99px;padding:8px 12px;min-height:40px;font:600 14px/1.2 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
@@ -424,7 +434,7 @@ const DRAFT=""; // 남은 일: 아고다 링크, 세린 하우스 사진·빈방
 const BRAND={name:["弘大9号出口民宿","Hongdae Exit 9 Stay","弘大9番出口ステイ","홍대 9번 출구 스테이"],sub:["首尔 · 弘大入口站整套公寓","Seoul · Whole apartments at Hongik Univ. Stn","ソウル・弘大入口駅の一棟貸し","서울 · 홍대입구역 독채 숙소"]};
 const CONTACT={
  wechat:"hongdae9stay",          // 위챗 ID (예: "seoul_xxx")
- wechatQR:"wechat-qr.svg",        // 위챗 QR 이미지 경로 (예: "img/wechat-qr.png")
+ wechatQR:"wechat-qr.png",        // 위챗 QR 이미지 (PNG라야 위챗 안에서 길게 눌러 인식됨)
  whatsapp:"821032961304", phone:"+82 10-3296-1304",
  line:"", email:"", xhs:""  // xhs = 샤오훙수 프로필 주소
 };
@@ -578,7 +588,13 @@ const T={
  iqT:["微信咨询","Ask on WeChat","WeChatで問い合わせ","위챗 문의"],iqP:["先填这三项，生成第一条消息，再用微信发给我们。","Fill these in first and we prepare your first message to send on WeChat.","まず3項目を入力すると、WeChatで送る最初のメッセージを用意します。","먼저 세 가지를 입력하면 위챗으로 보낼 첫 메시지를 만들어 드려요."],
  iqRoom:["房间（可多选）","Apartments (pick one or more)","部屋（複数選択可）","숙소 (여러 곳 선택 가능)"],iqPick:["请选择","Select","選択","선택"],iqAny:["还没想好，请推荐","Not sure, please recommend","未定・おすすめ希望","미정 · 추천 원해요"],iqGo:["生成咨询内容","Prepare my message","メッセージを作成","문의 내용 만들기"],
  iqNeed:["请先选好房间、入住和退房日期。","Please choose an apartment and both dates.","部屋と日程を選択してください。","숙소와 입실·퇴실 날짜를 먼저 골라 주세요."],iqMsgL:["第一条消息（已复制）","Your first message (copied)","最初のメッセージ（コピー済み）","첫 메시지 (복사됨)"],iqCopy:["再复制一次","Copy again","もう一度コピー","다시 복사"],
- iqHow:["打开微信 → 添加朋友 → 搜索微信号 → 粘贴消息发送","Open WeChat → Add Contacts → search the ID → paste and send","WeChat →「友だち追加」でIDを検索 → 貼り付けて送信","위챗 → 친구 추가 → ID 검색 → 메시지 붙여넣고 전송"],iqOpen:["打开微信","Open WeChat","WeChatを開く","위챗 열기"],iqCopied:["已复制，去微信粘贴发送","Copied. Paste it in WeChat","コピーしました。WeChatに貼り付けてください","복사했어요. 위챗에 붙여넣으세요"],
+ iqA:["1. 第一条消息已复制","1. Your first message is copied","1. 最初のメッセージをコピーしました","1. 첫 메시지를 복사했어요"],iqB:["2. 加我们的微信","2. Add us on WeChat","2. WeChatで友だち追加","2. 위챗에서 친구 추가"],iqC:["3. 粘贴，发送","3. Paste and send","3. 貼り付けて送信","3. 붙여넣고 보내기"],
+  iqCt:["通过以后，把第一条消息粘贴发给我们。我们看到后回复空房和房费。","Once we accept, paste your message. We reply with availability and the price.","追加後、メッセージを貼り付けて送信してください。空室と料金をお返事します。","친구가 되면 메시지를 붙여넣어 보내 주세요. 확인하고 빈방과 요금을 답해 드려요."],
+  iqW:["长按二维码，选“识别图中的二维码”，就能添加。","Press and hold the QR code, then choose to scan it to add us.","QRコードを長押しして読み取ると追加できます。","QR을 길게 누르고 이미지 속 QR 인식을 고르면 추가돼요."],
+  iqWm:["搜不到的话，长按保存这个二维码，再用微信“扫一扫”从相册里选它。","Can't find the ID? Save this QR code, then open Scan in WeChat and pick it from your album.","IDで見つからないときは、このQRコードを保存し、WeChatの「スキャン」でアルバムから選んでください。","ID로 안 찾아지면 이 QR을 저장한 뒤 위챗 스캔에서 앨범의 이 그림을 고르세요."],
+  iqWp:["用手机微信扫一扫。","Scan it with WeChat on your phone.","スマホのWeChatで読み取ってください。","휴대폰 위챗으로 스캔하세요."],
+  photoRt:["看每一步的实景照片","See photos of every step","各ステップの写真を見る","단계별 실제 사진 보기"],
+  iqHow:["复制微信号，打开微信，在“添加朋友”里粘贴搜索。","Open WeChat → Add Contacts → search the ID → paste and send","WeChat →「友だち追加」でIDを検索 → 貼り付けて送信","위챗 → 친구 추가 → ID 검색 → 메시지 붙여넣고 전송"],iqOpen:["打开微信","Open WeChat","WeChatを開く","위챗 열기"],iqCopied:["已复制，去微信粘贴发送","Copied. Paste it in WeChat","コピーしました。WeChatに貼り付けてください","복사했어요. 위챗에 붙여넣으세요"],
  iqM0:["你好，想咨询弘大9号出口民宿：","Hi, I'd like to ask about Hongdae Exit 9 Stay:","こんにちは。弘大9番出口ステイについて問い合わせです：","안녕하세요, 홍대 9번 출구 스테이 문의드립니다:"],iqM1:["房间：{r}","Apartment: {r}","部屋：{r}","숙소: {r}"],iqM2:["日期：{ci} 入住，{co} 退房（{k}晚）","Dates: check-in {ci}, check-out {co} ({k} nights)","日程：{ci} チェックイン、{co} チェックアウト（{k}泊）","날짜: {ci} 체크인, {co} 체크아웃 ({k}박)"],iqM3:["人数：{n}人","Guests: {n}","人数：{n}名","인원: {n}명"],
  resT:["{ci} – {co} · {k}晚 · {g}","{ci} – {co} · {k} nights · {g}","{ci} – {co}・{k}泊・{g}","{ci} – {co} · {k}박 · {g}"],resNone:["所选日期9间都已订满，换个日期试试，或微信问我们。","All nine are booked for these dates. Try other dates or message us.","この日程は9室とも満室です。別の日程でお試しいただくか、お問い合わせください。","고른 날짜에는 9곳 모두 예약이 찼어요. 날짜를 바꾸거나 문의해 주세요."],
  resView:["看照片","Photos","写真を見る","사진 보기"],resFull:["已订满：","Booked:","満室：","예약 마감:"],resSr:["{n}人也可以整层住独栋 Serene House（空房请咨询）：","A party of {n} can also take a whole floor of Serene House (ask us for availability):","{n}名様ならセリーンハウスのフロア貸切も（空室はお問い合わせください）：","{n}명이면 세린 하우스 한 층을 통째로 쓸 수도 있어요(빈방은 문의):"],
@@ -712,7 +728,7 @@ function renderHome(){
  $("bigscore").innerHTML=`<div class="duo"><div><div class="n">${AGODA.v}<small> /10</small></div><p class="l">${t("agB",{n:AGODA.n})}</p></div><div><div class="n">${SCORE.v}<small> /10</small></div><p class="l">${t("bkB",{n:SCORE.n})}</p></div></div><p class="subt">${t("subT")}</p>${T.sub.map((s,i)=>`<div class="bar"><span>${tx(s)}</span><i style="--w:${sv[i]*10}%"></i><b>${sv[i]}</b></div>`).join("")}<p class="pct">${t("pct",{p:SCORE.pct})}</p>`;
  $("rw").innerHTML=REV.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(r=>{const tr=r.o&&r.o!=["zh","en","ja","ko"][L];return`<article class="rc"><div class="top"><span class="av">${esc([...r.n][0].toUpperCase())}</span><span class="who">${esc(r.n)}<small>${ym(r.d)}${r.s&&SRC[r.s]?" · "+esc(Array.isArray(SRC[r.s])?tx(SRC[r.s]):SRC[r.s]):""}</small></span>${r.sc?`<span class="ten ${r.s||""}">${r.sc}</span>`:""}</div><q>${esc(tx(r.t))}</q>${r.b?`<p>${esc(tx(r.b))}</p>`:""}${tr?`<p class="tr">${t("trFrom",{l:tx(LN[r.o])})}</p>`:""}</article>`}).join("");
  $("map").innerHTML=mapSvg();
- $("steps").innerHTML=T.steps.map((s,i)=>`<li data-n="${i+1}"><b>${tx(s[0])}</b><p>${tx(s[1])}</p></li>`).join("");
+ $("steps").innerHTML=T.steps.map((s,i)=>`<li data-n="${i+1}"><b>${tx(s[0])}</b><p>${tx(s[1])}</p></li>`).join("");$("rph").innerHTML=L===0?`<a class="btn line" href="${IMGB}guide/#way">${t("photoRt")}</a>`:"";
  const q=encodeURIComponent("홍대입구역 9번 출구");
  $("maps").innerHTML=`<a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">Naver</a><a class="btn line" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=${encodeURIComponent("弘大入口站")}">${L==0?"高德地图":"Amap"}</a><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Google</a>`;
  $("faqs").innerHTML=T.faq.filter(f=>f[2]!="wx"||showWx()).map(f=>`<details><summary>${tx(f[0])}</summary><p>${tx(f[1])}</p></details>`).join("");
@@ -776,8 +792,11 @@ function renderWx(){
  $("iqci").value=st.ci||"";$("iqco").value=st.co||"";$("iqn").value=st.n;$("iqci").min=$("iqco").min=iso(new Date());linkDates("iqci","iqco");
  if(IQ.done)iqShow();
 }
+const UA=navigator.userAgent,INWX=/MicroMessenger/i.test(UA),PHONE=/Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(UA); // 위챗 안 / 휴대폰 / PC에 따라 추가 방법이 다름
 function iqShow(){const o=$("iqo");o.hidden=false;
- o.innerHTML=`<div class="iqm"><b>${t("iqMsgL")}</b><pre>${esc(IQ.msg)}</pre><button class="btn line" data-copy="${esc(IQ.msg)}">${t("iqCopy")}</button></div><div class="iqc"><div><div class="hint">${t("wxL")}</div><div class="id">${esc(CONTACT.wechat)}</div><button class="btn line" data-copy="${esc(CONTACT.wechat)}">${t("wxCopy")}</button><p class="hint" style="margin-top:8px">${t("iqHow")}</p><a class="btn" href="weixin://" style="margin-top:8px">${t("iqOpen")}</a></div><div class="qr">${CONTACT.wechatQR?`<img src="${esc(CONTACT.wechatQR)}" alt="WeChat QR">`:t("qrNone")}</div></div>`}
+ const qr=c=>`<div class="qr ${c}"><img src="${IMGB+esc(CONTACT.wechatQR)}" alt="${t("qrNone")}" width="740" height="740"></div>`,
+ id=`<div class="row"><span class="id">${esc(CONTACT.wechat)}</span><button class="btn line" data-copy="${esc(CONTACT.wechat)}">${t("wxCopy")}</button>${PHONE&&!INWX?`<a class="btn" href="weixin://">${t("iqOpen")}</a>`:""}</div>`;
+ o.innerHTML=`<div class="iqs"><div><h4>${t("iqA")}</h4><pre>${esc(IQ.msg)}</pre><button class="btn line" data-copy="${esc(IQ.msg)}">${t("iqCopy")}</button></div><div><h4>${t("iqB")}</h4>${INWX?qr("big")+`<p>${t("iqW")}</p>`:PHONE?id+`<p>${t("iqHow")}</p><p style="margin-bottom:10px">${t("iqWm")}</p>`+qr(""):`<div class="row" style="align-items:flex-start;gap:18px">${qr("")}<div><p style="margin:0 0 10px">${t("iqWp")}</p>${id}</div></div>`}</div><div><h4>${t("iqC")}</h4><p style="margin-top:0">${t("iqCt")}</p></div></div>`}
 function iqSubmit(){const ci=$("iqci").value,co=$("iqco").value,n=+$("iqn").value;
  const k=ci&&co?Math.round((new Date(co+"T00:00")-new Date(ci+"T00:00"))/864e5):0;
  if((!SEL.size&&!IQ.any)||!ci||!co){$("iqe").textContent=t("iqNeed");return}
@@ -788,7 +807,7 @@ function iqSubmit(){const ci=$("iqci").value,co=$("iqco").value,n=+$("iqn").valu
  $("iqe").textContent="";const names=rs.map(x=>tx(x.n)).join(JN[L]);
  IQ.done=true;IQ.msg=[t("iqM0"),rs.length>1?t("iqM1n",{r:names,k:rs.length}):t("iqM1",{r:rs.length?names:t("iqAny")}),t("iqM2",{ci,co,k}),t("iqM3",{n})].join("\n");
  iqShow();
- (navigator.clipboard?navigator.clipboard.writeText(IQ.msg):Promise.reject()).then(()=>toast(t("iqCopied")),()=>{});
+ (navigator.clipboard?navigator.clipboard.writeText(IQ.msg):Promise.reject()).then(()=>toast(t("iqCopied")),()=>{const ta=document.createElement("textarea");ta.value=IQ.msg;document.body.appendChild(ta);ta.select();try{if(document.execCommand("copy"))toast(t("iqCopied"))}catch(x){}ta.remove()});
  $("iqo").scrollIntoView({behavior:"smooth",block:"center"})}
 function renderRes(){const el=$("res");if(!el)return;if(!st.ci||!st.co||nights()<1){el.innerHTML="";return}
  const kn=R.filter(r=>r.g=="lg"&&known(r.id));if(!kn.length){el.innerHTML="";return}
