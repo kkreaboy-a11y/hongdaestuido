@@ -501,7 +501,7 @@ const U=n=>({id:"u"+n,g:"lg",no:n,ci:CI[n]||"15:00",max:6,
  hl:[["一室公寓","Open-plan apartment","ワンルームアパート","원룸형 아파트"]],
  ph:PH[n]||[],tg:TAGS[n],cl:CLR[n],ota:OTA});
 const R=["01","02","03","04","05","06","07","08","09"].map(U).concat([
- {id:"serene-0f",g:"sr",no:"0F",ci:"16:00",max:10,n:["Serene House · 0F 花园层","Serene House · Garden floor (0F)","セリーンハウス・0F","세린 하우스 0F(지하)"],beds:[["2间卧室 · 5张Queen大床 · 1个卫生间 · 宽敞客厅","2 bedrooms · 5 queen beds · 1 bathroom · large living room","寝室2室・クイーンベッド5台・バスルーム1・広いリビング","방 2개 · 퀸 침대 5개 · 화장실 1개 · 넓은 거실"]],hl:[["独立出入口","Own entrance","専用入口","독립 출입"]],ph:PH.s0||[],ota:{trip:"",agoda:"",booking:"",airbnb:""}},
+ {id:"serene-0f",g:"sr",no:"0F",ci:"16:00",max:10,n:["Serene House · 0F 地面层","Serene House · Ground floor (0F)","セリーンハウス・0F（地上階）","세린 하우스 0층(도로 높이)"],beds:[["2间卧室 · 5张Queen大床 · 1个卫生间 · 宽敞客厅","2 bedrooms · 5 queen beds · 1 bathroom · large living room","寝室2室・クイーンベッド5台・バスルーム1・広いリビング","방 2개 · 퀸 침대 5개 · 화장실 1개 · 넓은 거실"]],hl:[["独立出入口","Own entrance","専用入口","독립 출입"],["和马路一样高，不是地下","Street level, not a basement","道路と同じ高さ（地下ではありません）","도로와 같은 높이, 지하 아님"]],ph:PH.s0||[],ota:{trip:"",agoda:"",booking:"",airbnb:""}},
  {id:"serene-1f",g:"sr",no:"1F",ci:"16:00",max:14,n:["Serene House · 1F","Serene House · 1F","セリーンハウス・1F","세린 하우스 1층"],beds:[["3间卧室 · 7张Queen大床 · 2个卫生间 · 宽敞客厅","3 bedrooms · 7 queen beds · 2 bathrooms · large living room","寝室3室・クイーンベッド7台・バスルーム2・広いリビング","방 3개 · 퀸 침대 7개 · 화장실 2개 · 넓은 거실"]],hl:[["独栋 · 整层独享","Whole floor to yourselves","フロア貸切","층 전체 단독 사용"]],ph:PH.s1||[],ota:{trip:"",agoda:"",booking:"",airbnb:""}},
  {id:"serene-2f",g:"sr",no:"2F",ci:"16:00",max:10,n:["Serene House · 2F","Serene House · 2F","セリーンハウス・2F","세린 하우스 2층"],beds:[["3间卧室 · 5张Queen大床 · 1个卫生间 + 1个独立淋浴间 · 露台","3 bedrooms · 5 queen beds · 1 bathroom + separate shower room · terrace","寝室3室・クイーンベッド5台・バスルーム1＋シャワー室1・テラス","방 3개 · 퀸 침대 5개 · 화장실 1개 + 별도 샤워실 1개 · 테라스"]],hl:[["独栋 · 整层独享","Whole floor to yourselves","フロア貸切","층 전체 단독 사용"]],ph:PH.s2||[],ota:{trip:"",agoda:"",booking:"",airbnb:""}}
 ]);
@@ -625,7 +625,7 @@ const T={
  sgL:["几个人住？","How many of you?","何名様ですか？","몇 명이 묵으세요?"],
  sg:[
   [["1–6人","1–6 guests","1〜6名","1~6명"],["整套公寓，9间可选，每间最多6人","A whole apartment to yourselves — 9 to choose from","一棟貸しの部屋を9室から（1室最大6名）","독채 9곳 중 선택, 한 곳에 최대 6명"],["看房间 ›","See rooms ›","部屋を見る ›","방 보기 ›"],"g9"],
-  [["7–14人 住一起","7–14 together","7〜14名で一緒に","7~14명 함께"],["独栋 Serene House 整层包下：1F最多14人，0F·2F最多10人","A whole floor of Serene House: 1F up to 14, 0F and 2F up to 10","セリーンハウスをフロア貸切：1Fは最大14名、0F・2Fは最大10名","세린 하우스 한 층 전체: 1층 최대 14명, 지하·2층 최대 10명"],["看房子 ›","See house ›","家を見る ›","집 보기 ›"],"hc"],
+  [["7–14人 住一起","7–14 together","7〜14名で一緒に","7~14명 함께"],["独栋 Serene House 整层包下：1F最多14人，0F·2F最多10人","A whole floor of Serene House: 1F up to 14, 0F and 2F up to 10","セリーンハウスをフロア貸切：1Fは最大14名、0F・2Fは最大10名","세린 하우스 한 층 전체: 1층 최대 14명, 0층·2층 최대 10명"],["看房子 ›","See house ›","家を見る ›","집 보기 ›"],"hc"],
   [["多组人 分开住","Groups, separate rooms","グループで別々に","여러 팀 따로"],["同一栋楼订2–3间，各住各的，出门一起走","Book 2–3 apartments in the same building","同じ建物で2〜3室。お部屋は別々、行動は一緒に","같은 건물에서 2~3곳 예약, 잠은 따로 이동은 함께"],["看订法 ›","How it works ›","予約の目安 ›","예약 방법 ›"],"many"]
  ],
  navRooms:["选房","Rooms","お部屋","숙소"],navRev:["住客评价","Reviews","口コミ","후기"],navRoute:["交通","Getting here","アクセス","오시는 길"],navFaq:["常见问题","FAQ","よくある質問","FAQ"],
